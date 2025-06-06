@@ -1,4 +1,4 @@
-## Context built-in functions
+## Built-in Functions Documentation (Context)
 
 이 문서는 스크립트에서 전역으로 사용할 수 있는 함수들을 설명합니다.
 

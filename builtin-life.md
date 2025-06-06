@@ -1,4 +1,4 @@
-## Life built-in functions
+## Built-in Functions Documentation (Life)
 
 이 문서는 Life 타입의 객체가 사용할 수 있는 함수들을 설명합니다. Life는 Object 타입을 상속받으며 hp, mp 등을 가진 타입입니다. mob과 character가 이 타입을 상속받습니다.
 

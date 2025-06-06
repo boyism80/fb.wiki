@@ -3,4 +3,6 @@
 * [Context](builtin-context)
 * [Object](builtin-object)
 * [Life](builtin-life)
+* [Mob](builtin-mob)
 * [Character](builtin-character)
+* [Model](builtin-model)

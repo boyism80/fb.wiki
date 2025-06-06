@@ -1,4 +1,4 @@
-## Object built-in functions
+## Built-in Functions Documentation (Object)
 
 이 문서는 오브젝트 타입의 객체가 사용할 수 있는 함수들을 설명합니다. npc, item, mob, character 모두 object 타입을 상속하므로 어떠한 객체라도 모두 사용할 수 있습니다.
 
