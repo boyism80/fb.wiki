@@ -25,7 +25,7 @@
 3. **반환값**: `number`: `SPELL_TYPE_*` enum 값 (예: `SPELL_TYPE_INPUT`)
 4. **예제**:
 ```lua
-me:message("type -> " .. me:type()))
+me:message("type -> " .. model:type()))
 ```
 
 #### `name()`
@@ -35,8 +35,8 @@ me:message("type -> " .. me:type()))
 3. **반환값**: `string`: 스펠 이름 (예: `누리의기원`)
 4. **예제**:
 ```lua
-local sp = --[[fb.model.spell 객체]]
-me:message(sp:name())  -- "누리의기원"
+local model = --[[fb.model.spell 객체]]
+me:message(model:name())  -- "누리의기원"
 ```
 
 #### `message()`
@@ -46,7 +46,7 @@ me:message(sp:name())  -- "누리의기원"
 3. **반환값**: `string`: 스펠 메시지
 4. **예제**:
 ```lua
-me:message("message -> " .. me:message()))
+me:message("message -> " .. model:message()))
 ```
 
 ---
@@ -62,7 +62,7 @@ me:message("message -> " .. me:message()))
 3. **반환값**: `number`: 맵 ID
 4. **예제**:
 ```lua
-me:message("id -> " .. me:id()))
+me:message("id -> " .. model:id()))
 ```
 
 #### `name()`
@@ -72,7 +72,7 @@ me:message("id -> " .. me:id()))
 3. **반환값**: `string`: 맵 이름 (예: `국내성`)
 4. **예제**:
 ```lua
-me:message("name -> " .. me:name()))
+me:message("name -> " .. model:name()))
 ```
 
 #### `root()`
@@ -82,7 +82,7 @@ me:message("name -> " .. me:name()))
 3. **반환값**: `fb.model.map` | `nil`
 4. **예제**:
 ```lua
-me:message("root -> " .. me:root()))
+me:message("root -> " .. model:root()))
 ```
 
 #### `cardinal(direction:number)`
@@ -92,7 +92,7 @@ me:message("root -> " .. me:root()))
 3. **반환값**: `table` | `nil`
 4. **예제**:
 ```lua
-me:message("cardinal -> " .. me:cardinal()))
+me:message("cardinal -> " .. model:cardinal()))
 ```
 
 #### `revive()`
@@ -102,7 +102,7 @@ me:message("cardinal -> " .. me:cardinal()))
 3. **반환값**: `table` | `nil`
 4. **예제**:
 ```lua
-me:message("revive -> " .. me:revive()))
+me:message("revive -> " .. model:revive()))
 ```
 
 #### `option()`
@@ -112,7 +112,7 @@ me:message("revive -> " .. me:revive()))
 3. **반환값**: `number`: 옵션 값
 4. **예제**:
 ```lua
-me:message("option -> " .. me:option()))
+me:message("option -> " .. model:option()))
 ```
 
 ---
@@ -128,7 +128,7 @@ me:message("option -> " .. me:option()))
 3. **반환값**: `string`: 객체 이름
 4. **예제**:
 ```lua
-me:message("name -> " .. me:name()))
+me:message("name -> " .. model:name()))
 ```
 
 #### `look()`
@@ -138,7 +138,7 @@ me:message("name -> " .. me:name()))
 3. **반환값**: `number`: 외형 ID
 4. **예제**:
 ```lua
-me:message("look -> " .. me:look()))
+me:message("look -> " .. model:look()))
 ```
 
 #### `color()`
@@ -148,7 +148,7 @@ me:message("look -> " .. me:look()))
 3. **반환값**: `number`: 색상 값
 4. **예제**:
 ```lua
-me:message("color -> " .. me:color()))
+me:message("color -> " .. model:color()))
 ```
 
 ---
@@ -164,7 +164,7 @@ me:message("color -> " .. me:color()))
 3. **반환값**: `number`: 이동 속도
 4. **예제**:
 ```lua
-me:message("speed -> " .. me:speed()))
+me:message("speed -> " .. model:speed()))
 ```
 
 #### `size()`
@@ -174,7 +174,7 @@ me:message("speed -> " .. me:speed()))
 3. **반환값**: `number`: 크기
 4. **예제**:
 ```lua
-me:message("size -> " .. me:size()))
+me:message("size -> " .. model:size()))
 ```
 
 #### `damage()`
@@ -184,7 +184,7 @@ me:message("size -> " .. me:size()))
 3. **반환값**: `number`: 데미지 수치
 4. **예제**:
 ```lua
-me:message("damage -> " .. me:damage()))
+me:message("damage -> " .. model:damage()))
 ```
 
 #### `drop()`
@@ -194,7 +194,7 @@ me:message("damage -> " .. me:damage()))
 3. **반환값**: `table`: 드롭 정보 목록
 4. **예제**:
 ```lua
-me:message("drop -> " .. me:drop()))
+me:message("drop -> " .. model:drop()))
 ```
 
 ---
@@ -210,7 +210,7 @@ me:message("drop -> " .. me:drop()))
 3. **반환값**: `table`: 판매 아이템 목록
 4. **예제**:
 ```lua
-me:message("sell -> " .. me:sell()))
+me:message("sell -> " .. model:sell()))
 ```
 
 #### `sell_price()`
@@ -220,7 +220,7 @@ me:message("sell -> " .. me:sell()))
 3. **반환값**: `table`: 판매 가격 목록
 4. **예제**:
 ```lua
-me:message("sell_price -> " .. me:sell_price()))
+me:message("sell_price -> " .. model:sell_price()))
 ```
 
 #### `buy()`
@@ -230,7 +230,7 @@ me:message("sell_price -> " .. me:sell_price()))
 3. **반환값**: `table`: 구매 아이템 목록
 4. **예제**:
 ```lua
-me:message("buy -> " .. me:buy()))
+me:message("buy -> " .. model:buy()))
 ```
 
 #### `buy_price()`
@@ -240,7 +240,7 @@ me:message("buy -> " .. me:buy()))
 3. **반환값**: `table`: 구매 가격 목록
 4. **예제**:
 ```lua
-me:message("buy_price -> " .. me:buy_price()))
+me:message("buy_price -> " .. model:buy_price()))
 ```
 
 ---
@@ -257,7 +257,7 @@ me:message("buy_price -> " .. me:buy_price()))
 4. **예제**:
 ```lua
 -- 현재 HP 조회
-me:message("Current HP: " .. me:hp())
+me:message("Current HP: " .. model:hp())
 ```
 
 #### `mp()`
@@ -268,7 +268,7 @@ me:message("Current HP: " .. me:hp())
 4. **예제**:
 ```lua
 -- 현재 MP 조회
-me:message("Current MP: " .. me:mp())
+me:message("Current MP: " .. model:mp())
 ```
 
 ---
@@ -285,7 +285,7 @@ me:message("Current MP: " .. me:mp())
 3. **반환값**: `userdata`: 생성된 아이템 객체
 4. **예제**:
 ```lua
-me:message("make -> " .. me:make()))
+me:message("make -> " .. model:make()))
 ```
 
 #### `attr()`
@@ -295,7 +295,7 @@ me:message("make -> " .. me:make()))
 3. **반환값**: `number`: 속성 값
 4. **예제**:
 ```lua
-me:message("attr -> " .. me:attr()))
+me:message("attr -> " .. model:attr()))
 ```
 
 #### `capacity()`
@@ -305,7 +305,7 @@ me:message("attr -> " .. me:attr()))
 3. **반환값**: `number`: 용량
 4. **예제**:
 ```lua
-me:message("capacity -> " .. me:capacity()))
+me:message("capacity -> " .. model:capacity()))
 ```
 
 #### `durability()`
@@ -315,7 +315,7 @@ me:message("capacity -> " .. me:capacity()))
 3. **반환값**: `number`: 내구도
 4. **예제**:
 ```lua
-me:message("durability -> " .. me:durability()))
+me:message("durability -> " .. model:durability()))
 ```
 
 #### `price()`
@@ -325,7 +325,7 @@ me:message("durability -> " .. me:durability()))
 3. **반환값**: `number`: 가격
 4. **예제**:
 ```lua
-me:message("price -> " .. me:price()))
+me:message("price -> " .. model:price()))
 ```
 
 #### `repair_price()`
@@ -335,7 +335,7 @@ me:message("price -> " .. me:price()))
 3. **반환값**: `number`: 수리 비용
 4. **예제**:
 ```lua
-me:message("repair_price -> " .. me:repair_price()))
+me:message("repair_price -> " .. model:repair_price()))
 ```
 
 #### `rename_price()`
@@ -345,7 +345,7 @@ me:message("repair_price -> " .. me:repair_price()))
 3. **반환값**: `number`: 이름 변경 비용
 4. **예제**:
 ```lua
-me:message("rename_price -> " .. me:rename_price()))
+me:message("rename_price -> " .. model:rename_price()))
 ```
 
 #### `deposit_price()`
@@ -355,7 +355,7 @@ me:message("rename_price -> " .. me:rename_price()))
 3. **반환값**: `number`: 위탁 가격
 4. **예제**:
 ```lua
-me:message("deposit_price -> " .. me:deposit_price()))
+me:message("deposit_price -> " .. model:deposit_price()))
 ```
 
 ---
@@ -371,7 +371,7 @@ me:message("deposit_price -> " .. me:deposit_price()))
 3. **반환값**: `number, number`: 최소 데미지, 최대 데미지
 4. **예제**:
 ```lua
-me:message("damage_small -> " .. me:damage_small()))
+me:message("damage_small -> " .. model:damage_small()))
 ```
 
 #### `damage_large()`
@@ -381,7 +381,7 @@ me:message("damage_small -> " .. me:damage_small()))
 3. **반환값**: `number, number`: 최소 데미지, 최대 데미지
 4. **예제**:
 ```lua
-me:message("damage_large -> " .. me:damage_large()))
+me:message("damage_large -> " .. model:damage_large()))
 ```
 
 #### `sound()`
@@ -391,7 +391,7 @@ me:message("damage_large -> " .. me:damage_large()))
 3. **반환값**: `number`: 사운드 ID
 4. **예제**:
 ```lua
-me:message("sound -> " .. me:sound()))
+me:message("sound -> " .. model:sound()))
 ```
 
 #### `type()`
@@ -401,7 +401,7 @@ me:message("sound -> " .. me:sound()))
 3. **반환값**: `number`: `WEAPON_TYPE_*` enum 값
 4. **예제**:
 ```lua
-me:message("type -> " .. me:type()))
+me:message("type -> " .. model:type()))
 ```
 
 ---
@@ -417,7 +417,7 @@ me:message("type -> " .. me:type()))
 3. **반환값**: `number`: ID 값
 4. **예제**:
 ```lua
-me:message("id -> " .. me:id()))
+me:message("id -> " .. model:id()))
 ```
 
 #### `look()`
@@ -427,7 +427,7 @@ me:message("id -> " .. me:id()))
 3. **반환값**: `number`: 외형 ID
 4. **예제**:
 ```lua
-me:message("look -> " .. me:look()))
+me:message("look -> " .. model:look()))
 ```
 
 #### `color()`
@@ -437,7 +437,7 @@ me:message("look -> " .. me:look()))
 3. **반환값**: `number`: 색상 값
 4. **예제**:
 ```lua
-me:message("color -> " .. me:color()))
+me:message("color -> " .. model:color()))
 ```
 
 #### `text()`
@@ -447,5 +447,5 @@ me:message("color -> " .. me:color()))
 3. **반환값**: `string`: 설명 텍스트
 4. **예제**:
 ```lua
-me:message("text -> " .. me:text()))
+me:message("text -> " .. model:text()))
 ```
