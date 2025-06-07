@@ -1,0 +1,57 @@
+## Built-in Functions Documentation (Spell)
+
+이 문서는 주문(spell) 타입의 객체가 사용할 수 있는 함수들을 설명합니다.
+
+- [model](#model)
+- [delay](#delay)
+
+---
+
+### model
+#### `model()`
+
+- **설명**:  
+  주문 객체가 참조하는 스펠 모델(`fb.model.spell`) 객체를 반환합니다.
+- **파라미터**:  
+  - 없음
+- **반환값**:  
+  - `fb.model.spell` — 스펠 모델 객체
+- **예제**:  
+  ```lua
+  local sp = --[[fb.game.spell 객체]]
+  local model = sp:model()
+  me:message("Model name: " .. model:name())
+  ```
+
+---
+
+### delay
+#### `delay()`
+
+- **설명**:  
+  스킬의 현재 쿨타임(초)을 반환합니다.
+- **파라미터**:  
+  - 없음
+- **반환값**:  
+  - `number` — 현재 쿨타임(초)
+- **예제**:  
+  ```lua
+  local sp = --[[fb.game.spell 객체]]
+  local cd = sp:delay()
+  me:message("Current cooldown: " .. cd)
+  ```
+
+#### `delay(value:number)`
+
+- **설명**:  
+  스킬의 쿨타임을 `value` 초로 설정합니다.
+- **파라미터**:  
+  - `value:number` — 설정할 쿨타임(초)
+- **반환값**:  
+  - 없음
+- **예제**:  
+  ```lua
+  local sp = --[[fb.game.spell 객체]]
+  sp:delay(5)
+  me:message("Cooldown set to 5 seconds")
+  ```
