@@ -64,6 +64,7 @@
 - [input](#input)
 - [menu](#menu)
 - [slot](#slot)
+- [super_hidden](#super_hidden)
 
 
 ---
@@ -2007,4 +2008,31 @@
       return
   end
   me:message("You selected slot: " .. choice)
+  ```
+
+---
+### `super_hidden`
+  호출된 객체(self)의 인자가 없을 때, 캐릭터의 현재 슈퍼 히든 모드를 확인합니다. `value:bool`를 전달하면, 캐릭터의 슈퍼 히든 모드를 설정합니다.
+
+#### `super_hidden()`
+- **설명**:  
+  인자가 없을 때, 캐릭터의 슈퍼 히든 상태인지를 확인합니다.
+- **파라미터**: 없음
+- **반환값**: `bool`
+- **예제**:
+  ```lua
+  local hidden = me:super_hidden()
+  me:message("Current super_hidden ID: " .. hidden)
+  ```
+
+#### `super_hidden(value:bool)`
+- **설명**:  
+  `value:bool`를 전달하면, 슈퍼 히든 모드를 설정합니다.
+- **파라미터**:
+  - **`value:bool`**: 슈퍼 히든 상태 여부
+- **반환값**: 없음
+- **예제**:
+  ```lua
+  me:super_hidden(true)
+  me:message("super_hidden on")
   ```

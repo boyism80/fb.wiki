@@ -129,17 +129,17 @@
 ---
 
 ### movable
-#### `movable(position:table)`
-#### `movable(x:number, y:number)`
-#### `movable(ch:userdata[, step:number])`
+#### `movable(obj:userdata[, step:number])`
+#### `movable(obj:userdata, position:table)`
+#### `movable(obj:userdata, x:number, y:number)`
 
 - **설명**:  
   지정한 위치 또는 캐릭터 전방(`step` 거리) 위치가 이동 가능한지 여부를 반환합니다.  
 - **파라미터**:  
-  1. `position:table` — `{x, y}` 좌표  
-  2. `x:number`, `y:number` — 좌표  
-  3. `ch:userdata` — 캐릭터 객체 (`name2ch("운영자")` 사용)  
-  4. `[step:number]` — 전방 거리(선택, 기본값 `1`)  
+  1. `obj:userdata` — 오브젝트 객체
+  2. `position:table` — `{x, y}` 좌표  
+  3. `x:number`, `y:number` — 좌표  
+  4. `step:number` — 전방 거리(선택, 기본값 `1`)  
 - **반환값**:  
   - `boolean` — 이동 가능하면 `true`, 그렇지 않으면 `false`
 - **예제**:  

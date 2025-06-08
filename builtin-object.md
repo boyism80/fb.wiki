@@ -24,6 +24,7 @@
 - [thread](#thread)
 - [ptr](#ptr)
 - [near](#near)
+- [hidden](#hidden)
 
 ---
 ## Object functions
@@ -446,5 +447,26 @@
       me:message("Nearby.")
   else
       me:message("Not nearby.")
+  end
+  ```
+
+---
+### `hidden`
+#### `hidden(obj:object)`
+
+- **설명**:  
+  obj가 나를 볼 수 있는 상태인지의 여부를 확인합니다.
+- **파라미터**:
+  - **`obj:object`** : 나를 볼 수 있는지 확인하는 상대방
+- **반환값**:
+  boolean
+- **예제**:
+  ```lua
+  local ch1 = name2char("운영자")
+  local ch1 = name2char("이용자")
+  if ch1:hidden(ch2) then
+      ch1:message("ch2 cannot see ch1")
+  else
+      ch1:message("ch2 can see ch1")
   end
   ```
