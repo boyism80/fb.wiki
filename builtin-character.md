@@ -29,10 +29,10 @@
 - [clan](#clan)
 - [create_clan](#create_clan)
 - [destroy_clan](#destroy_clan)
-- [traces](#traces)
-- [trace](#trace)
-- [push_trace](#push_trace)
-- [erase_trace](#erase_trace)
+- [achievements](#achievements)
+- [achievement](#achievement)
+- [push_achievement](#push_achievement)
+- [erase_achievement](#erase_achievement)
 - [whisper](#whisper)
 - [assert_state](#assert_state)
 - [nation](#nation)
@@ -953,8 +953,8 @@
   ```
 ---
 
-### `traces`
-#### `traces()`
+### `achievements`
+#### `achievements()`
 
 - **설명**:  
   캐릭터의 발자취(기록) 객체들을 테이블 형태로 반환합니다.  
@@ -962,19 +962,19 @@
 - **파라미터**: 없음  
 
 - **반환값**:  
-  - **`table`**: `{ [1]=trace1, [2]=trace2, … }`.  
+  - **`table`**: `{ [1]=achievement1, [2]=achievement2, … }`.  
 
 - **예제**:  
   ```lua
-  local trs = me:traces()
+  local trs = me:achievements()
   for i, t in ipairs(trs) do
-      me:message("Trace[" .. i .. "] ID: " .. t:id())
+      me:message("Achievement[" .. i .. "] ID: " .. t:id())
   end
   ```
 ---
 
-### `trace`
-#### `trace(index:number)`
+### `achievement`
+#### `achievement(index:number)`
 
 - **설명**:  
   캐릭터의 발자취 목록 중 `index`(1 기반)에 해당하는 객체를 반환합니다.  
@@ -983,58 +983,58 @@
   - **`index:number`**: 1 기반 인덱스.  
 
 - **반환값**:  
-  - **`trace_obj`**: 해당 인덱스의 발자취 객체.  
+  - **`achievement_obj`**: 해당 인덱스의 발자취 객체.  
   - 없으면 **`nil`**.  
 
 - **예제**:  
   ```lua
-  local t1 = me:trace(1)
+  local t1 = me:achievement(1)
   if t1 == nil then
-      me:message("No trace at index 1")
+      me:message("No achievement at index 1")
   else
-      me:message("Trace 1 ID: " .. t1:id())
+      me:message("Achievement 1 ID: " .. t1:id())
   end
   ```
 ---
 
-### `push_trace`
-#### `push_trace(trace_id_or_obj, [text:string])`
+### `push_achievement`
+#### `push_achievement(achievement_id_or_obj, [text:string])`
 
 - **설명**:  
   캐릭터의 발자취 목록에 새로운 발자취를 추가합니다.  
-  1. **`trace_id:number`**: `ctx.model.trace`에서 유효한 ID를 전달하면, 해당 모델을 사용하여 발자취 추가.  
-  2. **`trace_obj:fb.game.trace`**: 이미 생성된 발자취 객체를 전달하면, 해당 객체를 추가.  
+  1. **`achievement_id:number`**: `ctx.model.achievement`에서 유효한 ID를 전달하면, 해당 모델을 사용하여 발자취 추가.  
+  2. **`achievement_obj:fb.game.achievement`**: 이미 생성된 발자취 객체를 전달하면, 해당 객체를 추가.  
   3. `text:string`을 지정하면, 해당 문자열을 발자취 설명에 추가합니다.  
 
 - **파라미터**:  
-  - **`trace_id:number`** | **`trace_obj:fb.game.trace`**: 추가할 발자취 모델 혹은 객체.  
+  - **`achievement_id:number`** | **`achievement_obj:fb.game.achievement`**: 추가할 발자취 모델 혹은 객체.  
   - **`text:string`**: 발자취 설명 문자열.  
 
 - **반환값**:  
-  - **`trace_obj`**: 추가된 새 발자취 객체.  
+  - **`achievement_obj`**: 추가된 새 발자취 객체.  
   - 중복되거나 유효하지 않으면 **`nil`**.  
 
 - **예제**:  
   ```lua
   -- ID로 발자취 추가
-  local new_tr = me:push_trace(5, "Found secret route")
+  local new_tr = me:push_achievement(5, "Found secret route")
   if new_tr ~= nil then
-      me:message("Pushed trace ID 5")
+      me:message("Pushed achievement ID 5")
   end
 
   -- 이미 생성된 발자취 객체 추가
-  local existing = me:trace(1)
+  local existing = me:achievement(1)
   if existing ~= nil then
-      local t2 = me:push_trace(existing, "Updated trace")
+      local t2 = me:push_achievement(existing, "Updated achievement")
       if t2 ~= nil then
-          me:message("Pushed existing trace")
+          me:message("Pushed existing achievement")
       end
   end
   ```
 ---
 
-### `erase_trace`
-#### `erase_trace(index:number)`
+### `erase_achievement`
+#### `erase_achievement(index:number)`
 
 - **설명**:  
   캐릭터의 `index`(1 기반)에 해당하는 발자취를 삭제합니다.  
@@ -1047,11 +1047,11 @@
 
 - **예제**:  
   ```lua
-  local ok = me:erase_trace(2)
+  local ok = me:erase_achievement(2)
   if ok then
-      me:message("Erased trace 2")
+      me:message("Erased achievement 2")
   else
-      me:message("Failed to erase trace 2")
+      me:message("Failed to erase achievement 2")
   end
   ```
 ---

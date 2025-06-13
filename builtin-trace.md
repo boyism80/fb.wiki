@@ -1,6 +1,6 @@
-## Built-in Functions Documentation (Trace)
+## Built-in Functions Documentation (Achievement)
 
-이 문서는 기록(trace) 타입의 객체가 사용할 수 있는 함수들을 설명합니다.
+이 문서는 기록(achievement) 타입의 객체가 사용할 수 있는 함수들을 설명합니다.
 
 - [id](#id)
 - [look](#look)
@@ -20,8 +20,8 @@
   - `number` — ID 값
 - **예제**:  
   ```lua
-  local trace_obj = --[[fb.game.trace 객체]]
-  me:message("Trace ID: " .. trace_obj:id())
+  local achievement_obj = --[[fb.game.achievement 객체]]
+  me:message("Achievement ID: " .. achievement_obj:id())
   ```
 
 ---
@@ -37,8 +37,8 @@
   - `number` — 외형 ID
 - **예제**:  
   ```lua
-  local trace_obj = --[[fb.game.trace 객체]]
-  me:message("Trace look: " .. trace_obj:look())
+  local achievement_obj = --[[fb.game.achievement 객체]]
+  me:message("Achievement look: " .. achievement_obj:look())
   ```
 
 ---
@@ -54,8 +54,8 @@
   - `number` — 색상 값
 - **예제**:  
   ```lua
-  local trace_obj = --[[fb.game.trace 객체]]
-  me:message("Trace color: " .. trace_obj:color())
+  local achievement_obj = --[[fb.game.achievement 객체]]
+  me:message("Achievement color: " .. achievement_obj:color())
   ```
 
 ---
@@ -71,6 +71,6 @@
   - `string` — 설명 텍스트
 - **예제**:  
   ```lua
-  local trace_obj = --[[fb.game.trace 객체]]
-  me:message("Trace text: " .. trace_obj:text())
+  local achievement_obj = --[[fb.game.achievement 객체]]
+  me:message("Achievement text: " .. achievement_obj:text())
   ```

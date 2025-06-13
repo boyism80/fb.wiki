@@ -11,7 +11,7 @@
 * [item](builtin-item)
 * [equipment](builtin-equipment)
 * [weapon](builtin-weapon)
-* [trace](builtin-trace)
+* [achievement](builtin-achievement)
 * [spell](builtin-spell)
 * [buff](builtin-buff)
 * [group](builtin-group)

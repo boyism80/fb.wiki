@@ -2,19 +2,19 @@
 
 ## Table of Contents
 
-- [fb.model.spell](#fbmodelspell)
-- [fb.model.map](#fbmodelmap)
-- [fb.model.object](#fbmodelobject)
-- [fb.model.mob](#fbmodelmob)
-- [fb.model.npc](#fbmodelnpc)
-- [fb.model.life](#fbmodellife)
-- [fb.model.item](#fbmodelitem)
-- [fb.model.weapon](#fbmodelweapon)
-- [fb.model.trace](#fbmodeltrace)
+- [fb.model.spell](#fb.model.spell)
+- [fb.model.map](#fb.model.map)
+- [fb.model.object](#fb.model.object)
+- [fb.model.mob](#fb.model.mob)
+- [fb.model.npc](#fb.model.npc)
+- [fb.model.life](#fb.model.life)
+- [fb.model.item](#fb.model.item)
+- [fb.model.weapon](#fb.model.weapon)
+- [fb.model.achievement](#fb.model.achievement)
 
 ---
 ### fb.model.spell
-<a name="fbmodelspell"></a>
+<a name="fb.model.spell"></a>
 
 **Model**: `fb::model::spell`
 
@@ -51,7 +51,7 @@ me:message("message -> " .. model:message()))
 
 ---
 ### fb.model.map
-<a name="fbmodelmap"></a>
+<a name="fb.model.map"></a>
 
 **Model**: `fb::model::map`
 
@@ -117,7 +117,7 @@ me:message("option -> " .. model:option()))
 
 ---
 ### fb.model.object
-<a name="fbmodelobject"></a>
+<a name="fb.model.object"></a>
 
 **Model**: `fb::model::object`
 
@@ -153,7 +153,7 @@ me:message("color -> " .. model:color()))
 
 ---
 ### fb.model.mob
-<a name="fbmodelmob"></a>
+<a name="fb.model.mob"></a>
 
 **Model**: `fb::model::mob`
 
@@ -199,7 +199,7 @@ me:message("drop -> " .. model:drop()))
 
 ---
 ### fb.model.npc
-<a name="fbmodelnpc"></a>
+<a name="fb.model.npc"></a>
 
 **Model**: `fb::model::npc`
 
@@ -245,7 +245,7 @@ me:message("buy_price -> " .. model:buy_price()))
 
 ---
 ### fb.model.life
-<a name="fbmodellife"></a>
+<a name="fb.model.life"></a>
 
 **Model**: `fb::model::life`
 
@@ -273,7 +273,7 @@ me:message("Current MP: " .. model:mp())
 
 ---
 ### fb.model.item
-<a name="fbmodelitem"></a>
+<a name="fb.model.item"></a>
 
 **Model**: `fb::model::item`
 
@@ -360,7 +360,7 @@ me:message("deposit_price -> " .. model:deposit_price()))
 
 ---
 ### fb.model.weapon
-<a name="fbmodelweapon"></a>
+<a name="fb.model.weapon"></a>
 
 **Model**: `fb::model::weapon`
 
@@ -405,10 +405,10 @@ me:message("type -> " .. model:type()))
 ```
 
 ---
-### fb.model.trace
-<a name="fbmodeltrace"></a>
+### fb.model.achievement
+<a name="fb.model.achievement"></a>
 
-**Model**: `fb::model::trace`
+**Model**: `fb::model::achievement`
 
 #### `id()`
 1. **설명**: 추적 정보의 고유 ID를 반환합니다.
