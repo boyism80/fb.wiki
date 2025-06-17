@@ -50,18 +50,21 @@
 ---
 
 ### nears
-#### `nears()`
+#### `nears(map:fb.game.map, position:table)`
 
 - **설명**:  
-  클랜장 주변에 있는 캐릭터(`fb.model.character`) 객체 리스트를 배열 형태로 반환합니다.
+  지정된 맵의 특정 위치 주변에 있는 캐릭터(`fb.model.character`) 객체 리스트를 배열 형태로 반환합니다.
 - **파라미터**:  
-  - 없음
+  - `map:fb.game.map` — 검색할 맵 객체
+  - `position:table` — 검색할 위치 좌표 (x, y 값을 가진 테이블)
 - **반환값**:  
   - `table` — `fb.model.character` 객체들의 리스트
 - **예제**:  
   ```lua
   local clan_obj = --[[fb.game.clan 객체]]
-  local close_chars = clan_obj:nears()
+  local map_obj = --[[fb.game.map 객체]]
+  local pos = {100, 200}  -- x=100, y=200
+  local close_chars = clan_obj:nears(map_obj, pos)
   for _, ch in ipairs(close_chars) do
       me:message("Nearby: " .. ch:name())
   end

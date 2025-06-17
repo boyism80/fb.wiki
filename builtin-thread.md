@@ -6,4 +6,4 @@
 
 ---
 
-현재 `lib/src/thread.builtin.cpp`에는 Lua 빌트인 함수가 등록되어 있지 않습니다.
+현재 `fb/lib/src/thread.builtin.cpp`에는 Lua 빌트인 함수가 등록되어 있지 않습니다.

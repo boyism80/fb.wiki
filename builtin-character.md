@@ -1,70 +1,84 @@
-## Built-in Functions Documentation (Character)
+# Built-in Functions Documentation (Character)
 
 이 문서는 캐릭터 타입의 객체가 사용할 수 있는 함수들을 설명합니다.
 
-- [look](#look)
-- [color](#color)
-- [sex](#sex)
-- [money](#money)
-- [exp](#exp)
-- [item](#item)
-- [items](#items)
-- [equipments](#equipments)
-- [dropitem](#dropitem)
-- [mkitem](#mkitem)
-- [rmitem](#rmitem)
-- [state](#state)
-- [disguise](#disguise)
-- [class](#class)
-- [promotion](#promotion)
-- [level](#level)
-- [assert_state](#assert_state)
-- [admin](#admin)
-- [deposited_money](#deposited_money)
-- [stored_item](#stored_item)
-- [store_item](#store_item)
-- [retrieve_item](#retrieve_item)
-- [group](#group)
-- [create_group](#create_group)
-- [clan](#clan)
-- [create_clan](#create_clan)
-- [destroy_clan](#destroy_clan)
-- [achievements](#achievements)
-- [achievement](#achievement)
-- [push_achievement](#push_achievement)
-- [erase_achievement](#erase_achievement)
-- [whisper](#whisper)
-- [assert_state](#assert_state)
-- [nation](#nation)
-- [weapon](#weapon)
-- [title](#title)
-- [gain](#gain)
-- [weapon_damage](#weapon_damage)
-- [detect](#detect)
-- [spawn_mob](#spawn_mob)
-- [spawned_mobs](#spawned_mobs)
-- [base_hp](#base_hp)
-- [base_mp](#base_mp)
-- [base_str](#base_str)
-- [base_dex](#base_dex)
-- [base_int](#base_int)
-- [base_dam](#base_dam)
-- [base_hit](#base_hit)
-- [armor_color](#armor_color)
-- [mkspell](#mkspell)
-- [rmspell](#rmspell)
-- [world](#world)
-- [script](#script)
-- [ad](#ad)
-- [web](#web)
-- [birthday](#birthday)
-- [active](#active)
-- [dialog](#dialog)
-- [list](#list)
-- [input](#input)
-- [menu](#menu)
-- [slot](#slot)
-- [super_hidden](#super_hidden)
+## Table of Contents
+- [기본 정보 관련 함수](#basic-info-functions)
+  - [look](#look)
+  - [color](#color)
+  - [sex](#sex)
+  - [birthday](#birthday)
+  - [active](#active)
+  - [title](#title)
+- [스탯 관련 함수](#stat-functions)
+  - [level](#level)
+  - [exp](#exp)
+  - [base_hp](#base_hp)
+  - [base_mp](#base_mp)
+  - [base_str](#base_str)
+  - [base_dex](#base_dex)
+  - [base_int](#base_int)
+  - [base_dam](#base_dam)
+  - [base_hit](#base_hit)
+- [아이템 관련 함수](#item-functions)
+  - [item](#item)
+  - [items](#items)
+  - [equipments](#equipments)
+  - [dropitem](#dropitem)
+  - [mkitem](#mkitem)
+  - [rmitem](#rmitem)
+  - [weapon](#weapon)
+  - [weapon_damage](#weapon_damage)
+  - [armor_color](#armor_color)
+- [상태 및 외형 관련 함수](#state-functions)
+  - [state](#state)
+  - [assert_state](#assert_state)
+  - [disguise](#disguise)
+  - [super_hide](#super_hide)
+- [클래스 및 승급 관련 함수](#class-functions)
+  - [class](#class)
+  - [promotion](#promotion)
+- [저장소 관련 함수](#storage-functions)
+  - [deposited_money](#deposited_money)
+  - [stored_item](#stored_item)
+  - [store_item](#store_item)
+  - [retrieve_item](#retrieve_item)
+- [그룹 및 클랜 관련 함수](#group-clan-functions)
+  - [group](#group)
+  - [create_group](#create_group)
+  - [clan](#clan)
+  - [create_clan](#create_clan)
+  - [destroy_clan](#destroy_clan)
+- [업적 관련 함수](#achievement-functions)
+  - [achievements](#achievements)
+  - [achievement](#achievement)
+  - [push_achievement](#push_achievement)
+  - [erase_achievement](#erase_achievement)
+- [커뮤니케이션 관련 함수](#communication-functions)
+  - [whisper](#whisper)
+  - [send_mail](#send_mail)
+  - [dialog](#dialog)
+  - [list](#list)
+  - [input](#input)
+  - [menu](#menu)
+- [게임 시스템 관련 함수](#system-functions)
+  - [nation](#nation)
+  - [gain](#gain)
+  - [detect](#detect)
+  - [world](#world)
+  - [script](#script)
+  - [ad](#ad)
+  - [web](#web)
+  - [slot](#slot)
+- [몹 관련 함수](#mob-functions)
+  - [spawn_mob](#spawn_mob)
+  - [spawned_mobs](#spawned_mobs)
+  - [creature](#creature)
+  - [teleport](#teleport)
+  - [summon](#summon)
+- [마법 관련 함수](#spell-functions)
+  - [mkspell](#mkspell)
+  - [rmspell](#rmspell)
 
 
 ---
@@ -603,36 +617,6 @@
   ```
 ---
 
-### `admin`
-  호출된 객체(self)의 인자가 없을 때, 캐릭터의 관리자 권한 여부를 `true/false`로 반환합니다하거나 `value:boolean`을 전달하면, 캐릭터의 관리자 권한을 설정합니다.
-
-#### `admin()`
-- **설명**:  
-  인자가 없을 때, 캐릭터의 관리자 권한 여부를 `true/false`로 반환합니다
-- **파라미터**: 없음
-- **반환값**: `boolean`
-- **예제**:
-  ```lua
-  -- Getter 예제: 관리자 여부 확인
-  local is_admin = me:admin()
-  me:message("Is admin? " .. tostring(is_admin))
-  ```
-
-#### `admin(value:boolean)`
-- **설명**:  
-  `value:boolean`을 전달하면, 캐릭터의 관리자 권한을 설정합니다
-- **파라미터**:
-  - **`value:boolean`**: `true`면 관리자 권한 부여, `false`면 해제.
-- **반환값**: 없음
-- **예제**:
-  ```lua
-  -- Setter 예제: 관리자 권한 부여
-  me:admin(true)
-  me:message("Granted admin privileges")
-  ```
-
----
-
 ### `deposited_money`
   호출된 객체(self)의 인자가 없을 때, 캐릭터가 은행에 예치한 금전을 반환합니다하거나 `value:number`를 전달하면, 은행 예치 금전을 해당 값으로 설정합니다.
 
@@ -1071,6 +1055,21 @@
   me:whisper("다람쥐", "Hello there!")
   ```
 ---
+
+### `send_mail`
+#### `send_mail(target:string, title:string, content:string[, items:table])`
+- **설명**:  
+  지정된 대상에게 메일을 보냅니다.
+- **파라미터**:
+  - **`target:string`**: 메일을 받을 캐릭터의 이름
+  - **`title:string`**: 메일 제목
+  - **`content:string`**: 메일 내용
+  - **`items:table`**: (선택) 첨부할 아이템 목록
+- **반환값**: 없음
+- **예제**:
+  ```lua
+  me:send_mail("운영자", "테스트", "안녕하세요")
+  ```
 
 ### `assert_state`
 #### `assert_state(states...)`  
@@ -1874,13 +1873,13 @@
   - **기본 모드** (인자 2개):  
     - `target`과 `prompt:string`만 전달하면, 단순 문자열 입력창을 띄웁니다.  
     - 사용자가 값을 입력하고 확인하면, 입력된 문자열을 반환합니다.  
-    - 사용자가 “Quit”(취소) 버튼을 누르면 `nil`을 반환합니다.  
+    - 사용자가 "Quit"(취소) 버튼을 누르면 `nil`을 반환합니다.  
   - **확장 모드** (인자 ≥ 4개):  
     - `prompt:string` 외에 `prefix:string`, `suffix:string`, `length:number`, `prev:boolean`을 전달하여,  
       - 입력 필드 위쪽에 `prefix`를, 아래쪽에 `suffix`를 고정으로 표시할 수 있습니다.  
       - `length:number`를 지정하면 입력 가능한 최대 글자 수를 제한합니다 (`uint8_t` 범위).  
-      - `prev:boolean`이 `true`이면 “Prev” 버튼을 함께 표시합니다.  
-    - 사용자가 “Quit” 버튼을 누르면 `DIALOG_RESULT_QUIT` 값을 반환합니다.  
+      - `prev:boolean`이 `true`이면 "Prev" 버튼을 함께 표시합니다.  
+    - 사용자가 "Quit" 버튼을 누르면 `DIALOG_RESULT_QUIT` 값을 반환합니다.  
 
 - **파라미터**:  
   1. **`target:fb.game.object|fb.model.object`**  
@@ -1894,7 +1893,7 @@
   5. **`length:number`**  
      입력 가능한 최대 글자 수 (`uint8_t` 범위). 지정하지 않으면 제한 없음.  
   6. **`prev:boolean`**  
-     `true`로 설정 시 “Prev” 버튼을 함께 표시합니다. 기본값은 `false`.  
+     `true`로 설정 시 "Prev" 버튼을 함께 표시합니다. 기본값은 `false`.  
 
 - **반환값**:  
   - **`string`** : 사용자가 입력한 문자열.  
@@ -2011,21 +2010,21 @@
   ```
 
 ---
-### `super_hidden`
+### `super_hide`
   호출된 객체(self)의 인자가 없을 때, 캐릭터의 현재 슈퍼 히든 모드를 확인합니다. `value:bool`를 전달하면, 캐릭터의 슈퍼 히든 모드를 설정합니다.
 
-#### `super_hidden()`
+#### `super_hide()`
 - **설명**:  
   인자가 없을 때, 캐릭터의 슈퍼 히든 상태인지를 확인합니다.
 - **파라미터**: 없음
 - **반환값**: `bool`
 - **예제**:
   ```lua
-  local hidden = me:super_hidden()
-  me:message("Current super_hidden ID: " .. hidden)
+  local hidden = me:super_hide()
+  me:message("Current super_hide ID: " .. hidden)
   ```
 
-#### `super_hidden(value:bool)`
+#### `super_hide(value:bool)`
 - **설명**:  
   `value:bool`를 전달하면, 슈퍼 히든 모드를 설정합니다.
 - **파라미터**:
@@ -2033,6 +2032,45 @@
 - **반환값**: 없음
 - **예제**:
   ```lua
-  me:super_hidden(true)
-  me:message("super_hidden on")
+  me:super_hide(true)
+  me:message("super_hide on")
+  ```
+
+### `creature`
+#### `creature()`
+- **설명**:  
+  캐릭터의 생명체 타입을 반환합니다.
+- **파라미터**: 없음
+- **반환값**: `number` (CREATURE enum 값)
+- **예제**:
+  ```lua
+  local creature_type = me:creature()
+  me:message("Creature type: " .. creature_type)
+  ```
+
+### `teleport`
+#### `teleport(map:fb.game.map, x:number, y:number)`
+- **설명**:  
+  캐릭터를 지정된 맵의 좌표로 순간이동시킵니다.
+- **파라미터**:
+  - **`map:fb.game.map`**: 이동할 맵
+  - **`x:number`**: x 좌표
+  - **`y:number`**: y 좌표
+- **반환값**: 없음
+- **예제**:
+  ```lua
+  local map = --[[fb.game.map 객체]]
+  me:teleport(map, 100, 200)
+  ```
+
+### `summon`
+#### `summon(target:string)`
+- **설명**:  
+  지정된 캐릭터를 현재 위치로 소환합니다.
+- **파라미터**:
+  - **`target:string`**: 소환할 캐릭터의 이름
+- **반환값**: 없음
+- **예제**:
+  ```lua
+  me:summon("운영자")
   ```

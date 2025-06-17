@@ -50,19 +50,19 @@
 #### `nears(map:fb.game.map, position:table)`
 
 - **설명**:  
-  지정한 맵 내에서 주어진 `position` 좌표 주변에 있는 그룹 멤버 이름 리스트를 반환합니다.
+  지정한 맵 내에서 주어진 `position` 좌표 주변에 있는 그룹 멤버 객체 리스트를 반환합니다.
 - **파라미터**:  
   - `map:fb.game.map` — 대상 맵 객체  
   - `position:table` — 좌표 테이블 `{x, y}` (인덱스 1: x, 2: y)
 - **반환값**:  
-  - `table` — `string` 타입 멤버 이름 리스트
+  - `table` — `fb.game.character` 타입 멤버 객체 리스트
 - **예제**:  
   ```lua
   local group_obj = --[[fb.game.group 객체]]
   local map_obj = fb.model.map:get("국내성")
   local nearby = group_obj:nears(map_obj, {100, 200})
-  for _, name in ipairs(nearby) do
-      me:message("Nearby: " .. name)
+  for _, member in ipairs(nearby) do
+      me:message("Nearby: " .. member:name())
   end
   ```
 

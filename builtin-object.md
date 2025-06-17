@@ -2,6 +2,8 @@
 
 이 문서는 오브젝트 타입의 객체가 사용할 수 있는 함수들을 설명합니다. npc, item, mob, character 모두 object 타입을 상속하므로 어떠한 객체라도 모두 사용할 수 있습니다.
 
+- [__eq](#__eq)
+- [__tostring](#__tostring)
 - [model](#model)
 - [id](#id)
 - [name](#name)
@@ -29,6 +31,39 @@
 ---
 ## Object functions
 
+### `__eq`
+#### `__eq(other:object)`
+
+- **설명**:  
+  두 객체가 동일한지 비교합니다. 객체의 sequence 값을 비교합니다.
+- **파라미터**:
+  - **`other:object`** : 비교할 다른 객체
+- **반환값**:
+  불리언 (true 또는 false)
+- **예제**:
+  ```lua
+  local other = name2ch("다른캐릭터")
+  if me == other then
+      me:message("Same object")
+  end
+  ```
+
+---
+### `__tostring`
+#### `__tostring()`
+
+- **설명**:  
+  객체를 문자열로 변환할 때 호출됩니다. 객체의 이름을 반환합니다.
+- **파라미터**: 없음
+- **반환값**:
+  문자열 (객체의 이름)
+- **예제**:
+  ```lua
+  local str = tostring(me)  -- me:name()과 동일
+  me:message("Object string: " .. str)
+  ```
+
+---
 ### `model`
 #### `model()`
 
@@ -87,25 +122,30 @@
 
 ---
 ### `position`
-#### `position([pos_table]:{x, y}, [x, y]:number, number)`
+#### `position()`
+#### `position(pos_table:{x, y})`
+#### `position(x:number, y:number)`
 
 - **설명**:  
   호출된 객체(self)의 좌표를 가져오거나 설정합니다.
 - **파라미터**:
-  - **`pos_table:{x, y}`** : 좌표 {x, y} 테이블(선택)
-  - **`x, y:number, number`** : 개별 X, Y 좌표(선택)
+  - **`pos_table:{x, y}`** : 좌표 {x, y} 테이블
+    또는
+  - **`x:number`** : X 좌표
+  - **`y:number`** : Y 좌표
 - **반환값**:
-  getter: x, y (숫자, 숫자); setter: 없음
+  getter: x, y (숫자, 숫자)  
+  setter: 없음
 - **예제**:
   ```lua
-  -- Get position
+  -- 현재 위치 가져오기
   local pos_x, pos_y = me:position()
   me:message("Current pos: " .. pos_x .. "," .. pos_y)
 
-  -- Set position (table)
+  -- 테이블로 위치 설정
   me:position({150, 200})
 
-  -- Set position (args)
+  -- 개별 좌표로 위치 설정
   me:position(100, 120)
   ```
 
@@ -178,11 +218,19 @@
   버프 객체 또는 nil
 - **예제**:
   ```lua
+  -- 이름으로 버프 적용
   local buff_obj = me:buff("무장", 60, me)
   if buff_obj == nil then
       me:message("Failed to apply buff.")
   else
       me:message("Buff applied.")
+  end
+
+  -- 스펠 객체로 버프 적용
+  local spell = spell2model("보호")
+  local buff_obj = me:buff(spell, 30)
+  if buff_obj then
+      me:message("Protection buff applied.")
   end
   ```
 

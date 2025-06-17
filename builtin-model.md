@@ -92,7 +92,11 @@ me:message("root -> " .. model:root()))
 3. **반환값**: `table` | `nil`
 4. **예제**:
 ```lua
-me:message("cardinal -> " .. model:cardinal()))
+local model = --[[fb.model.map 객체]]
+local east_map = model:cardinal(CARDINAL_DIRECTION_EAST)
+if east_map then
+    me:message("East map: " .. east_map.id)
+end
 ```
 
 #### `revive()`
@@ -191,10 +195,14 @@ me:message("damage -> " .. model:damage()))
 1. **설명**: 몬스터의 드롭 정보를 담은 테이블을 반환합니다.
 2. **파라미터**:
    - 없음
-3. **반환값**: `table`: 드롭 정보 목록
+3. **반환값**: `table`: 드롭 정보 목록 (각 항목은 `{id=아이템ID, count=개수, percent=확률}` 형식)
 4. **예제**:
 ```lua
-me:message("drop -> " .. model:drop()))
+local model = --[[fb.model.mob 객체]]
+local drops = model:drop()
+for _, drop in ipairs(drops) do
+    me:message(string.format("Drop: %d x%d (%.2f%%)", drop.id, drop.count, drop.percent))
+end
 ```
 
 ---
@@ -411,41 +419,45 @@ me:message("type -> " .. model:type()))
 **Model**: `fb::model::achievement`
 
 #### `id()`
-1. **설명**: 추적 정보의 고유 ID를 반환합니다.
+1. **설명**: 업적의 고유 ID를 반환합니다.
 2. **파라미터**:
    - 없음
-3. **반환값**: `number`: ID 값
+3. **반환값**: `number`: 업적 ID
 4. **예제**:
 ```lua
-me:message("id -> " .. model:id()))
+local model = --[[fb.model.achievement 객체]]
+me:message("Achievement ID: " .. model:id())
 ```
 
 #### `look()`
-1. **설명**: 추적 정보의 외형 ID를 반환합니다.
+1. **설명**: 업적의 외형 ID를 반환합니다.
 2. **파라미터**:
    - 없음
 3. **반환값**: `number`: 외형 ID
 4. **예제**:
 ```lua
-me:message("look -> " .. model:look()))
+local model = --[[fb.model.achievement 객체]]
+me:message("Achievement Look: " .. model:look())
 ```
 
 #### `color()`
-1. **설명**: 추적 정보의 색상 값을 반환합니다.
+1. **설명**: 업적의 색상 값을 반환합니다.
 2. **파라미터**:
    - 없음
 3. **반환값**: `number`: 색상 값
 4. **예제**:
 ```lua
-me:message("color -> " .. model:color()))
+local model = --[[fb.model.achievement 객체]]
+me:message("Achievement Color: " .. model:color())
 ```
 
 #### `text()`
-1. **설명**: 추적 정보의 설명 텍스트를 반환합니다.
+1. **설명**: 업적의 설명 텍스트를 반환합니다.
 2. **파라미터**:
    - 없음
 3. **반환값**: `string`: 설명 텍스트
 4. **예제**:
 ```lua
-me:message("text -> " .. model:text()))
+local model = --[[fb.model.achievement 객체]]
+me:message("Achievement Text: " .. model:text())
 ```

@@ -101,17 +101,24 @@
   end
   ```
 
-#### `rename(name:string)`
+#### `rename(name:string|nil)`
 
 - **설명**:  
-  무기 객체의 커스텀 이름을 `name`으로 설정합니다.
+  무기 객체의 커스텀 이름을 설정하거나 초기화합니다.  
+  `name`이 문자열이면 해당 이름으로 설정하고, `nil`이면 커스텀 이름을 초기화합니다.
 - **파라미터**:  
-  - `name:string` — 설정할 커스텀 이름
+  - `name:string|nil` — 설정할 커스텀 이름 또는 `nil`(초기화)
 - **반환값**:  
-  - 없음
+  - `boolean` (`false`) — 무기 객체가 아닐 때
+  - 없음 — 성공 시
 - **예제**:  
   ```lua
   local item_obj = --[[ fb.game.item 객체 ]]
+  -- 이름 설정
   item_obj:rename("Legendary Sword")
   me:message("Renamed item")
+  
+  -- 이름 초기화
+  item_obj:rename(nil)
+  me:message("Reset custom name")
   ```

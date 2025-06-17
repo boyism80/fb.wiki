@@ -106,54 +106,34 @@
 
 ---
 
-### nears
-#### `nears(position:table[, type:number])`
-
-- **설명**:  
-  주어진 좌표 주변에 있는 오브젝트(`fb.game.object`) 리스트를 반환합니다.  
-  `type`은 객체 유형(`OBJECT_TYPE_*` enum)이며, 기본값은 `OBJECT_TYPE_UNKNOWN`입니다.
-- **파라미터**:  
-  - `position:table` — `{x, y}` 좌표  
-  - `[type:number]` — 객체 유형 (선택, 기본값 `OBJECT_TYPE_UNKNOWN`)
-- **반환값**:  
-  - `table` — `fb.game.object` 객체 리스트
-- **예제**:  
-  ```lua
-  local map_obj = --[[fb.game.map 객체]]
-  local nearby = map_obj:nears({100, 200})
-  for _, obj in ipairs(nearby) do
-      me:message("Nearby object: " .. obj:look())
-  end
-  ```
-
----
-
 ### movable
-#### `movable(obj:userdata[, step:number])`
 #### `movable(obj:userdata, position:table)`
 #### `movable(obj:userdata, x:number, y:number)`
+#### `movable(obj:userdata[, step:number])`
 
 - **설명**:  
-  지정한 위치 또는 캐릭터 전방(`step` 거리) 위치가 이동 가능한지 여부를 반환합니다.  
+  지정한 위치 또는 오브젝트 전방(`step` 거리) 위치가 이동 가능한지 여부를 반환합니다.  
 - **파라미터**:  
-  1. `obj:userdata` — 오브젝트 객체
+  1. `obj:userdata` — 이동 가능 여부를 체크할 오브젝트 객체
   2. `position:table` — `{x, y}` 좌표  
-  3. `x:number`, `y:number` — 좌표  
-  4. `step:number` — 전방 거리(선택, 기본값 `1`)  
+     또는  
+     `x:number`, `y:number` — 좌표  
+     또는  
+     `step:number` — 전방 거리(선택, 기본값 `1`)  
 - **반환값**:  
   - `boolean` — 이동 가능하면 `true`, 그렇지 않으면 `false`
 - **예제**:  
   ```lua
   local map_obj = --[[fb.game.map 객체]]
-
-  -- 테이블 좌표
-  me:message("Movable: " .. tostring(map_obj:movable({50, 50})))
-
-  -- 숫자 좌표
-  me:message("Movable: " .. tostring(map_obj:movable(50, 50)))
-
-  -- 캐릭터 전방 위치
   local ch = name2ch("운영자")
+
+  -- 테이블 좌표로 체크
+  me:message("Movable: " .. tostring(map_obj:movable(ch, {50, 50})))
+
+  -- 숫자 좌표로 체크
+  me:message("Movable: " .. tostring(map_obj:movable(ch, 50, 50)))
+
+  -- 캐릭터 전방 위치 체크
   me:message("Front movable: " .. tostring(map_obj:movable(ch, 2)))
   ```
 
@@ -291,4 +271,34 @@
   local map_obj = --[[fb.game.map 객체]]
   local obj = map_obj:at(12, 12)
   if obj then me:message("Object at location") end
+  ```
+
+---
+
+### nears
+#### `nears(position:table[, type:number])`
+
+- **설명**:  
+  주어진 좌표 주변에 있는 오브젝트(`fb.game.object`) 리스트를 반환합니다.  
+  `type`은 객체 유형(`OBJECT_TYPE_*` enum)이며, 기본값은 `OBJECT_TYPE_UNKNOWN`입니다.
+- **파라미터**:  
+  - `position:table` — `{x, y}` 좌표  
+  - `[type:number]` — 객체 유형 (선택, 기본값 `OBJECT_TYPE_UNKNOWN`)
+- **반환값**:  
+  - `table` — `fb.game.object` 객체 리스트
+- **예제**:  
+  ```lua
+  local map_obj = --[[fb.game.map 객체]]
+  
+  -- 모든 타입의 오브젝트 검색
+  local nearby = map_obj:nears({100, 200})
+  for _, obj in ipairs(nearby) do
+      me:message("Nearby object: " .. obj:look())
+  end
+
+  -- 특정 타입의 오브젝트만 검색
+  local nearby_chars = map_obj:nears({100, 200}, OBJECT_TYPE_CHARACTER)
+  for _, ch in ipairs(nearby_chars) do
+      me:message("Nearby character: " .. ch:look())
+  end
   ```

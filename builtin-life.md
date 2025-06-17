@@ -19,6 +19,37 @@
 - [attack](#attack)
 - [damage_rate](#damage_rate)
 - [damage_derate](#damage_derate)
+- [skill_damage_rate](#skill_damage_rate)
+- [paralysis](#paralysis)
+- [invincible](#invincible)
+- [cover](#cover)
+- [base_hp](#base_hp)
+- [buff_hp](#buff_hp)
+- [maxhp](#maxhp)
+- [base_mp](#base_mp)
+- [buff_mp](#buff_mp)
+- [maxmp](#maxmp)
+- [base_str](#base_str)
+- [buff_str](#buff_str)
+- [str](#str)
+- [base_dex](#base_dex)
+- [buff_dex](#buff_dex)
+- [dex](#dex)
+- [base_int](#base_int)
+- [buff_int](#buff_int)
+- [int](#int)
+- [base_phydef](#base_phydef)
+- [buff_phydef](#buff_phydef)
+- [phydef](#phydef)
+- [base_magdef](#base_magdef)
+- [buff_magdef](#buff_magdef)
+- [magdef](#magdef)
+- [base_dam](#base_dam)
+- [buff_dam](#buff_dam)
+- [dam](#dam)
+- [base_hit](#base_hit)
+- [buff_hit](#buff_hit)
+- [hit](#hit)
 
 
 ---
@@ -136,70 +167,445 @@
   ```
 
 ---
-### `mp`
-  호출된 객체(self)의 마나를 가져오거나 설정하는 두 가지 기능을 합니다.
+### `mp_up`
+#### `mp_up(value:number)`
 
-#### `mp()`
 - **설명**:  
-  호출된 객체(self)의 현재 마나를 반환합니다.
-- **파라미터**: 없음
-- **반환값**:  
-  getter: `number` (현재 MP)
+  호출된 객체(self)의 MP를 지정한 값만큼 증가시킵니다.
+- **파라미터**:
+  - **`value:number`** : 증가시킬 MP 값
+- **반환값**:
+  없음
 - **예제**:
   ```lua
-  -- MP 조회
-  local current_mp = me:mp()
-  me:message("Current MP: " .. current_mp)
+  me:mp_up(20)
   ```
-
-#### `mp(value:number)`
-- **설명**:  
-  호출된 객체(self)의 마나를 `value`로 설정합니다.
-- **파라미터**:  
-  - **`value:number`** : 설정할 마나 값
-- **반환값**:  
-  setter: 없음
-- **예제**:
-  ```lua
-  -- MP 설정
-  me:mp(50)
-  me:message("Set MP to 50")
-  ```
-
 
 ---
-### `mp`
-  호출된 객체(self)의 마나를 가져오거나 설정하는 두 가지 기능을 합니다.
+### `mp_down`
+#### `mp_down(value:number)`
 
-#### `mp`
-#### `mp()`
 - **설명**:  
-  호출된 객체(self)의 현재 마나를 반환합니다.
+  호출된 객체(self)의 MP를 지정한 값만큼 감소시킵니다.
+- **파라미터**:
+  - **`value:number`** : 감소시킬 MP 값
+- **반환값**:
+  없음
+- **예제**:
+  ```lua
+  me:mp_down(10)
+  ```
+
+---
+### `skill_damage_rate`
+#### `skill_damage_rate(value:number)`
+
+- **설명**:  
+  호출된 객체(self)의 스킬 데미지 배율을 설정합니다.
+- **파라미터**:
+  - **`value:number`** : 설정할 배율 값
+- **반환값**:
+  없음
+- **예제**:
+  ```lua
+  me:skill_damage_rate(1.5)  -- 스킬 데미지 50% 증가
+  ```
+
+---
+### `paralysis`
+#### `paralysis(value:boolean)`
+
+- **설명**:  
+  호출된 객체(self)의 마비 상태를 설정합니다.
+- **파라미터**:
+  - **`value:boolean`** : true면 마비 상태로, false면 해제
+- **반환값**:
+  없음
+- **예제**:
+  ```lua
+  me:paralysis(true)  -- 마비 상태로
+  ```
+
+---
+### `invincible`
+#### `invincible(value:boolean)`
+
+- **설명**:  
+  호출된 객체(self)의 무적 상태를 설정합니다.
+- **파라미터**:
+  - **`value:boolean`** : true면 무적 상태로, false면 해제
+- **반환값**:
+  없음
+- **예제**:
+  ```lua
+  me:invincible(true)  -- 무적 상태로
+  ```
+
+---
+### `cover`
+#### `cover(value:boolean)`
+
+- **설명**:  
+  호출된 객체(self)의 은신 상태를 설정합니다.
+- **파라미터**:
+  - **`value:boolean`** : true면 은신 상태로, false면 해제
+- **반환값**:
+  없음
+- **예제**:
+  ```lua
+  me:cover(true)  -- 은신 상태로
+  ```
+
+---
+### `base_hp`
+#### `base_hp()`
+
+- **설명**:  
+  호출된 객체(self)의 기본 HP를 반환합니다.
 - **파라미터**: 없음
-- **반환값**:  
-  getter: `number` (현재 MP)
+- **반환값**: `number` (기본 HP)
 - **예제**:
   ```lua
-  -- MP 조회
-  local current_mp = me:mp()
-  me:message("Current MP: " .. current_mp)
+  local base = me:base_hp()
   ```
 
-#### `mp`
-#### `mp(value:number)`
+---
+### `buff_hp`
+#### `buff_hp()`
+
 - **설명**:  
-  호출된 객체(self)의 마나를 `value`로 설정합니다.
-- **파라미터**:  
-  - **`value:number`** : 설정할 마나 값
-- **반환값**:  
-  setter: 없음
+  호출된 객체(self)의 버프로 인한 추가 HP를 반환합니다.
+- **파라미터**: 없음
+- **반환값**: `number` (버프 HP)
 - **예제**:
   ```lua
-  -- MP 설정
-  me:mp(50)
-  me:message("Set MP to 50")
+  local buff = me:buff_hp()
   ```
 
+---
+### `maxhp`
+#### `maxhp()`
+
+- **설명**:  
+  호출된 객체(self)의 최대 HP를 반환합니다.
+- **파라미터**: 없음
+- **반환값**: `number` (최대 HP)
+- **예제**:
+  ```lua
+  local max = me:maxhp()
+  ```
+
+---
+### `base_mp`
+#### `base_mp()`
+
+- **설명**:  
+  호출된 객체(self)의 기본 MP를 반환합니다.
+- **파라미터**: 없음
+- **반환값**: `number` (기본 MP)
+- **예제**:
+  ```lua
+  local base = me:base_mp()
+  ```
+
+---
+### `buff_mp`
+#### `buff_mp()`
+
+- **설명**:  
+  호출된 객체(self)의 버프로 인한 추가 MP를 반환합니다.
+- **파라미터**: 없음
+- **반환값**: `number` (버프 MP)
+- **예제**:
+  ```lua
+  local buff = me:buff_mp()
+  ```
+
+---
+### `maxmp`
+#### `maxmp()`
+
+- **설명**:  
+  호출된 객체(self)의 최대 MP를 반환합니다.
+- **파라미터**: 없음
+- **반환값**: `number` (최대 MP)
+- **예제**:
+  ```lua
+  local max = me:maxmp()
+  ```
+
+---
+### `base_str`
+#### `base_str()`
+
+- **설명**:  
+  호출된 객체(self)의 기본 힘을 반환합니다.
+- **파라미터**: 없음
+- **반환값**: `number` (기본 힘)
+- **예제**:
+  ```lua
+  local base = me:base_str()
+  ```
+
+---
+### `buff_str`
+#### `buff_str()`
+
+- **설명**:  
+  호출된 객체(self)의 버프로 인한 추가 힘을 반환합니다.
+- **파라미터**: 없음
+- **반환값**: `number` (버프 힘)
+- **예제**:
+  ```lua
+  local buff = me:buff_str()
+  ```
+
+---
+### `str`
+#### `str()`
+
+- **설명**:  
+  호출된 객체(self)의 총 힘을 반환합니다.
+- **파라미터**: 없음
+- **반환값**: `number` (총 힘)
+- **예제**:
+  ```lua
+  local total = me:str()
+  ```
+
+---
+### `base_dex`
+#### `base_dex()`
+
+- **설명**:  
+  호출된 객체(self)의 기본 민첩을 반환합니다.
+- **파라미터**: 없음
+- **반환값**: `number` (기본 민첩)
+- **예제**:
+  ```lua
+  local base = me:base_dex()
+  ```
+
+---
+### `buff_dex`
+#### `buff_dex()`
+
+- **설명**:  
+  호출된 객체(self)의 버프로 인한 추가 민첩을 반환합니다.
+- **파라미터**: 없음
+- **반환값**: `number` (버프 민첩)
+- **예제**:
+  ```lua
+  local buff = me:buff_dex()
+  ```
+
+---
+### `dex`
+#### `dex()`
+
+- **설명**:  
+  호출된 객체(self)의 총 민첩을 반환합니다.
+- **파라미터**: 없음
+- **반환값**: `number` (총 민첩)
+- **예제**:
+  ```lua
+  local total = me:dex()
+  ```
+
+---
+### `base_int`
+#### `base_int()`
+
+- **설명**:  
+  호출된 객체(self)의 기본 지능을 반환합니다.
+- **파라미터**: 없음
+- **반환값**: `number` (기본 지능)
+- **예제**:
+  ```lua
+  local base = me:base_int()
+  ```
+
+---
+### `buff_int`
+#### `buff_int()`
+
+- **설명**:  
+  호출된 객체(self)의 버프로 인한 추가 지능을 반환합니다.
+- **파라미터**: 없음
+- **반환값**: `number` (버프 지능)
+- **예제**:
+  ```lua
+  local buff = me:buff_int()
+  ```
+
+---
+### `int`
+#### `int()`
+
+- **설명**:  
+  호출된 객체(self)의 총 지능을 반환합니다.
+- **파라미터**: 없음
+- **반환값**: `number` (총 지능)
+- **예제**:
+  ```lua
+  local total = me:int()
+  ```
+
+---
+### `base_phydef`
+#### `base_phydef()`
+
+- **설명**:  
+  호출된 객체(self)의 기본 물리 방어력을 반환합니다.
+- **파라미터**: 없음
+- **반환값**: `number` (기본 물리 방어력)
+- **예제**:
+  ```lua
+  local base = me:base_phydef()
+  ```
+
+---
+### `buff_phydef`
+#### `buff_phydef()`
+
+- **설명**:  
+  호출된 객체(self)의 버프로 인한 추가 물리 방어력을 반환합니다.
+- **파라미터**: 없음
+- **반환값**: `number` (버프 물리 방어력)
+- **예제**:
+  ```lua
+  local buff = me:buff_phydef()
+  ```
+
+---
+### `phydef`
+#### `phydef()`
+
+- **설명**:  
+  호출된 객체(self)의 총 물리 방어력을 반환합니다.
+- **파라미터**: 없음
+- **반환값**: `number` (총 물리 방어력)
+- **예제**:
+  ```lua
+  local total = me:phydef()
+  ```
+
+---
+### `base_magdef`
+#### `base_magdef()`
+
+- **설명**:  
+  호출된 객체(self)의 기본 마법 방어력을 반환합니다.
+- **파라미터**: 없음
+- **반환값**: `number` (기본 마법 방어력)
+- **예제**:
+  ```lua
+  local base = me:base_magdef()
+  ```
+
+---
+### `buff_magdef`
+#### `buff_magdef()`
+
+- **설명**:  
+  호출된 객체(self)의 버프로 인한 추가 마법 방어력을 반환합니다.
+- **파라미터**: 없음
+- **반환값**: `number` (버프 마법 방어력)
+- **예제**:
+  ```lua
+  local buff = me:buff_magdef()
+  ```
+
+---
+### `magdef`
+#### `magdef()`
+
+- **설명**:  
+  호출된 객체(self)의 총 마법 방어력을 반환합니다.
+- **파라미터**: 없음
+- **반환값**: `number` (총 마법 방어력)
+- **예제**:
+  ```lua
+  local total = me:magdef()
+  ```
+
+---
+### `base_dam`
+#### `base_dam()`
+
+- **설명**:  
+  호출된 객체(self)의 기본 공격력을 반환합니다.
+- **파라미터**: 없음
+- **반환값**: `number` (기본 공격력)
+- **예제**:
+  ```lua
+  local base = me:base_dam()
+  ```
+
+---
+### `buff_dam`
+#### `buff_dam()`
+
+- **설명**:  
+  호출된 객체(self)의 버프로 인한 추가 공격력을 반환합니다.
+- **파라미터**: 없음
+- **반환값**: `number` (버프 공격력)
+- **예제**:
+  ```lua
+  local buff = me:buff_dam()
+  ```
+
+---
+### `dam`
+#### `dam()`
+
+- **설명**:  
+  호출된 객체(self)의 총 공격력을 반환합니다.
+- **파라미터**: 없음
+- **반환값**: `number` (총 공격력)
+- **예제**:
+  ```lua
+  local total = me:dam()
+  ```
+
+---
+### `base_hit`
+#### `base_hit()`
+
+- **설명**:  
+  호출된 객체(self)의 기본 명중률을 반환합니다.
+- **파라미터**: 없음
+- **반환값**: `number` (기본 명중률)
+- **예제**:
+  ```lua
+  local base = me:base_hit()
+  ```
+
+---
+### `buff_hit`
+#### `buff_hit()`
+
+- **설명**:  
+  호출된 객체(self)의 버프로 인한 추가 명중률을 반환합니다.
+- **파라미터**: 없음
+- **반환값**: `number` (버프 명중률)
+- **예제**:
+  ```lua
+  local buff = me:buff_hit()
+  ```
+
+---
+### `hit`
+#### `hit()`
+
+- **설명**:  
+  호출된 객체(self)의 총 명중률을 반환합니다.
+- **파라미터**: 없음
+- **반환값**: `number` (총 명중률)
+- **예제**:
+  ```lua
+  local total = me:hit()
+  ```
 
 ---
 ### `action`
