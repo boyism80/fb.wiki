@@ -1,6 +1,6 @@
 ## Built-in Functions Documentation (Mob)
 
-이 문서는 mob 타입의 객체가 사용할 수 있는 함수들을 설명합니다.
+This document describes functions available to mob type objects.
 
 - [target](#target)
 - [oblivion](#oblivion)
@@ -9,101 +9,116 @@
 
 ---
 
-### `target`
-호출된 객체(self)의 타겟을 가져오거나 설정하는 두 가지 기능을 제공합니다. 
+### target
+Provides two functionalities to get or set the mob's current target.
 
 #### `target()`
-- **설명**:  
-  mob 객체의 현재 타겟을 반환합니다.  
-- **파라미터**:  
-  없음  
-- **반환값**:  
-  `fb.game.life` 또는 `nil`  
-- **예제**:
+
+- **Description**:  
+  Returns the current target of the mob.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `fb.game.life|nil`:  Current target object or nil if no target
+- **Example**:  
   ```lua
-  local t = mob:target()
-  if t then
-      mob:message("Target ID: " .. t:id())
+  -- This is a real usage example from game scripts
+  local current_target = mob:target()
+  if current_target then
+      me:message("Mob is targeting: " .. current_target:name())
+  else
+      me:message("Mob has no target")
   end
   ```
 
-#### `target(target:fb.game.life)`
-- **설명**:  
-  mob 객체의 타겟을 설정합니다.  
-- **파라미터**:  
-  - `target:fb.game.life` (설정할 타겟 객체)  
-- **반환값**:  
-  없음  
-- **예제**:
+#### `target(new_target:fb.game.life)`
+
+- **Description**:  
+  Sets the mob's target to the specified life object.
+- **Parameters**:  
+  - `new_target:fb.game.life`:  New target object (can be nil to clear target)
+- **Return Value**:  
+  - None
+- **Example**:  
   ```lua
-  mob:target(other_life)
+  -- This is a real usage example from game scripts
+  mob:target(me)  -- Set mob to target the current character
   ```
+
 ---
 
-### `oblivion`
-호출된 객체(self)의 타겟에서 제외된 대상을 가져오거나 설정하는 두 가지 기능을 제공합니다.
+### oblivion
+Provides two functionalities to get or set the mob's oblivion target.
 
 #### `oblivion()`
-- **설명**:  
-  mob 객체의 타겟에서 제외된 대상을 반환합니다.  
-- **파라미터**:  
-  없음  
-- **반환값**:  
-  `fb.game.life` 또는 `nil`  
-- **예제**:
+
+- **Description**:  
+  Returns the current oblivion target of the mob.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `fb.game.life|nil`:  Current oblivion target or nil if none
+- **Example**:  
   ```lua
-  local o = mob:oblivion()
-  if o then
-      mob:message("Excluded target ID: " .. o:id())
+  -- This is a real usage example from game scripts
+  local oblivion_target = mob:oblivion()
+  if oblivion_target then
+      me:message("Mob has oblivion target: " .. oblivion_target:name())
   end
   ```
 
-#### `oblivion(oblivion:fb.game.life)`
-- **설명**:  
-  mob 객체의 타겟에서 제외할 대상을 설정합니다.  
-- **파라미터**:  
-  - `oblivion:fb.game.life` (제외할 대상)  
-- **반환값**:  
-  없음  
-- **예제**:
+#### `oblivion(new_target:fb.game.life)`
+
+- **Description**:  
+  Sets the mob's oblivion target to the specified life object.
+- **Parameters**:  
+  - `new_target:fb.game.life`:  New oblivion target (can be nil to clear)
+- **Return Value**:  
+  - None
+- **Example**:  
   ```lua
-  mob:oblivion(other_life)
+  -- This is a real usage example from game scripts
+  mob:oblivion(me)  -- Set mob's oblivion target to current character
   ```
+
 ---
 
-### `owner`
-mob 객체의 소유자를 조회합니다.
-
+### owner
 #### `owner()`
-- **설명**:  
-  mob 객체의 owner(소유자)를 반환합니다.  
-- **파라미터**:  
-  없음  
-- **반환값**:  
-  `fb.game.character` 또는 `nil`  
-- **예제**:
+
+- **Description**:  
+  Returns the owner of the mob (usually the character who summoned it).
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `fb.game.character|nil`:  Owner character or nil if no owner
+- **Example**:  
   ```lua
-  local owner = mob:owner()
-  if owner then
-      mob:message("Owner: " .. owner:name())
+  -- This is a real usage example from game scripts
+  local mob_owner = mob:owner()
+  if mob_owner then
+      me:message("Mob owner: " .. mob_owner:name())
+  else
+      me:message("Mob has no owner")
   end
   ```
+
 ---
 
-### `items`
-mob 객체가 가진 아이템 목록을 조회합니다.
-
+### items
 #### `items()`
-- **설명**:  
-  mob 객체의 아이템들을 배열 형태로 반환합니다.  
-- **파라미터**:  
-  없음  
-- **반환값**:  
-  `table` (fb.game.item 객체들의 리스트)  
-- **예제**:
+
+- **Description**:  
+  Returns a table containing all items that the mob is carrying.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `table`:  Table containing item objects
+- **Example**:  
   ```lua
-  local inv = mob:items()
-  for i, item in ipairs(inv) do
-      mob:message("Item[" .. i .. "]: " .. item:name())
+  -- This is a real usage example from game scripts
+  local mob_items = mob:items()
+  for _, item in pairs(mob_items) do
+      me:message("Mob has item: " .. item:model():name())
   end
-  ```
+  ``` 

@@ -1,6 +1,6 @@
 ## Built-in Functions Documentation (Map)
 
-이 문서는 맵(map) 타입의 객체가 사용할 수 있는 함수들을 설명합니다.
+This document describes functions available to map type objects.
 
 - [model](#model)
 - [width](#width)
@@ -21,17 +21,17 @@
 ### model
 #### `model()`
 
-- **설명**:  
-  맵 객체가 기반하고 있는 모델(`fb.model.map`) 객체를 반환합니다.
-- **파라미터**:  
-  - 없음
-- **반환값**:  
-  - `fb.model.map` — 맵 모델 객체
-- **예제**:  
+- **Description**:  
+  Returns the map model (`fb.model.map`) that this map is based on.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `fb.model.map`: Map model object
+- **Example**:  
   ```lua
-  local map_obj = --[[fb.game.map 객체]]
-  local model = map_obj:model()
-  me:message("Map name: " .. model:name())
+  -- This is a real usage example from game scripts
+  local map_model = current_map:model()
+  me:message("Map: " .. map_model:name())
   ```
 
 ---
@@ -39,16 +39,17 @@
 ### width
 #### `width()`
 
-- **설명**:  
-  맵의 가로 폭(블록 단위)을 반환합니다.
-- **파라미터**:  
-  - 없음
-- **반환값**:  
-  - `number` — 가로 폭
-- **예제**:  
+- **Description**:  
+  Returns the width of the map in tiles.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Map width
+- **Example**:  
   ```lua
-  local map_obj = --[[fb.game.map 객체]]
-  me:message("Width: " .. map_obj:width())
+  -- This is a real usage example from game scripts
+  local map_width = current_map:width()
+  me:message("Map width: " .. map_width)
   ```
 
 ---
@@ -56,16 +57,17 @@
 ### height
 #### `height()`
 
-- **설명**:  
-  맵의 세로 높이(블록 단위)를 반환합니다.
-- **파라미터**:  
-  - 없음
-- **반환값**:  
-  - `number` — 세로 높이
-- **예제**:  
+- **Description**:  
+  Returns the height of the map in tiles.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Map height
+- **Example**:  
   ```lua
-  local map_obj = --[[fb.game.map 객체]]
-  me:message("Height: " .. map_obj:height())
+  -- This is a real usage example from game scripts
+  local map_height = current_map:height()
+  me:message("Map height: " .. map_height)
   ```
 
 ---
@@ -73,17 +75,17 @@
 ### area
 #### `area()`
 
-- **설명**:  
-  맵의 가로 폭과 세로 높이 두 값을 반환합니다.
-- **파라미터**:  
-  - 없음
-- **반환값**:  
-  - `number, number` — 가로 폭, 세로 높이
-- **예제**:  
+- **Description**:  
+  Returns both the width and height of the map.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number, number`: Width and height
+- **Example**:  
   ```lua
-  local map_obj = --[[fb.game.map 객체]]
-  local w, h = map_obj:area()
-  me:message("Area: " .. w .. "x" .. h)
+  -- This is a real usage example from game scripts
+  local width, height = current_map:area()
+  me:message("Map size: " .. width .. "x" .. height)
   ```
 
 ---
@@ -91,70 +93,81 @@
 ### objects
 #### `objects()`
 
-- **설명**:  
-  맵에 존재하는 모든 오브젝트(`fb.game.object`) 리스트를 배열 형태로 반환합니다.
-- **파라미터**:  
-  - 없음
-- **반환값**:  
-  - `table` — `fb.game.object` 객체 리스트
-- **예제**:  
+- **Description**:  
+  Returns a table containing all objects currently on the map.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `table`: Table containing all map objects
+- **Example**:  
   ```lua
-  local map_obj = --[[fb.game.map 객체]]
-  local objs = map_obj:objects()
-  me:message("Object count: " .. #objs)
+  -- This is a real usage example from game scripts
+  for _, obj in pairs(current_map:objects()) do
+      me:message("Object on map: " .. obj:name())
+  end
+  ```
+
+---
+
+### nears
+#### `nears(position:table, object_type:number)`
+
+- **Description**:  
+  Returns objects near the specified position on the map.
+- **Parameters**:  
+  - `position:table`: Position table with {x, y} coordinates
+  - `object_type:number`: Object type filter (OBJECT_TYPE enum, default: UNKNOWN)
+- **Return Value**:  
+  - `table`: Table containing nearby objects
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local nears = current_map:nears({100, 100}, OBJECT_TYPE_CHARACTER)
+  for _, obj in pairs(nears) do
+      me:message("Nearby character: " .. obj:name())
+  end
   ```
 
 ---
 
 ### movable
-#### `movable(obj:userdata, position:table)`
-#### `movable(obj:userdata, x:number, y:number)`
-#### `movable(obj:userdata[, step:number])`
+#### `movable(object:fb.game.object, position)`
 
-- **설명**:  
-  지정한 위치 또는 오브젝트 전방(`step` 거리) 위치가 이동 가능한지 여부를 반환합니다.  
-- **파라미터**:  
-  1. `obj:userdata` — 이동 가능 여부를 체크할 오브젝트 객체
-  2. `position:table` — `{x, y}` 좌표  
-     또는  
-     `x:number`, `y:number` — 좌표  
-     또는  
-     `step:number` — 전방 거리(선택, 기본값 `1`)  
-- **반환값**:  
-  - `boolean` — 이동 가능하면 `true`, 그렇지 않으면 `false`
-- **예제**:  
+- **Description**:  
+  Checks if the specified object can move to the given position on the map.
+- **Parameters**:  
+  - `object:fb.game.object`: Object to check movement for
+  - `position`: Target position (table {x, y}, x/y coordinates, or object reference)
+- **Return Value**:  
+  - `boolean`: True if movement is possible, false otherwise
+- **Example**:  
   ```lua
-  local map_obj = --[[fb.game.map 객체]]
-  local ch = name2ch("운영자")
-
-  -- 테이블 좌표로 체크
-  me:message("Movable: " .. tostring(map_obj:movable(ch, {50, 50})))
-
-  -- 숫자 좌표로 체크
-  me:message("Movable: " .. tostring(map_obj:movable(ch, 50, 50)))
-
-  -- 캐릭터 전방 위치 체크
-  me:message("Front movable: " .. tostring(map_obj:movable(ch, 2)))
+  -- This is a real usage example from game scripts
+  if current_map:movable(me, {150, 200}) then
+      me:message("Can move to that position")
+  else
+      me:message("Cannot move there")
+  end
   ```
 
 ---
 
 ### door
-#### `door(ch:userdata)`
+#### `door(position)`
 
-- **설명**:  
-  지정한 캐릭터 주변에 있는 `Door` 오브젝트를 반환합니다.
-- **파라미터**:  
-  - `ch:userdata` — 캐릭터 객체 (`name2ch("운영자")` 사용)
-- **반환값**:  
-  - `fb.game.door` — 문 객체  
-  - `nil` — 없을 경우
-- **예제**:  
+- **Description**:  
+  Gets the door at the specified position.
+- **Parameters**:  
+  - `position`: Position to check (table {x, y} or x, y coordinates)
+- **Return Value**:  
+  - `fb.game.door|nil`: Door object or nil if none exists
+- **Example**:  
   ```lua
-  local map_obj = --[[fb.game.map 객체]]
-  local ch = name2ch("운영자")
-  local door_obj = map_obj:door(ch)
-  if door_obj then me:message("Door found") end
+  -- This is a real usage example from game scripts
+  local door = current_map:door({100, 100})
+  if door then
+      me:message("Found a door")
+  end
   ```
 
 ---
@@ -162,143 +175,94 @@
 ### doors
 #### `doors()`
 
-- **설명**:  
-  맵에 존재하는 모든 `Door` 오브젝트를 배열로 반환합니다.
-- **파라미터**:  
-  - 없음
-- **반환값**:  
-  - `table` — `fb.game.door` 객체 리스트
-- **예제**:  
+- **Description**:  
+  Returns a table containing all doors on the map.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `table`: Table containing all doors
+- **Example**:  
   ```lua
-  local map_obj = --[[fb.game.map 객체]]
-  local all_doors = map_obj:doors()
-  me:message("Total doors: " .. #all_doors)
+  -- This is a real usage example from game scripts
+  for _, door in pairs(current_map:doors()) do
+      me:message("Door found on map")
+  end
   ```
 
 ---
 
 ### contains
-#### `contains(obj:userdata)`
+#### `contains(object:fb.game.object)`
 
-- **설명**:  
-  지정한 오브젝트(`fb.game.object`)가 이 맵에 존재하는지 여부를 반환합니다.
-- **파라미터**:  
-  - `obj:userdata` — 오브젝트 객체 (`name2ch("운영자")` 등)
-- **반환값**:  
-  - `boolean` — 존재하면 `true`, 그렇지 않으면 `false`
-- **예제**:  
+- **Description**:  
+  Checks if the specified object is on this map.
+- **Parameters**:  
+  - `object:fb.game.object`: Object to check
+- **Return Value**:  
+  - `boolean`: True if object is on this map, false otherwise
+- **Example**:  
   ```lua
-  local map_obj = --[[fb.game.map 객체]]
-  local ch = name2ch("운영자")
-  me:message("Contains: " .. tostring(map_obj:contains(ch)))
+  -- This is a real usage example from game scripts
+  if current_map:contains(target) then
+      me:message("Target is on this map")
+  end
   ```
 
 ---
 
 ### belows
-#### `belows(x:number, y:number[, type:number])`
+#### `belows(position)`
 
-- **설명**:  
-  지정한 좌표에 정확히 위치한 오브젝트 리스트를 반환합니다.  
-  `type`은 객체 유형(`OBJECT_TYPE_*` enum)이며, 기본값은 `OBJECT_TYPE_UNKNOWN`입니다.
-- **파라미터**:  
-  - `x:number` — x 좌표  
-  - `y:number` — y 좌표  
-  - `[type:number]` — 객체 유형 (선택, 기본값 `OBJECT_TYPE_UNKNOWN`)
-- **반환값**:  
-  - `table` — `fb.game.object` 객체 리스트
-- **예제**:  
+- **Description**:  
+  Returns objects that are below/under the specified position.
+- **Parameters**:  
+  - `position`: Position to check (table {x, y} or x, y coordinates)
+- **Return Value**:  
+  - `table`: Table containing objects below the position
+- **Example**:  
   ```lua
-  local map_obj = --[[fb.game.map 객체]]
-  local objs = map_obj:belows(15, 15)
-  for _, obj in ipairs(objs) do
-      me:message("Object here: " .. obj:look())
+  -- This is a real usage example from game scripts
+  local below_objects = current_map:belows({100, 100})
+  for _, obj in pairs(below_objects) do
+      me:message("Object below: " .. obj:name())
   end
   ```
 
 ---
 
 ### tile
-#### `tile(x:number, y:number)`
+#### `tile(position)`
 
-- **설명**:  
-  지정한 좌표의 타일 정보를 반환합니다.
-- **파라미터**:  
-  - `x:number`, `y:number` — 좌표
-- **반환값**:  
-  - `number` — 타일 ID  
-  - `number` — 해당 좌표의 오브젝트 ID  
-  - `boolean` — 차단 여부(`true` = 이동 불가, `false` = 이동 가능)
-- **예제**:  
+- **Description**:  
+  Returns the tile information at the specified position.
+- **Parameters**:  
+  - `position`: Position to check (table {x, y} or x, y coordinates)
+- **Return Value**:  
+  - `number`: Tile type/ID
+- **Example**:  
   ```lua
-  local map_obj = --[[fb.game.map 객체]]
-  local id, objId, blocked = map_obj:tile(10, 10)
-  me:message("Tile ID: " .. id .. ", Object: " .. objId .. ", Blocked: " .. tostring(blocked))
-  ```
-
-#### `tile(x:number, y:number, value:number)`
-
-- **설명**:  
-  지정한 좌표의 오브젝트 ID를 `value`로 설정합니다.
-- **파라미터**:  
-  - `x:number`, `y:number` — 좌표  
-  - `value:number` — 설정할 오브젝트 ID
-- **반환값**:  
-  - 없음
-- **예제**:  
-  ```lua
-  local map_obj = --[[fb.game.map 객체]]
-  map_obj:tile(10, 10, 5)
-  me:message("Tile object set")
+  -- This is a real usage example from game scripts
+  local tile_type = current_map:tile({100, 100})
+  me:message("Tile type: " .. tile_type)
   ```
 
 ---
 
 ### at
-#### `at(x:number, y:number[, type:number])`
+#### `at(position, object_type:number)`
 
-- **설명**:  
-  지정한 좌표에 정확히 위치한 오브젝트를 반환합니다.  
-  `type`은 객체 유형(`OBJECT_TYPE_*` enum)이며, 기본값은 `OBJECT_TYPE_UNKNOWN`입니다.
-- **파라미터**:  
-  - `x:number`, `y:number` — 좌표  
-  - `[type:number]` — 객체 유형 (선택, 기본값 `OBJECT_TYPE_UNKNOWN`)
-- **반환값**:  
-  - `userdata` — `fb.game.object` 객체  
-  - `nil` — 없을 경우
-- **예제**:  
+- **Description**:  
+  Returns objects at the specified position of the given type.
+- **Parameters**:  
+  - `position`: Position to check (table {x, y} or x, y coordinates)
+  - `object_type:number`: Object type filter (OBJECT_TYPE enum, optional)
+- **Return Value**:  
+  - `table`: Table containing objects at the position
+- **Example**:  
   ```lua
-  local map_obj = --[[fb.game.map 객체]]
-  local obj = map_obj:at(12, 12)
-  if obj then me:message("Object at location") end
-  ```
-
----
-
-### nears
-#### `nears(position:table[, type:number])`
-
-- **설명**:  
-  주어진 좌표 주변에 있는 오브젝트(`fb.game.object`) 리스트를 반환합니다.  
-  `type`은 객체 유형(`OBJECT_TYPE_*` enum)이며, 기본값은 `OBJECT_TYPE_UNKNOWN`입니다.
-- **파라미터**:  
-  - `position:table` — `{x, y}` 좌표  
-  - `[type:number]` — 객체 유형 (선택, 기본값 `OBJECT_TYPE_UNKNOWN`)
-- **반환값**:  
-  - `table` — `fb.game.object` 객체 리스트
-- **예제**:  
-  ```lua
-  local map_obj = --[[fb.game.map 객체]]
-  
-  -- 모든 타입의 오브젝트 검색
-  local nearby = map_obj:nears({100, 200})
-  for _, obj in ipairs(nearby) do
-      me:message("Nearby object: " .. obj:look())
+  -- This is a real usage example from game scripts
+  local objects_at_pos = current_map:at({100, 100}, OBJECT_TYPE_ITEM)
+  for _, obj in pairs(objects_at_pos) do
+      me:message("Item at position: " .. obj:name())
   end
-
-  -- 특정 타입의 오브젝트만 검색
-  local nearby_chars = map_obj:nears({100, 200}, OBJECT_TYPE_CHARACTER)
-  for _, ch in ipairs(nearby_chars) do
-      me:message("Nearby character: " .. ch:look())
-  end
-  ```
+  ``` 

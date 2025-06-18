@@ -1,463 +1,710 @@
 # Built-in Functions Documentation (Model)
 
-## Table of Contents
+This document describes functions available to various model type objects.
 
-- [fb.model.spell](#fb.model.spell)
-- [fb.model.map](#fb.model.map)
-- [fb.model.object](#fb.model.object)
-- [fb.model.mob](#fb.model.mob)
-- [fb.model.npc](#fb.model.npc)
-- [fb.model.life](#fb.model.life)
-- [fb.model.item](#fb.model.item)
-- [fb.model.weapon](#fb.model.weapon)
-- [fb.model.achievement](#fb.model.achievement)
+## Model Types
+
+- [fb.model.spell](#fbmodelspell)
+- [fb.model.map](#fbmodelmap)
+- [fb.model.object](#fbmodelobject)
+- [fb.model.mob](#fbmodelmob)
+- [fb.model.npc](#fbmodelnpc)
+- [fb.model.life](#fbmodellife)
+- [fb.model.item](#fbmodelitem)
+- [fb.model.weapon](#fbmodelweapon)
+- [fb.model.achievement](#fbmodelachievement)
 
 ---
-### fb.model.spell
-<a name="fb.model.spell"></a>
 
-**Model**: `fb::model::spell`
+## fb.model.spell
 
+### type
 #### `type()`
-1. **설명**: 스펠의 타입(`SPELL_TYPE_*` enum) 값을 반환합니다.
-2. **파라미터**:
-   - 없음
-3. **반환값**: `number`: `SPELL_TYPE_*` enum 값 (예: `SPELL_TYPE_INPUT`)
-4. **예제**:
-```lua
-me:message("type -> " .. model:type()))
-```
 
+- **Description**:  
+  Returns the type of the spell.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Spell type value
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local spell_model = name2spell("비영사천문")
+  local spell_type = spell_model:type()
+  me:message("Spell type: " .. spell_type)
+  ```
+
+### name
 #### `name()`
-1. **설명**: 스펠의 이름을 반환합니다.
-2. **파라미터**:
-   - 없음
-3. **반환값**: `string`: 스펠 이름 (예: `누리의기원`)
-4. **예제**:
-```lua
-local model = --[[fb.model.spell 객체]]
-me:message(model:name())  -- "누리의기원"
-```
 
+- **Description**:  
+  Returns the name of the spell.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `string`: Spell name
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local spell_model = name2spell("비영사천문")
+  local spell_name = spell_model:name()
+  me:message("Spell name: " .. spell_name)
+  ```
+
+### message
 #### `message()`
-1. **설명**: 스펠 발동 시 표시할 메시지를 반환합니다.
-2. **파라미터**:
-   - 없음
-3. **반환값**: `string`: 스펠 메시지
-4. **예제**:
-```lua
-me:message("message -> " .. model:message()))
-```
+
+- **Description**:  
+  Returns the message associated with the spell.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `string`: Spell message
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local spell_model = name2spell("비영사천문")
+  local spell_message = spell_model:message()
+  me:message("Spell message: " .. spell_message)
+  ```
 
 ---
-### fb.model.map
-<a name="fb.model.map"></a>
 
-**Model**: `fb::model::map`
+## fb.model.map
 
+### id
 #### `id()`
-1. **설명**: 맵의 고유 ID를 반환합니다.
-2. **파라미터**:
-   - 없음
-3. **반환값**: `number`: 맵 ID
-4. **예제**:
-```lua
-me:message("id -> " .. model:id()))
-```
 
+- **Description**:  
+  Returns the unique ID of the map.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Map ID
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local map_model = me:map():model()
+  local map_id = map_model:id()
+  me:message("Map ID: " .. map_id)
+  ```
+
+### name
 #### `name()`
-1. **설명**: 맵의 이름을 반환합니다.
-2. **파라미터**:
-   - 없음
-3. **반환값**: `string`: 맵 이름 (예: `국내성`)
-4. **예제**:
-```lua
-me:message("name -> " .. model:name()))
-```
 
+- **Description**:  
+  Returns the name of the map.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `string`: Map name
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local map_model = me:map():model()
+  local map_name = map_model:name()
+  me:message("Map name: " .. map_name)
+  ```
+
+### root
 #### `root()`
-1. **설명**: 루트 맵 객체를 반환합니다. 없으면 `nil`을 반환합니다.
-2. **파라미터**:
-   - 없음
-3. **반환값**: `fb.model.map` | `nil`
-4. **예제**:
-```lua
-me:message("root -> " .. model:root()))
-```
 
-#### `cardinal(direction:number)`
-1. **설명**: 지정한 방향(`CARDINAL_DIRECTION_*`)으로 연결된 맵 정보를 테이블로 반환합니다. 없으면 `nil`을 반환합니다.
-2. **파라미터**:
-   - `direction`: `number` (`CARDINAL_DIRECTION_EAST`, `CARDINAL_DIRECTION_WEST`, `CARDINAL_DIRECTION_SOUTH`, `CARDINAL_DIRECTION_NORTH`)
-3. **반환값**: `table` | `nil`
-4. **예제**:
-```lua
-local model = --[[fb.model.map 객체]]
-local east_map = model:cardinal(CARDINAL_DIRECTION_EAST)
-if east_map then
-    me:message("East map: " .. east_map.id)
-end
-```
+- **Description**:  
+  Returns the root position of the map.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `table`: Root position coordinates
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local map_model = me:map():model()
+  local root_pos = map_model:root()
+  me:message("Root position: " .. root_pos.x .. ", " .. root_pos.y)
+  ```
 
+### cardinal
+#### `cardinal()`
+
+- **Description**:  
+  Returns the cardinal direction information of the map.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Cardinal direction value
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local map_model = me:map():model()
+  local cardinal = map_model:cardinal()
+  me:message("Cardinal: " .. cardinal)
+  ```
+
+### revive
 #### `revive()`
-1. **설명**: 부활 지점 맵 정보를 방향별로 담은 테이블을 반환합니다. 없으면 `nil`을 반환합니다.
-2. **파라미터**:
-   - 없음
-3. **반환값**: `table` | `nil`
-4. **예제**:
-```lua
-me:message("revive -> " .. model:revive()))
-```
 
+- **Description**:  
+  Returns the revive position for the map.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `table`: Revive position coordinates
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local map_model = me:map():model()
+  local revive_pos = map_model:revive()
+  me:message("Revive position: " .. revive_pos.x .. ", " .. revive_pos.y)
+  ```
+
+### option
 #### `option()`
-1. **설명**: 맵의 옵션 값을 반환합니다.
-2. **파라미터**:
-   - 없음
-3. **반환값**: `number`: 옵션 값
-4. **예제**:
-```lua
-me:message("option -> " .. model:option()))
-```
+
+- **Description**:  
+  Returns the option flags for the map.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Map option flags
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local map_model = me:map():model()
+  local option = map_model:option()
+  local pk_enabled = (option & MAP_OPTION.ENABLE_PK) == MAP_OPTION.ENABLE_PK
+  me:message("PK enabled: " .. tostring(pk_enabled))
+  ```
 
 ---
-### fb.model.object
-<a name="fb.model.object"></a>
 
-**Model**: `fb::model::object`
+## fb.model.object
 
+### name
 #### `name()`
-1. **설명**: 객체의 이름을 반환합니다.
-2. **파라미터**:
-   - 없음
-3. **반환값**: `string`: 객체 이름
-4. **예제**:
-```lua
-me:message("name -> " .. model:name()))
-```
 
+- **Description**:  
+  Returns the name of the object.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `string`: Object name
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local obj_model = me:model()
+  local obj_name = obj_model:name()
+  me:message("Object name: " .. obj_name)
+  ```
+
+### look
 #### `look()`
-1. **설명**: 객체의 외형 ID를 반환합니다.
-2. **파라미터**:
-   - 없음
-3. **반환값**: `number`: 외형 ID
-4. **예제**:
-```lua
-me:message("look -> " .. model:look()))
-```
 
+- **Description**:  
+  Returns the look/appearance ID of the object.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Look ID
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local obj_model = me:model()
+  local look_id = obj_model:look()
+  me:message("Look ID: " .. look_id)
+  ```
+
+### color
 #### `color()`
-1. **설명**: 객체의 색상 값을 반환합니다.
-2. **파라미터**:
-   - 없음
-3. **반환값**: `number`: 색상 값
-4. **예제**:
-```lua
-me:message("color -> " .. model:color()))
-```
+
+- **Description**:  
+  Returns the color value of the object.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Color value
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local obj_model = me:model()
+  local color_val = obj_model:color()
+  me:message("Color: " .. color_val)
+  ```
 
 ---
-### fb.model.mob
-<a name="fb.model.mob"></a>
 
-**Model**: `fb::model::mob`
+## fb.model.mob
 
+### speed
 #### `speed()`
-1. **설명**: 몬스터의 이동 속도를 반환합니다.
-2. **파라미터**:
-   - 없음
-3. **반환값**: `number`: 이동 속도
-4. **예제**:
-```lua
-me:message("speed -> " .. model:speed()))
-```
 
+- **Description**:  
+  Returns the movement speed of the mob.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Movement speed
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local mob_model = name2mob("다람쥐")
+  local mob_speed = mob_model:speed()
+  me:message("Mob speed: " .. mob_speed)
+  ```
+
+### size
 #### `size()`
-1. **설명**: 몬스터의 크기를 반환합니다.
-2. **파라미터**:
-   - 없음
-3. **반환값**: `number`: 크기
-4. **예제**:
-```lua
-me:message("size -> " .. model:size()))
-```
 
+- **Description**:  
+  Returns the size of the mob.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Mob size
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local mob_model = name2mob("다람쥐")
+  local mob_size = mob_model:size()
+  me:message("Mob size: " .. mob_size)
+  ```
+
+### damage
 #### `damage()`
-1. **설명**: 몬스터의 기본 데미지를 반환합니다.
-2. **파라미터**:
-   - 없음
-3. **반환값**: `number`: 데미지 수치
-4. **예제**:
-```lua
-me:message("damage -> " .. model:damage()))
-```
 
+- **Description**:  
+  Returns the damage range of the mob.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number, number`: Minimum and maximum damage
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local mob_model = name2mob("다람쥐")
+  local min_dmg, max_dmg = mob_model:damage()
+  me:message("Mob damage: " .. min_dmg .. "-" .. max_dmg)
+  ```
+
+### drop
 #### `drop()`
-1. **설명**: 몬스터의 드롭 정보를 담은 테이블을 반환합니다.
-2. **파라미터**:
-   - 없음
-3. **반환값**: `table`: 드롭 정보 목록 (각 항목은 `{id=아이템ID, count=개수, percent=확률}` 형식)
-4. **예제**:
-```lua
-local model = --[[fb.model.mob 객체]]
-local drops = model:drop()
-for _, drop in ipairs(drops) do
-    me:message(string.format("Drop: %d x%d (%.2f%%)", drop.id, drop.count, drop.percent))
-end
-```
+
+- **Description**:  
+  Returns the drop table for the mob.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `table`: Drop information table
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local mob_model = name2mob("다람쥐")
+  local drop_table = mob_model:drop()
+  for _, drop_item in pairs(drop_table) do
+      me:message("Drops: " .. drop_item.name)
+  end
+  ```
 
 ---
-### fb.model.npc
-<a name="fb.model.npc"></a>
 
-**Model**: `fb::model::npc`
+## fb.model.npc
 
+### sell
 #### `sell()`
-1. **설명**: NPC가 판매하는 아이템 목록을 반환합니다 (`{item, count}` 테이블).
-2. **파라미터**:
-   - 없음
-3. **반환값**: `table`: 판매 아이템 목록
-4. **예제**:
-```lua
-me:message("sell -> " .. model:sell()))
-```
 
-#### `sell_price()`
-1. **설명**: NPC의 판매 가격 목록을 반환합니다 (`{item, price}` 테이블).
-2. **파라미터**:
-   - 없음
-3. **반환값**: `table`: 판매 가격 목록
-4. **예제**:
-```lua
-me:message("sell_price -> " .. model:sell_price()))
-```
+- **Description**:  
+  Returns the list of items that the NPC sells.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `table`: Table of sellable items
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local npc_model = name2npc("낙랑")
+  for _, sell_item in pairs(npc_model:sell()) do
+      me:message("NPC sells: " .. sell_item.name)
+  end
+  ```
 
+### sell_price
+#### `sell_price(item_name:string)`
+
+- **Description**:  
+  Returns the selling price of a specific item.
+- **Parameters**:  
+  - `item_name:string`: Name of the item
+- **Return Value**:  
+  - `number|nil`: Selling price or nil if not sold
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local npc_model = name2npc("낙랑")
+  local price = npc_model:sell_price("도토리")
+  if price then
+      me:message("Sell price: " .. price)
+  end
+  ```
+
+### buy
 #### `buy()`
-1. **설명**: NPC가 구매하는 아이템 목록을 반환합니다 (`{item, count}` 테이블).
-2. **파라미터**:
-   - 없음
-3. **반환값**: `table`: 구매 아이템 목록
-4. **예제**:
-```lua
-me:message("buy -> " .. model:buy()))
-```
 
-#### `buy_price()`
-1. **설명**: NPC의 구매 가격 목록을 반환합니다 (`{item, price}` 테이블).
-2. **파라미터**:
-   - 없음
-3. **반환값**: `table`: 구매 가격 목록
-4. **예제**:
-```lua
-me:message("buy_price -> " .. model:buy_price()))
-```
+- **Description**:  
+  Returns the list of items that the NPC buys.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `table`: Table of buyable items
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local npc_model = name2npc("낙랑")
+  for _, buy_item in pairs(npc_model:buy()) do
+      me:message("NPC buys: " .. buy_item.name)
+  end
+  ```
+
+### buy_price
+#### `buy_price(item_name:string)`
+
+- **Description**:  
+  Returns the buying price of a specific item.
+- **Parameters**:  
+  - `item_name:string`: Name of the item
+- **Return Value**:  
+  - `number|nil`: Buying price or nil if not bought
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local npc_model = name2npc("낙랑")
+  local price = npc_model:buy_price("도토리")
+  if price then
+      me:message("Buy price: " .. price)
+  end
+  ```
 
 ---
-### fb.model.life
-<a name="fb.model.life"></a>
 
-**Model**: `fb::model::life`
+## fb.model.life
 
+### hp
 #### `hp()`
-1. **설명**: 현재 HP 값을 반환합니다. Setter 기능 없음.
-2. **파라미터**:
-   - 없음
-3. **반환값**: `number`: 현재 HP 값
-4. **예제**:
-```lua
--- 현재 HP 조회
-me:message("Current HP: " .. model:hp())
-```
 
+- **Description**:  
+  Returns the base HP of the life model.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Base HP value
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local life_model = me:model()
+  local base_hp = life_model:hp()
+  me:message("Base HP: " .. base_hp)
+  ```
+
+### mp
 #### `mp()`
-1. **설명**: 현재 MP 값을 반환합니다. Setter 기능 없음.
-2. **파라미터**:
-   - 없음
-3. **반환값**: `number`: 현재 MP 값
-4. **예제**:
-```lua
--- 현재 MP 조회
-me:message("Current MP: " .. model:mp())
-```
+
+- **Description**:  
+  Returns the base MP of the life model.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Base MP value
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local life_model = me:model()
+  local base_mp = life_model:mp()
+  me:message("Base MP: " .. base_mp)
+  ```
 
 ---
-### fb.model.item
-<a name="fb.model.item"></a>
 
-**Model**: `fb::model::item`
+## fb.model.item
 
-#### `make(map:fb.game.map[, position:table])`
-1. **설명**: 지정한 `map` 상에 아이템 객체를 생성하여 반환합니다.
-2. **파라미터**:
-   - `map:fb.game.map`: 생성할 맵 객체
-   - `[position:table]`: 시작 좌표 테이블 `{x, y}` (선택)
-3. **반환값**: `userdata`: 생성된 아이템 객체
-4. **예제**:
-```lua
-me:message("make -> " .. model:make()))
-```
+### make
+#### `make()`
 
-#### `attr()`
-1. **설명**: 아이템의 속성 값을 반환합니다.
-2. **파라미터**:
-   - 없음
-3. **반환값**: `number`: 속성 값
-4. **예제**:
-```lua
-me:message("attr -> " .. model:attr()))
-```
+- **Description**:  
+  Returns the crafting requirements for the item.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `table`: Crafting requirements table
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local item_model = name2item("목검")
+  local make_info = item_model:make()
+  for _, requirement in pairs(make_info) do
+      me:message("Requires: " .. requirement.name .. " x" .. requirement.count)
+  end
+  ```
 
+### attr
+#### `attr(attribute:number)`
+
+- **Description**:  
+  Checks if the item has a specific attribute.
+- **Parameters**:  
+  - `attribute:number`: Attribute flag to check
+- **Return Value**:  
+  - `boolean`: True if item has the attribute, false otherwise
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local item_model = name2item("목검")
+  if item_model:attr(ITEM_ATTRIBUTE.WEAPON) then
+      me:message("This is a weapon")
+  end
+  ```
+
+### capacity
 #### `capacity()`
-1. **설명**: 아이템의 최대 용량을 반환합니다.
-2. **파라미터**:
-   - 없음
-3. **반환값**: `number`: 용량
-4. **예제**:
-```lua
-me:message("capacity -> " .. model:capacity()))
-```
 
+- **Description**:  
+  Returns the capacity/stack size of the item.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Item capacity
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local item_model = name2item("도토리")
+  local capacity = item_model:capacity()
+  me:message("Item capacity: " .. capacity)
+  ```
+
+### durability
 #### `durability()`
-1. **설명**: 아이템의 내구도를 반환합니다.
-2. **파라미터**:
-   - 없음
-3. **반환값**: `number`: 내구도
-4. **예제**:
-```lua
-me:message("durability -> " .. model:durability()))
-```
 
+- **Description**:  
+  Returns the maximum durability of the item.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Maximum durability
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local item_model = name2item("목검")
+  local max_durability = item_model:durability()
+  me:message("Max durability: " .. max_durability)
+  ```
+
+### price
 #### `price()`
-1. **설명**: 아이템의 기본 가격을 반환합니다.
-2. **파라미터**:
-   - 없음
-3. **반환값**: `number`: 가격
-4. **예제**:
-```lua
-me:message("price -> " .. model:price()))
-```
 
+- **Description**:  
+  Returns the base price of the item.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Item price
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local item_model = name2item("도토리")
+  local item_price = item_model:price()
+  me:message("Item price: " .. item_price)
+  ```
+
+### repair_price
 #### `repair_price()`
-1. **설명**: 아이템 수리 비용을 반환합니다.
-2. **파라미터**:
-   - 없음
-3. **반환값**: `number`: 수리 비용
-4. **예제**:
-```lua
-me:message("repair_price -> " .. model:repair_price()))
-```
 
+- **Description**:  
+  Returns the repair cost of the item.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Repair price
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local item_model = name2item("목검")
+  local repair_cost = item_model:repair_price()
+  me:message("Repair cost: " .. repair_cost)
+  ```
+
+### rename_price
 #### `rename_price()`
-1. **설명**: 아이템 이름 변경 비용을 반환합니다.
-2. **파라미터**:
-   - 없음
-3. **반환값**: `number`: 이름 변경 비용
-4. **예제**:
-```lua
-me:message("rename_price -> " .. model:rename_price()))
-```
 
-#### `deposit_price()`
-1. **설명**: 아이템 위탁 가격을 반환합니다.
-2. **파라미터**:
-   - 없음
-3. **반환값**: `number`: 위탁 가격
-4. **예제**:
-```lua
-me:message("deposit_price -> " .. model:deposit_price()))
-```
+- **Description**:  
+  Returns the cost to rename the item.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Rename price
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local item_model = name2item("목검")
+  local rename_cost = item_model:rename_price()
+  me:message("Rename cost: " .. rename_cost)
+  ```
+
+### storage_fee
+#### `storage_fee()`
+
+- **Description**:  
+  Returns the storage fee for the item.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Storage fee
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local item_model = name2item("목검")
+  local storage_fee = item_model:storage_fee()
+  me:message("Storage fee: " .. storage_fee)
+  ```
 
 ---
-### fb.model.weapon
-<a name="fb.model.weapon"></a>
 
-**Model**: `fb::model::weapon`
+## fb.model.weapon
 
+### damage_small
 #### `damage_small()`
-1. **설명**: 소형 무기의 최소/최대 데미지 값을 반환합니다.
-2. **파라미터**:
-   - 없음
-3. **반환값**: `number, number`: 최소 데미지, 최대 데미지
-4. **예제**:
-```lua
-me:message("damage_small -> " .. model:damage_small()))
-```
 
+- **Description**:  
+  Returns the damage against small targets.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number, number`: Minimum and maximum damage against small targets
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local weapon_model = name2item("목검")
+  local min_dmg, max_dmg = weapon_model:damage_small()
+  me:message("Small damage: " .. min_dmg .. "-" .. max_dmg)
+  ```
+
+### damage_large
 #### `damage_large()`
-1. **설명**: 대형 무기의 최소/최대 데미지 값을 반환합니다.
-2. **파라미터**:
-   - 없음
-3. **반환값**: `number, number`: 최소 데미지, 최대 데미지
-4. **예제**:
-```lua
-me:message("damage_large -> " .. model:damage_large()))
-```
 
+- **Description**:  
+  Returns the damage against large targets.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number, number`: Minimum and maximum damage against large targets
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local weapon_model = name2item("목검")
+  local min_dmg, max_dmg = weapon_model:damage_large()
+  me:message("Large damage: " .. min_dmg .. "-" .. max_dmg)
+  ```
+
+### sound
 #### `sound()`
-1. **설명**: 무기 사용 시 재생할 사운드 ID를 반환합니다.
-2. **파라미터**:
-   - 없음
-3. **반환값**: `number`: 사운드 ID
-4. **예제**:
-```lua
-me:message("sound -> " .. model:sound()))
-```
 
+- **Description**:  
+  Returns the sound effect ID for the weapon.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Sound effect ID
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local weapon_model = me:weapon():model()
+  local weapon_sound = weapon_model:sound()
+  me:sound(weapon_sound)
+  ```
+
+### type
 #### `type()`
-1. **설명**: 무기 타입(`WEAPON_TYPE_*` enum) 값을 반환합니다.
-2. **파라미터**:
-   - 없음
-3. **반환값**: `number`: `WEAPON_TYPE_*` enum 값
-4. **예제**:
-```lua
-me:message("type -> " .. model:type()))
-```
+
+- **Description**:  
+  Returns the weapon type.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Weapon type value
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local weapon_model = me:weapon():model()
+  local weapon_type = weapon_model:type()
+  local is_bow = (weapon_type == WEAPON_TYPE_BOW)
+  me:message("Is bow: " .. tostring(is_bow))
+  ```
 
 ---
-### fb.model.achievement
-<a name="fb.model.achievement"></a>
 
-**Model**: `fb::model::achievement`
+## fb.model.achievement
 
+### id
 #### `id()`
-1. **설명**: 업적의 고유 ID를 반환합니다.
-2. **파라미터**:
-   - 없음
-3. **반환값**: `number`: 업적 ID
-4. **예제**:
-```lua
-local model = --[[fb.model.achievement 객체]]
-me:message("Achievement ID: " .. model:id())
-```
 
+- **Description**:  
+  Returns the unique ID of the achievement.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Achievement ID
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local achievement_model = me:achievement('첫번째업적'):model()
+  local achievement_id = achievement_model:id()
+  me:message("Achievement ID: " .. achievement_id)
+  ```
+
+### look
 #### `look()`
-1. **설명**: 업적의 외형 ID를 반환합니다.
-2. **파라미터**:
-   - 없음
-3. **반환값**: `number`: 외형 ID
-4. **예제**:
-```lua
-local model = --[[fb.model.achievement 객체]]
-me:message("Achievement Look: " .. model:look())
-```
 
+- **Description**:  
+  Returns the look/appearance ID of the achievement.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Look ID
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local achievement_model = me:achievement('첫번째업적'):model()
+  local look_id = achievement_model:look()
+  me:message("Achievement look: " .. look_id)
+  ```
+
+### color
 #### `color()`
-1. **설명**: 업적의 색상 값을 반환합니다.
-2. **파라미터**:
-   - 없음
-3. **반환값**: `number`: 색상 값
-4. **예제**:
-```lua
-local model = --[[fb.model.achievement 객체]]
-me:message("Achievement Color: " .. model:color())
-```
 
+- **Description**:  
+  Returns the color value of the achievement.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Color value
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local achievement_model = me:achievement('첫번째업적'):model()
+  local color_val = achievement_model:color()
+  me:message("Achievement color: " .. color_val)
+  ```
+
+### text
 #### `text()`
-1. **설명**: 업적의 설명 텍스트를 반환합니다.
-2. **파라미터**:
-   - 없음
-3. **반환값**: `string`: 설명 텍스트
-4. **예제**:
-```lua
-local model = --[[fb.model.achievement 객체]]
-me:message("Achievement Text: " .. model:text())
-```
+
+- **Description**:  
+  Returns the description text of the achievement.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `string`: Achievement description
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local achievement_model = me:achievement('첫번째업적'):model()
+  local achievement_text = achievement_model:text()
+  me:message("Achievement: " .. achievement_text)
+  ``` 

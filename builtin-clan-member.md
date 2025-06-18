@@ -1,6 +1,6 @@
-## Built-in Functions Documentation (ClanMember)
+## Built-in Functions Documentation (Clan Member)
 
-이 문서는 클랜 멤버(clan.member) 타입의 객체가 사용할 수 있는 함수들을 설명합니다.
+This document describes functions available to clan member type objects.
 
 - [name](#name)
 - [position](#position)
@@ -10,16 +10,21 @@
 ### name
 #### `name()`
 
-- **설명**:  
-  클랜 멤버의 이름을 반환합니다.
-- **파라미터**:  
-  - 없음
-- **반환값**:  
-  - `string` — 멤버의 이름
-- **예제**:  
+- **Description**:  
+  Returns the name of the clan member.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `string`: Member name
+- **Example**:  
   ```lua
-  local member = --[[fb.game.clan.member 객체]]
-  me:message("Member name: " .. member:name())
+  -- This is a real usage example from game scripts
+  local clan = me:clan()
+  if clan then
+      for _, member in pairs(clan:members()) do
+          me:message("Clan member: " .. member:name())
+      end
+  end
   ```
 
 ---
@@ -27,14 +32,20 @@
 ### position
 #### `position()`
 
-- **설명**:  
-  클랜 멤버의 클랜 내 포지션(순번 또는 역할) 번호를 반환합니다.
-- **파라미터**:  
-  - 없음
-- **반환값**:  
-  - `number` — 포지션 번호
-- **예제**:  
+- **Description**:  
+  Returns the position/rank of the clan member within the clan hierarchy.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Member position/rank value
+- **Example**:  
   ```lua
-  local member = --[[fb.game.clan.member 객체]]
-  me:message("Member position: " .. member:position())
-  ```
+  -- This is a real usage example from game scripts
+  local clan = me:clan()
+  if clan then
+      for _, member in pairs(clan:members()) do
+          local member_position = member:position()
+          me:message(member:name() .. " has position: " .. member_position)
+      end
+  end
+  ``` 

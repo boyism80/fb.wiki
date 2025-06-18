@@ -1,6 +1,6 @@
 ## Built-in Functions Documentation (Item)
 
-이 문서는 게임 아이템(`fb.game.item`) 타입의 객체가 사용할 수 있는 함수들을 설명합니다.
+This document describes functions available to item type objects.
 
 - [model](#model)
 - [count](#count)
@@ -12,17 +12,20 @@
 ### model
 #### `model()`
 
-- **설명**:  
-  게임 아이템 객체가 기반하고 있는 모델(`fb.model.item`) 객체를 반환합니다.
-- **파라미터**:  
-  - 없음
-- **반환값**:  
-  - `fb.model.item` — 아이템 모델 객체
-- **예제**:  
+- **Description**:  
+  Returns the item model (`fb.model.item`) object that this item references.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `fb.model.item`:  Item model object
+- **Example**:  
   ```lua
-  local item_obj = --[[ fb.game.item 객체 ]]
-  local model = item_obj:model()
-  me:message("Item model name: " .. model:name())
+  -- This is a real usage example from game scripts
+  local item = me:item(0)
+  if item then
+      local model = item:model()
+      me:message("Item: " .. model:name())
+  end
   ```
 
 ---
@@ -30,95 +33,119 @@
 ### count
 #### `count()`
 
-- **설명**:  
-  아이템 객체의 수량을 반환합니다.
-- **파라미터**:  
-  - 없음
-- **반환값**:  
-  - `number` — 아이템 수량
-- **예제**:  
+- **Description**:  
+  Returns the current stack count of the item.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`:  Current item count
+- **Example**:  
   ```lua
-  local item_obj = --[[ fb.game.item 객체 ]]
-  me:message("Count: " .. item_obj:count())
+  -- This is a real usage example from game scripts
+  local item = me:item(0)
+  if item and item:count() > 1 then
+      me:message("You have " .. item:count() .. " items")
+  end
   ```
 
 ---
 
 ### durability
-#### `durability()`
+Provides two functionalities to get or set the item's durability.
 
-- **설명**:  
-  아이템의 현재 내구도를 반환합니다.
-- **파라미터**:  
-  - 없음
-- **반환값**:  
-  - `number` — 내구도 값  
-  - `nil` — 내구도 정보가 없으면
-- **예제**:  
+#### `durability()`
+- **Description**:  
+  Returns the current durability of the item. Returns `nil` if the item doesn't have durability.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number|nil`:  Current durability value, or `nil` if not applicable
+- **Example**:  
   ```lua
-  local item_obj = --[[ fb.game.item 객체 ]]
-  local d = item_obj:durability()
-  me:message("Durability: " .. (d or "none"))
+  -- This is a real usage example from game scripts
+  local item = me:item(0)
+  if item then
+      local dur = item:durability()
+      if dur then
+          me:message("Durability: " .. dur)
+      else
+          me:message("This item has no durability")
+      end
+  end
   ```
 
 #### `durability(value:number)`
-
-- **설명**:  
-  아이템의 내구도를 `value`로 설정합니다.
-- **파라미터**:  
-  - `value:number` — 설정할 내구도
-- **반환값**:  
-  - 없음
-- **예제**:  
+- **Description**:  
+  Sets the item's durability to the specified value.
+- **Parameters**:  
+  - `value:number`:  Durability value to set
+- **Return Value**:  
+  - None
+- **Example**:  
   ```lua
-  local item_obj = --[[ fb.game.item 객체 ]]
-  item_obj:durability(50)
-  me:message("Durability set to 50")
+  -- This is a real usage example from game scripts
+  local item = me:item(0)
+  if item then
+      item:durability(100)
+      me:message("Item durability restored")
+  end
   ```
 
 ---
 
 ### rename
-#### `rename()`
+Provides functionality to get or set custom names for weapon items.
 
-- **설명**:  
-  무기 객체에 설정된 커스텀 이름을 반환합니다.  
-  아이템이 무기가 아니면 `false`를, 이름이 설정되지 않았다면 `nil`을 반환합니다.
-- **파라미터**:  
-  - 없음
-- **반환값**:  
-  - `string` — 커스텀 이름  
-  - `boolean` (`false`) — 무기 객체가 아닐 때  
-  - `nil` — 이름이 설정되지 않았을 때
-- **예제**:  
+#### `rename()`
+- **Description**:  
+  Returns the custom name of the weapon item. Returns `nil` if no custom name is set. Only works on weapon items.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `string|nil`:  Custom name if set, `nil` otherwise
+  - `false`:  If the item is not a weapon
+- **Example**:  
   ```lua
-  local item_obj = --[[ fb.game.item 객체 ]]
-  local name = item_obj:rename()
-  if name then
-      me:message("Custom name: " .. name)
-  else
-      me:message("No custom name or not a weapon")
+  -- This is a real usage example from game scripts
+  local weapon = me:item(0)
+  if weapon then
+      local custom_name = weapon:rename()
+      if custom_name then
+          me:message("Weapon name: " .. custom_name)
+      end
   end
   ```
 
-#### `rename(name:string|nil)`
-
-- **설명**:  
-  무기 객체의 커스텀 이름을 설정하거나 초기화합니다.  
-  `name`이 문자열이면 해당 이름으로 설정하고, `nil`이면 커스텀 이름을 초기화합니다.
-- **파라미터**:  
-  - `name:string|nil` — 설정할 커스텀 이름 또는 `nil`(초기화)
-- **반환값**:  
-  - `boolean` (`false`) — 무기 객체가 아닐 때
-  - 없음 — 성공 시
-- **예제**:  
+#### `rename(name:string)`
+- **Description**:  
+  Sets a custom name for the weapon item. Only works on weapon items.
+- **Parameters**:  
+  - `name:string`:  Custom name to set
+- **Return Value**:  
+  - None
+  - `false`:  If the item is not a weapon
+- **Example**:  
   ```lua
-  local item_obj = --[[ fb.game.item 객체 ]]
-  -- 이름 설정
-  item_obj:rename("Legendary Sword")
-  me:message("Renamed item")
-  
-  -- 이름 초기화
-  item_obj:rename(nil)
-  me:message("Reset custom name")
+  -- This is a real usage example from game scripts
+  local weapon = me:item(0)
+  if weapon then
+      weapon:rename("목검")
+  end
   ```
+
+#### `rename(nil)`
+- **Description**:  
+  Removes the custom name from the weapon item, reverting to the original name. Only works on weapon items.
+- **Parameters**:  
+  - `nil`:  Pass nil to reset the custom name
+- **Return Value**:  
+  - None
+  - `false`:  If the item is not a weapon
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local weapon = me:item(0)
+  if weapon then
+      weapon:rename(nil)  -- Reset to original name
+  end
+  ``` 

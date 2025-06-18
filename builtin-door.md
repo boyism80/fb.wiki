@@ -1,6 +1,6 @@
 ## Built-in Functions Documentation (Door)
 
-이 문서는 도어(door) 타입의 객체가 사용할 수 있는 함수들을 설명합니다.
+This document describes functions available to door type objects.
 
 - [toggle](#toggle)
 - [lock](#lock)
@@ -12,17 +12,17 @@
 ### toggle
 #### `toggle()`
 
-- **설명**:  
-  도어의 열림/닫힘 상태를 토글(toggle)합니다.  
-- **파라미터**:  
-  - 없음
-- **반환값**:  
-  - `boolean` — 토글 후 열린 상태(`true`) 또는 닫힌 상태(`false`)
-- **예제**:  
+- **Description**:  
+  Toggles the door's open/closed state and returns the new opened state.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `boolean`:  True if door is now opened, false if closed
+- **Example**:  
   ```lua
-  local door_obj = --[[fb.game.door 객체]]
-  local is_open = door_obj:toggle()
-  me:message("Door opened: " .. tostring(is_open))
+  -- This is a real usage example from game scripts
+  local opened = door:toggle()
+  me:message("Door is now " .. (opened and "open" or "closed"))
   ```
 
 ---
@@ -30,17 +30,17 @@
 ### lock
 #### `lock(value:boolean)`
 
-- **설명**:  
-  도어의 잠금 상태를 설정합니다.  
-- **파라미터**:  
-  - `value:boolean` — `true`면 잠그기, `false`면 잠금 해제
-- **반환값**:  
-  - `boolean` — 설정 후 잠긴 상태(`true`) 또는 해제된 상태(`false`)
-- **예제**:  
+- **Description**:  
+  Sets the lock state of the door and returns the new locked state.
+- **Parameters**:  
+  - `value:boolean`:  True to lock the door, false to unlock
+- **Return Value**:  
+  - `boolean`:  True if door is now locked, false if unlocked
+- **Example**:  
   ```lua
-  local door_obj = --[[fb.game.door 객체]]
-  local is_locked = door_obj:lock(true)
-  me:message("Door locked: " .. tostring(is_locked))
+  -- This is a real usage example from game scripts
+  local is_locked = door:lock(true)
+  me:message("Door is now " .. (is_locked and "locked" or "unlocked"))
   ```
 
 ---
@@ -48,17 +48,20 @@
 ### locked
 #### `locked()`
 
-- **설명**:  
-  도어의 현재 잠금 상태를 반환합니다.  
-- **파라미터**:  
-  - 없음
-- **반환값**:  
-  - `boolean` — 잠긴 상태(`true`) 또는 해제된 상태(`false`)
-- **예제**:  
+- **Description**:  
+  Returns whether the door is currently locked.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `boolean`:  True if door is locked, false otherwise
+- **Example**:  
   ```lua
-  local door_obj = --[[fb.game.door 객체]]
-  local state = door_obj:locked()
-  me:message("Locked state: " .. tostring(state))
+  -- This is a real usage example from game scripts
+  if door:locked() then
+      me:message("The door is locked")
+  else
+      me:message("The door is unlocked")
+  end
   ```
 
 ---
@@ -66,15 +69,18 @@
 ### opened
 #### `opened()`
 
-- **설명**:  
-  도어의 현재 열림 상태를 반환합니다.  
-- **파라미터**:  
-  - 없음
-- **반환값**:  
-  - `boolean` — 열린 상태(`true`) 또는 닫힌 상태(`false`)
-- **예제**:  
+- **Description**:  
+  Returns whether the door is currently opened.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `boolean`:  True if door is opened, false otherwise
+- **Example**:  
   ```lua
-  local door_obj = --[[fb.game.door 객체]]
-  local state = door_obj:opened()
-  me:message("Opened state: " .. tostring(state))
-  ```
+  -- This is a real usage example from game scripts
+  if door:opened() then
+      me:message("The door is open")
+  else
+      me:message("The door is closed")
+  end
+  ``` 

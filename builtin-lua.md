@@ -1,24 +1,24 @@
 ## Built-in Functions Documentation (Lua)
 
-이 문서는 Lua 관련(`lua`) 타입의 객체가 사용할 수 있는 함수들을 설명합니다.
+This document describes the functions that can be used by Lua-related (`lua`) type objects.
 
 - [__gc](#__gc)
 
 ---
 
-### `__gc`
+### __gc
 #### `__gc()`
 
-- **설명**:  
-  Lua 객체가 가비지 컬렉션될 때 호출되는 메타메소드입니다. 객체의 정리 작업을 수행합니다.
-- **파라미터**: 없음
-- **반환값**: 없음
-- **예제**:
+- **Description**:  
+  A metamethod called when a Lua object is garbage collected. It performs cleanup operations for the object.
+- **Parameters**: None
+- **Return Value**: None
+- **Example**:
   ```lua
-  -- 이 함수는 직접 호출하지 않습니다.
-  -- Lua의 가비지 컬렉터가 자동으로 호출합니다.
+  -- This function is not called directly.
+  -- Lua's garbage collector calls it automatically.
   ```
 
 ---
 
-참고: 이 문서는 `fb/lib/src/lua.builtin.cpp`의 구현을 기반으로 합니다.
+Note: This document is based on the implementation in `fb/lib/src/lua.builtin.cpp`. 

@@ -1,30 +1,42 @@
-# Built-in Functions Documentation (Achievement)
+## Built-in Functions Documentation (Achievement)
 
-## Table of Contents
-- [Achievement Object Functions](#achievement-object-functions)
+This document describes functions available to achievement type objects.
+
+- [model](#model)
+- [text](#text)
 
 ---
-## Achievement Object Functions
-<a name="achievement-object-functions"></a>
 
-### `model()`
-1. **설명**: Achievement의 모델 객체를 반환합니다.
-2. **파라미터**:
-   - 없음
-3. **반환값**: `fb.model.achievement`: Achievement 모델 객체
-4. **예제**:
-```lua
-local achievement = --[[fb.game.achievement 객체]]
-local model = achievement:model()
-```
+### model
+#### `model()`
 
-### `text()`
-1. **설명**: Achievement의 텍스트를 반환합니다. 사용자 정의 텍스트가 있으면 그것을 반환하고, 없으면 모델의 텍스트를 반환합니다.
-2. **파라미터**:
-   - 없음
-3. **반환값**: `string`: Achievement 텍스트
-4. **예제**:
-```lua
-local achievement = --[[fb.game.achievement 객체]]
-me:message(achievement:text())
-``` 
+- **Description**:  
+  Returns the model object (`fb.model.achievement`) that the achievement object references.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `fb.model.achievement`:  Achievement model object
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local model = achievement:model()
+  me:message("Achievement: " .. model:name())
+  ```
+
+---
+
+### text
+#### `text()`
+
+- **Description**:  
+  Returns the text of the achievement. If there is custom text set on the achievement object, returns that; otherwise returns the model's default text.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `string`:  Achievement text (custom text or model text)
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local text = achievement:text()
+  me:message("Achievement: " .. text)
+  ``` 

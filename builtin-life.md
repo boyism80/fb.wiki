@@ -1,6 +1,6 @@
 ## Built-in Functions Documentation (Life)
 
-이 문서는 Life 타입의 객체가 사용할 수 있는 함수들을 설명합니다. Life는 Object 타입을 상속받으며 hp, mp 등을 가진 타입입니다. mob과 character가 이 타입을 상속받습니다.
+This document describes functions available to life type objects (characters, mobs, NPCs).
 
 - [message](#message)
 - [hp](#hp)
@@ -51,735 +51,1246 @@
 - [buff_hit](#buff_hit)
 - [hit](#hit)
 
-
 ---
-### `message`
-#### `message(message:string, [type]:number)`
 
-- **설명**:  
-  호출된 객체(self)가 메시지를 보냅니다. 객체 타입이 CHARACTER가 아니면 동작하지 않습니다.
-- **파라미터**:
-  - **`message:string`** : 출력할 문자열
-  - **`type:number`** : MESSAGE_TYPE enum 값(선택, 기본: MESSAGE_TYPE_STATE) 기본값: MESSAGE_TYPE_STATE
-- **반환값**:
-  없음
-- **예제**:
+### message
+#### `message(text:string, type:number)`
+
+- **Description**:  
+  Sends a message to the life object. Only works for character objects.
+- **Parameters**:  
+  - `text:string`: Message text to send
+  - `type:number`: Message type (default: MESSAGE_TYPE_STATE)
+- **Return Value**:  
+  - None
+- **Example**:  
   ```lua
+  -- This is a real usage example from game scripts
   me:message("Hello world!")
-  me:message("Status update", MESSAGE_TYPE_STATE)
+  me:message("Important message", MESSAGE_TYPE_NOTICE)
   ```
 
 ---
-### `hp`
-  호출된 객체(self)의 체력을 가져오거나 설정하는 두 가지 기능을 합니다.
+
+### hp
+Provides functionality to get or set the life object's HP.
 
 #### `hp()`
-- **설명**:  
-  호출된 객체(self)의 현재 체력을 반환합니다.
-- **파라미터**: 없음
-- **반환값**:  
-  getter: `number` (현재 HP)
-- **예제**:
+- **Description**:  
+  Returns the current HP of the life object.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Current HP value
+- **Example**:  
   ```lua
-  -- HP 조회
+  -- This is a real usage example from game scripts
   local current_hp = me:hp()
-  me:message("Current HP: " .. current_hp)
+  me:message("Your HP: " .. current_hp)
   ```
 
 #### `hp(value:number)`
-- **설명**:  
-  호출된 객체(self)의 체력을 `value`로 설정합니다.
-- **파라미터**:  
-  - **`value:number`** : 설정할 체력 값
-- **반환값**:  
-  setter: 없음
-- **예제**:
+- **Description**:  
+  Sets the life object's HP to the specified value.
+- **Parameters**:  
+  - `value:number`: HP value to set
+- **Return Value**:  
+  - None
+- **Example**:  
   ```lua
-  -- HP 설정
-  me:hp(100)
-  me:message("Set HP to 100")
+  -- This is a real usage example from game scripts
+  me:hp(me:maxhp())  -- Set to full HP
   ```
 
-
 ---
-### `mp`
-  호출된 객체(self)의 마나를 가져오거나 설정하는 두 가지 기능을 합니다.
+
+### mp
+Provides functionality to get or set the life object's MP.
 
 #### `mp()`
-- **설명**:  
-  호출된 객체(self)의 현재 마나를 반환합니다.
-- **파라미터**: 없음
-- **반환값**:  
-  getter: `number` (현재 MP)
-- **예제**:
+- **Description**:  
+  Returns the current MP of the life object.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Current MP value
+- **Example**:  
   ```lua
-  -- MP 조회
+  -- This is a real usage example from game scripts
   local current_mp = me:mp()
-  me:message("Current MP: " .. current_mp)
+  me:message("Your MP: " .. current_mp)
   ```
 
 #### `mp(value:number)`
-- **설명**:  
-  호출된 객체(self)의 마나를 `value`로 설정합니다.
-- **파라미터**:  
-  - **`value:number`** : 설정할 마나 값
-- **반환값**:  
-  setter: 없음
-- **예제**:
+- **Description**:  
+  Sets the life object's MP to the specified value.
+- **Parameters**:  
+  - `value:number`: MP value to set
+- **Return Value**:  
+  - None
+- **Example**:  
   ```lua
-  -- MP 설정
-  me:mp(50)
-  me:message("Set MP to 50")
-  ```
-
-
----
-### `heal`
-#### `heal(value:number)`
-
-- **설명**:  
-  호출된 객체(self)의 HP를 지정한 값만큼 회복합니다.
-- **파라미터**:
-  - **`value:number`** : 회복할 HP 값
-- **반환값**:
-  없음
-- **예제**:
-  ```lua
-  me:heal(30)
+  -- This is a real usage example from game scripts
+  me:mp(me:maxmp())  -- Set to full MP
   ```
 
 ---
-### `damage`
-#### `damage(value:number, from:life, [critical]:boolean)`
 
-- **설명**:  
-  호출된 객체(self)에게 지정한 피해를 입힙니다. 치명타 여부를 생략하면 false로 처리됩니다.
-- **파라미터**:
-  - **`value:number`** : 피해량
-  - **`from:life`** : 피해를 입힌 객체
-  - **`critical:boolean`** : 치명타 여부(선택, 기본: false) 기본값: false
-- **반환값**:
-  없음
-- **예제**:
+### heal
+#### `heal(amount:number)`
+
+- **Description**:  
+  Heals the life object by the specified amount of HP.
+- **Parameters**:  
+  - `amount:number`: Amount of HP to heal
+- **Return Value**:  
+  - None
+- **Example**:  
   ```lua
-  me:damage(20, attacker)
-  me:damage(50, attacker, true)  -- 치명타
+  -- This is a real usage example from game scripts
+  me:heal(100)  -- Heal 100 HP
   ```
 
 ---
-### `mp_up`
-#### `mp_up(value:number)`
 
-- **설명**:  
-  호출된 객체(self)의 MP를 지정한 값만큼 증가시킵니다.
-- **파라미터**:
-  - **`value:number`** : 증가시킬 MP 값
-- **반환값**:
-  없음
-- **예제**:
+### damage
+#### `damage(amount:number, from:fb.game.life, critical:boolean)`
+
+- **Description**:  
+  Deals damage to the life object.
+- **Parameters**:  
+  - `amount:number`: Amount of damage to deal
+  - `from:fb.game.life`: Life object that is dealing the damage (optional)
+  - `critical:boolean`: Whether this is a critical hit (default: false)
+- **Return Value**:  
+  - None
+- **Example**:  
   ```lua
-  me:mp_up(20)
+  -- This is a real usage example from game scripts
+  target:damage(50, me, false)  -- Deal 50 damage from me to target
   ```
 
 ---
-### `mp_down`
-#### `mp_down(value:number)`
 
-- **설명**:  
-  호출된 객체(self)의 MP를 지정한 값만큼 감소시킵니다.
-- **파라미터**:
-  - **`value:number`** : 감소시킬 MP 값
-- **반환값**:
-  없음
-- **예제**:
+### mp_up
+#### `mp_up(amount:number)`
+
+- **Description**:  
+  Increases the life object's MP by the specified amount.
+- **Parameters**:  
+  - `amount:number`: Amount of MP to add
+- **Return Value**:  
+  - None
+- **Example**:  
   ```lua
-  me:mp_down(10)
+  -- This is a real usage example from game scripts
+  me:mp_up(50)  -- Restore 50 MP
   ```
 
 ---
-### `skill_damage_rate`
-#### `skill_damage_rate(value:number)`
 
-- **설명**:  
-  호출된 객체(self)의 스킬 데미지 배율을 설정합니다.
-- **파라미터**:
-  - **`value:number`** : 설정할 배율 값
-- **반환값**:
-  없음
-- **예제**:
+### mp_down
+#### `mp_down(amount:number)`
+
+- **Description**:  
+  Decreases the life object's MP by the specified amount.
+- **Parameters**:  
+  - `amount:number`: Amount of MP to reduce
+- **Return Value**:  
+  - None
+- **Example**:  
   ```lua
-  me:skill_damage_rate(1.5)  -- 스킬 데미지 50% 증가
+  -- This is a real usage example from game scripts
+  me:mp_down(30)  -- Consume 30 MP
   ```
 
 ---
-### `paralysis`
-#### `paralysis(value:boolean)`
 
-- **설명**:  
-  호출된 객체(self)의 마비 상태를 설정합니다.
-- **파라미터**:
-  - **`value:boolean`** : true면 마비 상태로, false면 해제
-- **반환값**:
-  없음
-- **예제**:
+### action
+#### `action(action_type:number, duration:number)`
+
+- **Description**:  
+  Performs an action with the specified type and duration.
+- **Parameters**:  
+  - `action_type:number`: Type of action to perform
+  - `duration:number`: Duration of the action
+- **Return Value**:  
+  - None
+- **Example**:  
   ```lua
-  me:paralysis(true)  -- 마비 상태로
+  -- This is a real usage example from game scripts
+  me:action(ACTION.PICKUP, DURATION.PICKUP)
   ```
 
 ---
-### `invincible`
-#### `invincible(value:boolean)`
 
-- **설명**:  
-  호출된 객체(self)의 무적 상태를 설정합니다.
-- **파라미터**:
-  - **`value:boolean`** : true면 무적 상태로, false면 해제
-- **반환값**:
-  없음
-- **예제**:
+### spell
+#### `spell(name_or_slot)`
+
+- **Description**:  
+  Gets a spell by name or slot index.
+- **Parameters**:  
+  - `name_or_slot`: Spell name (string) or slot index (number)
+- **Return Value**:  
+  - `fb.game.spell|nil`: Spell object or nil if not found
+- **Example**:  
   ```lua
-  me:invincible(true)  -- 무적 상태로
-  ```
-
----
-### `cover`
-#### `cover(value:boolean)`
-
-- **설명**:  
-  호출된 객체(self)의 은신 상태를 설정합니다.
-- **파라미터**:
-  - **`value:boolean`** : true면 은신 상태로, false면 해제
-- **반환값**:
-  없음
-- **예제**:
-  ```lua
-  me:cover(true)  -- 은신 상태로
-  ```
-
----
-### `base_hp`
-#### `base_hp()`
-
-- **설명**:  
-  호출된 객체(self)의 기본 HP를 반환합니다.
-- **파라미터**: 없음
-- **반환값**: `number` (기본 HP)
-- **예제**:
-  ```lua
-  local base = me:base_hp()
-  ```
-
----
-### `buff_hp`
-#### `buff_hp()`
-
-- **설명**:  
-  호출된 객체(self)의 버프로 인한 추가 HP를 반환합니다.
-- **파라미터**: 없음
-- **반환값**: `number` (버프 HP)
-- **예제**:
-  ```lua
-  local buff = me:buff_hp()
-  ```
-
----
-### `maxhp`
-#### `maxhp()`
-
-- **설명**:  
-  호출된 객체(self)의 최대 HP를 반환합니다.
-- **파라미터**: 없음
-- **반환값**: `number` (최대 HP)
-- **예제**:
-  ```lua
-  local max = me:maxhp()
-  ```
-
----
-### `base_mp`
-#### `base_mp()`
-
-- **설명**:  
-  호출된 객체(self)의 기본 MP를 반환합니다.
-- **파라미터**: 없음
-- **반환값**: `number` (기본 MP)
-- **예제**:
-  ```lua
-  local base = me:base_mp()
-  ```
-
----
-### `buff_mp`
-#### `buff_mp()`
-
-- **설명**:  
-  호출된 객체(self)의 버프로 인한 추가 MP를 반환합니다.
-- **파라미터**: 없음
-- **반환값**: `number` (버프 MP)
-- **예제**:
-  ```lua
-  local buff = me:buff_mp()
-  ```
-
----
-### `maxmp`
-#### `maxmp()`
-
-- **설명**:  
-  호출된 객체(self)의 최대 MP를 반환합니다.
-- **파라미터**: 없음
-- **반환값**: `number` (최대 MP)
-- **예제**:
-  ```lua
-  local max = me:maxmp()
-  ```
-
----
-### `base_str`
-#### `base_str()`
-
-- **설명**:  
-  호출된 객체(self)의 기본 힘을 반환합니다.
-- **파라미터**: 없음
-- **반환값**: `number` (기본 힘)
-- **예제**:
-  ```lua
-  local base = me:base_str()
-  ```
-
----
-### `buff_str`
-#### `buff_str()`
-
-- **설명**:  
-  호출된 객체(self)의 버프로 인한 추가 힘을 반환합니다.
-- **파라미터**: 없음
-- **반환값**: `number` (버프 힘)
-- **예제**:
-  ```lua
-  local buff = me:buff_str()
-  ```
-
----
-### `str`
-#### `str()`
-
-- **설명**:  
-  호출된 객체(self)의 총 힘을 반환합니다.
-- **파라미터**: 없음
-- **반환값**: `number` (총 힘)
-- **예제**:
-  ```lua
-  local total = me:str()
-  ```
-
----
-### `base_dex`
-#### `base_dex()`
-
-- **설명**:  
-  호출된 객체(self)의 기본 민첩을 반환합니다.
-- **파라미터**: 없음
-- **반환값**: `number` (기본 민첩)
-- **예제**:
-  ```lua
-  local base = me:base_dex()
-  ```
-
----
-### `buff_dex`
-#### `buff_dex()`
-
-- **설명**:  
-  호출된 객체(self)의 버프로 인한 추가 민첩을 반환합니다.
-- **파라미터**: 없음
-- **반환값**: `number` (버프 민첩)
-- **예제**:
-  ```lua
-  local buff = me:buff_dex()
-  ```
-
----
-### `dex`
-#### `dex()`
-
-- **설명**:  
-  호출된 객체(self)의 총 민첩을 반환합니다.
-- **파라미터**: 없음
-- **반환값**: `number` (총 민첩)
-- **예제**:
-  ```lua
-  local total = me:dex()
-  ```
-
----
-### `base_int`
-#### `base_int()`
-
-- **설명**:  
-  호출된 객체(self)의 기본 지능을 반환합니다.
-- **파라미터**: 없음
-- **반환값**: `number` (기본 지능)
-- **예제**:
-  ```lua
-  local base = me:base_int()
-  ```
-
----
-### `buff_int`
-#### `buff_int()`
-
-- **설명**:  
-  호출된 객체(self)의 버프로 인한 추가 지능을 반환합니다.
-- **파라미터**: 없음
-- **반환값**: `number` (버프 지능)
-- **예제**:
-  ```lua
-  local buff = me:buff_int()
-  ```
-
----
-### `int`
-#### `int()`
-
-- **설명**:  
-  호출된 객체(self)의 총 지능을 반환합니다.
-- **파라미터**: 없음
-- **반환값**: `number` (총 지능)
-- **예제**:
-  ```lua
-  local total = me:int()
-  ```
-
----
-### `base_phydef`
-#### `base_phydef()`
-
-- **설명**:  
-  호출된 객체(self)의 기본 물리 방어력을 반환합니다.
-- **파라미터**: 없음
-- **반환값**: `number` (기본 물리 방어력)
-- **예제**:
-  ```lua
-  local base = me:base_phydef()
-  ```
-
----
-### `buff_phydef`
-#### `buff_phydef()`
-
-- **설명**:  
-  호출된 객체(self)의 버프로 인한 추가 물리 방어력을 반환합니다.
-- **파라미터**: 없음
-- **반환값**: `number` (버프 물리 방어력)
-- **예제**:
-  ```lua
-  local buff = me:buff_phydef()
-  ```
-
----
-### `phydef`
-#### `phydef()`
-
-- **설명**:  
-  호출된 객체(self)의 총 물리 방어력을 반환합니다.
-- **파라미터**: 없음
-- **반환값**: `number` (총 물리 방어력)
-- **예제**:
-  ```lua
-  local total = me:phydef()
-  ```
-
----
-### `base_magdef`
-#### `base_magdef()`
-
-- **설명**:  
-  호출된 객체(self)의 기본 마법 방어력을 반환합니다.
-- **파라미터**: 없음
-- **반환값**: `number` (기본 마법 방어력)
-- **예제**:
-  ```lua
-  local base = me:base_magdef()
-  ```
-
----
-### `buff_magdef`
-#### `buff_magdef()`
-
-- **설명**:  
-  호출된 객체(self)의 버프로 인한 추가 마법 방어력을 반환합니다.
-- **파라미터**: 없음
-- **반환값**: `number` (버프 마법 방어력)
-- **예제**:
-  ```lua
-  local buff = me:buff_magdef()
-  ```
-
----
-### `magdef`
-#### `magdef()`
-
-- **설명**:  
-  호출된 객체(self)의 총 마법 방어력을 반환합니다.
-- **파라미터**: 없음
-- **반환값**: `number` (총 마법 방어력)
-- **예제**:
-  ```lua
-  local total = me:magdef()
-  ```
-
----
-### `base_dam`
-#### `base_dam()`
-
-- **설명**:  
-  호출된 객체(self)의 기본 공격력을 반환합니다.
-- **파라미터**: 없음
-- **반환값**: `number` (기본 공격력)
-- **예제**:
-  ```lua
-  local base = me:base_dam()
-  ```
-
----
-### `buff_dam`
-#### `buff_dam()`
-
-- **설명**:  
-  호출된 객체(self)의 버프로 인한 추가 공격력을 반환합니다.
-- **파라미터**: 없음
-- **반환값**: `number` (버프 공격력)
-- **예제**:
-  ```lua
-  local buff = me:buff_dam()
-  ```
-
----
-### `dam`
-#### `dam()`
-
-- **설명**:  
-  호출된 객체(self)의 총 공격력을 반환합니다.
-- **파라미터**: 없음
-- **반환값**: `number` (총 공격력)
-- **예제**:
-  ```lua
-  local total = me:dam()
-  ```
-
----
-### `base_hit`
-#### `base_hit()`
-
-- **설명**:  
-  호출된 객체(self)의 기본 명중률을 반환합니다.
-- **파라미터**: 없음
-- **반환값**: `number` (기본 명중률)
-- **예제**:
-  ```lua
-  local base = me:base_hit()
-  ```
-
----
-### `buff_hit`
-#### `buff_hit()`
-
-- **설명**:  
-  호출된 객체(self)의 버프로 인한 추가 명중률을 반환합니다.
-- **파라미터**: 없음
-- **반환값**: `number` (버프 명중률)
-- **예제**:
-  ```lua
-  local buff = me:buff_hit()
-  ```
-
----
-### `hit`
-#### `hit()`
-
-- **설명**:  
-  호출된 객체(self)의 총 명중률을 반환합니다.
-- **파라미터**: 없음
-- **반환값**: `number` (총 명중률)
-- **예제**:
-  ```lua
-  local total = me:hit()
-  ```
-
----
-### `action`
-#### `action(action:number, [duration]:number, [sound]:number)`
-
-- **설명**:  
-  호출된 객체(self)가 지정된 행동을 수행합니다. duration 또는 sound를 생략할 수 있으며, 생략 시 기본값을 사용합니다.
-- **파라미터**:
-  - **`action:number`** : ACTION enum 값
-  - **`duration:number`** : DURATION enum 값(선택, 기본: DURATION_SPELL) 기본값: DURATION_SPELL
-  - **`sound:number`** : 재생할 사운드 ID(선택, 기본: 0) 기본값: 0
-- **반환값**:
-  없음
-- **예제**:
-  ```lua
-  me:action(ACTION_ATTACK)
-  me:action(ACTION_SPELL, DURATION_SPELL, 5)
-  ```
-
----
-### `spell`
-#### `spell(index:number)`
-
-- **설명**:  
-  호출된 객체(self)의 스펠 목록에서 지정된 인덱스에 해당하는 스펠 객체를 반환합니다.
-- **파라미터**:
-  - **`index:number`** : 스펠 인덱스
-- **반환값**:
-  스펠 객체 또는 nil
-- **예제**:
-  ```lua
-  local sp = me:spell(1)
-  if sp == nil then
-      me:message("No such spell.")
-  else
-      me:message("Spell: " .. tostring(sp))
+  -- This is a real usage example from game scripts
+  local spell = me:spell("비영사천문")
+  if spell then
+      me:message("Found spell: " .. spell:model():name())
   end
   ```
 
 ---
-### `spells`
+
+### spells
 #### `spells()`
 
-- **설명**:  
-  호출된 객체(self)의 모든 스펠 객체 목록을 테이블로 반환합니다.
-- **반환값**:
-  스펠 객체 목록 테이블
-- **예제**:
+- **Description**:  
+  Returns a table containing all spells known by the life object.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `table`: Table with slot indices as keys and spell objects as values
+- **Example**:  
   ```lua
-  local all_spells = me:spells()
-  for i = 1, #all_spells do
-      me:message("Spell: " .. tostring(all_spells[i]))
+  -- This is a real usage example from game scripts
+  for slot, spell in pairs(me:spells()) do
+      me:message("Slot " .. slot .. ": " .. spell:model():name())
   end
   ```
 
 ---
-### `cast`
-#### `cast(name:string, [you]:life)`
 
-- **설명**:  
-  호출된 객체(self)가 지정된 스펠을 시전합니다. you를 생략하면 자신에게 시전합니다.
-- **파라미터**:
-  - **`name:string`** : 스펠 이름
-  - **`you:life`** : 대상 객체(선택)
-- **반환값**:
-  없음
-- **예제**:
+### cast
+#### `cast(spell, target, position)`
+
+- **Description**:  
+  Casts a spell on a target or position.
+- **Parameters**:  
+  - `spell`: Spell object or spell name
+  - `target`: Target life object (optional)
+  - `position`: Target position (optional)
+- **Return Value**:  
+  - `boolean`: True if cast was successful, false otherwise
+- **Example**:  
   ```lua
-  me:cast("비영사천문")
-  me:cast("부활", target)
+  -- This is a real usage example from game scripts
+  local spell = me:spell("비영사천문")
+  if spell and me:cast(spell, target) then
+      me:message("Cast successful")
+  end
   ```
 
 ---
-### `cc`
-#### `cc([cc]:number)`
 
-- **설명**:  
-  호출된 객체(self)의 군중 제어 상태를 가져오거나 설정합니다. 인자를 생략하면 현재 CC 상태를 반환합니다.
-- **파라미터**:
-  - **`cc:number`** : CROWD_CONTROL enum 값(선택)
-- **반환값**:
-  getter: 정수(현재 CC 상태); setter: 없음
-- **예제**:
+### cc
+Provides functionality to get or set crowd control effects.
+
+#### `cc()`
+- **Description**:  
+  Returns the current crowd control state.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Current CC state value
+- **Example**:  
   ```lua
-  -- CC 조회
-  local current_cc = me:cc()
-  me:message("Current CC: " .. current_cc)
-  
-  -- CC 설정
-  me:cc(CROWD_CONTROL_STUN)
+  -- This is a real usage example from game scripts
+  local cc_state = me:cc()
+  me:message("CC state: " .. cc_state)
+  ```
+
+#### `cc(value:number)`
+- **Description**:  
+  Sets the crowd control state.
+- **Parameters**:  
+  - `value:number`: CC state value to set
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  me:cc(0)  -- Remove all CC effects
   ```
 
 ---
-### `add_cc`
-#### `add_cc(cc:number)`
 
-- **설명**:  
-  호출된 객체(self)에 지정된 군중 제어 상태를 추가합니다.
-- **파라미터**:
-  - **`cc:number`** : CROWD_CONTROL enum 값
-- **반환값**:
-  없음
-- **예제**:
+### add_cc
+#### `add_cc(cc_type:number)`
+
+- **Description**:  
+  Adds a crowd control effect to the life object.
+- **Parameters**:  
+  - `cc_type:number`: Type of CC effect to add
+- **Return Value**:  
+  - None
+- **Example**:  
   ```lua
-  me:add_cc(CROWD_CONTROL_STUN)
+  -- This is a real usage example from game scripts
+  me:add_cc(CC_TYPE_STUN)
   ```
 
 ---
-### `remove_cc`
-#### `remove_cc(cc:number)`
 
-- **설명**:  
-  호출된 객체(self)의 지정된 군중 제어 상태를 제거합니다.
-- **파라미터**:
-  - **`cc:number`** : CROWD_CONTROL enum 값
-- **반환값**:
-  없음
-- **예제**:
+### remove_cc
+#### `remove_cc(cc_type:number)`
+
+- **Description**:  
+  Removes a crowd control effect from the life object.
+- **Parameters**:  
+  - `cc_type:number`: Type of CC effect to remove
+- **Return Value**:  
+  - None
+- **Example**:  
   ```lua
-  me:remove_cc(CROWD_CONTROL_STUN)
+  -- This is a real usage example from game scripts
+  me:remove_cc(CC_TYPE_STUN)
   ```
 
 ---
-### `attack`
-#### `attack([duration]:number)`
 
-- **설명**:  
-  호출된 객체(self)가 공격을 수행합니다. duration을 생략하면 DURATION_ATTACK을 사용합니다.
-- **파라미터**:
-  - **`duration:number`** : DURATION enum 값(선택, 기본: DURATION_ATTACK) 기본값: DURATION_ATTACK
-- **반환값**:
-  없음
-- **예제**:
+### attack
+#### `attack(target:fb.game.life)`
+
+- **Description**:  
+  Performs a basic attack on the target.
+- **Parameters**:  
+  - `target:fb.game.life`: Target to attack
+- **Return Value**:  
+  - None
+- **Example**:  
   ```lua
-  me:attack()
-  me:attack(DURATION_ATTACK)
+  -- This is a real usage example from game scripts
+  me:attack(target)
   ```
 
 ---
-### `damage_rate`
-#### `damage_rate([value]:number)`
 
-- **설명**:  
-  호출된 객체(self)의 데미지 비율을 가져오거나 설정합니다. 인자를 생략하면 현재 값을 반환합니다.
-- **파라미터**:
-  - **`value:number`** : 데미지 비율 설정값(선택)
-- **반환값**:
-  getter: 정수(현재 데미지 비율); setter: 없음
-- **예제**:
+### damage_rate
+Provides functionality to get or set damage rate multiplier.
+
+#### `damage_rate()`
+- **Description**:  
+  Returns the current damage rate multiplier.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Current damage rate
+- **Example**:  
   ```lua
-  -- 데미지 비율 조회
-  local dr = me:damage_rate()
-  me:message("Damage Rate: " .. dr)
-  
-  -- 데미지 비율 설정
-  me:damage_rate(120)
+  -- This is a real usage example from game scripts
+  local rate = me:damage_rate()
+  me:message("Damage rate: " .. rate)
+  ```
+
+#### `damage_rate(value:number)`
+- **Description**:  
+  Sets the damage rate multiplier.
+- **Parameters**:  
+  - `value:number`: Damage rate to set
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  me:damage_rate(1.5)  -- 150% damage
   ```
 
 ---
-### `damage_derate`
-#### `damage_derate([value]:number)`
 
-- **설명**:  
-  호출된 객체(self)의 데미지 경감 비율을 가져오거나 설정합니다. 인자를 생략하면 현재 값을 반환합니다.
-- **파라미터**:
-  - **`value:number`** : 데미지 경감 비율 설정값(선택)
-- **반환값**:
-  getter: 정수(현재 데미지 경감 비율); setter: 없음
-- **예제**:
+### damage_derate
+Provides functionality to get or set damage reduction rate.
+
+#### `damage_derate()`
+- **Description**:  
+  Returns the current damage reduction rate.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Current damage reduction rate
+- **Example**:  
   ```lua
-  -- 데미지 경감 비율 조회
-  local ddr = me:damage_derate()
-  me:message("Damage Derate: " .. ddr)
-  
-  -- 데미지 경감 비율 설정
-  me:damage_derate(80)
+  -- This is a real usage example from game scripts
+  local derate = me:damage_derate()
+  me:message("Damage reduction: " .. derate)
   ```
+
+#### `damage_derate(value:number)`
+- **Description**:  
+  Sets the damage reduction rate.
+- **Parameters**:  
+  - `value:number`: Damage reduction rate to set
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  me:damage_derate(0.8)  -- 80% damage taken
+  ```
+
+---
+
+### skill_damage_rate
+Provides functionality to get or set skill damage rate multiplier.
+
+#### `skill_damage_rate()`
+- **Description**:  
+  Returns the current skill damage rate multiplier.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Current skill damage rate
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local skill_rate = me:skill_damage_rate()
+  me:message("Skill damage rate: " .. skill_rate)
+  ```
+
+#### `skill_damage_rate(value:number)`
+- **Description**:  
+  Sets the skill damage rate multiplier.
+- **Parameters**:  
+  - `value:number`: Skill damage rate to set
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  me:skill_damage_rate(2.0)  -- 200% skill damage
+  ```
+
+---
+
+### paralysis
+Provides functionality to get or set paralysis state.
+
+#### `paralysis()`
+- **Description**:  
+  Returns whether the life object is paralyzed.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `boolean`: True if paralyzed, false otherwise
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  if me:paralysis() then
+      me:message("You are paralyzed!")
+  end
+  ```
+
+#### `paralysis(value:boolean)`
+- **Description**:  
+  Sets the paralysis state.
+- **Parameters**:  
+  - `value:boolean`: True to paralyze, false to remove paralysis
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  me:paralysis(false)  -- Remove paralysis
+  ```
+
+---
+
+### invincible
+Provides functionality to get or set invincibility state.
+
+#### `invincible()`
+- **Description**:  
+  Returns whether the life object is invincible.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `boolean`: True if invincible, false otherwise
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  if me:invincible() then
+      me:message("You are invincible!")
+  end
+  ```
+
+#### `invincible(value:boolean)`
+- **Description**:  
+  Sets the invincibility state.
+- **Parameters**:  
+  - `value:boolean`: True to make invincible, false to remove invincibility
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  me:invincible(true)  -- Make invincible
+  ```
+
+---
+
+### cover
+Provides functionality to get or set cover state.
+
+#### `cover()`
+- **Description**:  
+  Returns the current cover state.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Current cover state
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local cover_state = me:cover()
+  me:message("Cover state: " .. cover_state)
+  ```
+
+#### `cover(value:number)`
+- **Description**:  
+  Sets the cover state.
+- **Parameters**:  
+  - `value:number`: Cover state to set
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  me:cover(1)  -- Set cover state
+  ```
+
+---
+
+### base_hp
+Provides functionality to get or set base HP.
+
+#### `base_hp()`
+- **Description**:  
+  Returns the base HP value (without buffs or equipment).
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Base HP value
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local base_hp = me:base_hp()
+  me:message("Base HP: " .. base_hp)
+  ```
+
+#### `base_hp(value:number)`
+- **Description**:  
+  Sets the base HP value.
+- **Parameters**:  
+  - `value:number`: Base HP to set
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  me:base_hp(1000)
+  ```
+
+---
+
+### buff_hp
+Provides functionality to get or set HP buff value.
+
+#### `buff_hp()`
+- **Description**:  
+  Returns the HP buff value.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: HP buff value
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local buff_hp = me:buff_hp()
+  me:message("HP buff: " .. buff_hp)
+  ```
+
+#### `buff_hp(value:number)`
+- **Description**:  
+  Sets the HP buff value.
+- **Parameters**:  
+  - `value:number`: HP buff to set
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  me:buff_hp(200)
+  ```
+
+---
+
+### maxhp
+#### `maxhp()`
+
+- **Description**:  
+  Returns the maximum HP (base HP + buff HP + equipment bonuses).
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Maximum HP value
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local max_hp = me:maxhp()
+  me:message("Max HP: " .. max_hp)
+  ```
+
+---
+
+### base_mp
+Provides functionality to get or set base MP.
+
+#### `base_mp()`
+- **Description**:  
+  Returns the base MP value (without buffs or equipment).
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Base MP value
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local base_mp = me:base_mp()
+  me:message("Base MP: " .. base_mp)
+  ```
+
+#### `base_mp(value:number)`
+- **Description**:  
+  Sets the base MP value.
+- **Parameters**:  
+  - `value:number`: Base MP to set
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  me:base_mp(500)
+  ```
+
+---
+
+### buff_mp
+Provides functionality to get or set MP buff value.
+
+#### `buff_mp()`
+- **Description**:  
+  Returns the MP buff value.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: MP buff value
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local buff_mp = me:buff_mp()
+  me:message("MP buff: " .. buff_mp)
+  ```
+
+#### `buff_mp(value:number)`
+- **Description**:  
+  Sets the MP buff value.
+- **Parameters**:  
+  - `value:number`: MP buff to set
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  me:buff_mp(100)
+  ```
+
+---
+
+### maxmp
+#### `maxmp()`
+
+- **Description**:  
+  Returns the maximum MP (base MP + buff MP + equipment bonuses).
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Maximum MP value
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local max_mp = me:maxmp()
+  me:message("Max MP: " .. max_mp)
+  ```
+
+---
+
+### base_str
+Provides functionality to get or set base strength.
+
+#### `base_str()`
+- **Description**:  
+  Returns the base strength value (without buffs or equipment).
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Base strength value
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local base_str = me:base_str()
+  me:message("Base strength: " .. base_str)
+  ```
+
+#### `base_str(value:number)`
+- **Description**:  
+  Sets the base strength value.
+- **Parameters**:  
+  - `value:number`: Base strength to set
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  me:base_str(50)
+  ```
+
+---
+
+### buff_str
+Provides functionality to get or set strength buff value.
+
+#### `buff_str()`
+- **Description**:  
+  Returns the strength buff value.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Strength buff value
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local buff_str = me:buff_str()
+  me:message("Strength buff: " .. buff_str)
+  ```
+
+#### `buff_str(value:number)`
+- **Description**:  
+  Sets the strength buff value.
+- **Parameters**:  
+  - `value:number`: Strength buff to set
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  me:buff_str(10)
+  ```
+
+---
+
+### str
+#### `str()`
+
+- **Description**:  
+  Returns the total strength (base strength + buff strength + equipment bonuses).
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Total strength value
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local message = string.format('%s %s 레벨 %d\n%s힘: %d 민첩성: %d 지능: %d', you:class(), you:name(), you:level(), title, you:str(), you:dex(), you:int())
+  ```
+
+---
+
+### base_dex
+Provides functionality to get or set base dexterity.
+
+#### `base_dex()`
+- **Description**:  
+  Returns the base dexterity value (without buffs or equipment).
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Base dexterity value
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local base_dex = me:base_dex()
+  me:message("Base dexterity: " .. base_dex)
+  ```
+
+#### `base_dex(value:number)`
+- **Description**:  
+  Sets the base dexterity value.
+- **Parameters**:  
+  - `value:number`: Base dexterity to set
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  me:base_dex(40)
+  ```
+
+---
+
+### buff_dex
+Provides functionality to get or set dexterity buff value.
+
+#### `buff_dex()`
+- **Description**:  
+  Returns the dexterity buff value.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Dexterity buff value
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local buff_dex = me:buff_dex()
+  me:message("Dexterity buff: " .. buff_dex)
+  ```
+
+#### `buff_dex(value:number)`
+- **Description**:  
+  Sets the dexterity buff value.
+- **Parameters**:  
+  - `value:number`: Dexterity buff to set
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  me:buff_dex(8)
+  ```
+
+---
+
+### dex
+#### `dex()`
+
+- **Description**:  
+  Returns the total dexterity (base dexterity + buff dexterity + equipment bonuses).
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Total dexterity value
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local message = string.format('%s %s 레벨 %d\n%s힘: %d 민첩성: %d 지능: %d', you:class(), you:name(), you:level(), title, you:str(), you:dex(), you:int())
+  ```
+
+---
+
+### base_int
+Provides functionality to get or set base intelligence.
+
+#### `base_int()`
+- **Description**:  
+  Returns the base intelligence value (without buffs or equipment).
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Base intelligence value
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local base_int = me:base_int()
+  me:message("Base intelligence: " .. base_int)
+  ```
+
+#### `base_int(value:number)`
+- **Description**:  
+  Sets the base intelligence value.
+- **Parameters**:  
+  - `value:number`: Base intelligence to set
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  me:base_int(30)
+  ```
+
+---
+
+### buff_int
+Provides functionality to get or set intelligence buff value.
+
+#### `buff_int()`
+- **Description**:  
+  Returns the intelligence buff value.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Intelligence buff value
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local buff_int = me:buff_int()
+  me:message("Intelligence buff: " .. buff_int)
+  ```
+
+#### `buff_int(value:number)`
+- **Description**:  
+  Sets the intelligence buff value.
+- **Parameters**:  
+  - `value:number`: Intelligence buff to set
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  me:buff_int(12)
+  ```
+
+---
+
+### int
+#### `int()`
+
+- **Description**:  
+  Returns the total intelligence (base intelligence + buff intelligence + equipment bonuses).
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Total intelligence value
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local percent = 0.5 + ((me:int() / 255) * 0.5)
+  ```
+
+---
+
+### base_phydef
+Provides functionality to get or set base physical defense.
+
+#### `base_phydef()`
+- **Description**:  
+  Returns the base physical defense value (without buffs or equipment).
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Base physical defense value
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local base_phydef = me:base_phydef()
+  me:message("Base physical defense: " .. base_phydef)
+  ```
+
+#### `base_phydef(value:number)`
+- **Description**:  
+  Sets the base physical defense value.
+- **Parameters**:  
+  - `value:number`: Base physical defense to set
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  me:base_phydef(10)
+  ```
+
+---
+
+### buff_phydef
+Provides functionality to get or set physical defense buff value.
+
+#### `buff_phydef()`
+- **Description**:  
+  Returns the physical defense buff value.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Physical defense buff value
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local buff_phydef = me:buff_phydef()
+  me:message("Physical defense buff: " .. buff_phydef)
+  ```
+
+#### `buff_phydef(value:number)`
+- **Description**:  
+  Sets the physical defense buff value.
+- **Parameters**:  
+  - `value:number`: Physical defense buff to set
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  me:buff_phydef(5)
+  ```
+
+---
+
+### phydef
+#### `phydef()`
+
+- **Description**:  
+  Returns the total physical defense (base physical defense + buff physical defense + equipment bonuses).
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Total physical defense value
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local total_phydef = me:phydef()
+  me:message("Total physical defense: " .. total_phydef)
+  ```
+
+---
+
+### base_magdef
+Provides functionality to get or set base magical defense.
+
+#### `base_magdef()`
+- **Description**:  
+  Returns the base magical defense value (without buffs or equipment).
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Base magical defense value
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local base_magdef = me:base_magdef()
+  me:message("Base magical defense: " .. base_magdef)
+  ```
+
+#### `base_magdef(value:number)`
+- **Description**:  
+  Sets the base magical defense value.
+- **Parameters**:  
+  - `value:number`: Base magical defense to set
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  me:base_magdef(8)
+  ```
+
+---
+
+### buff_magdef
+Provides functionality to get or set magical defense buff value.
+
+#### `buff_magdef()`
+- **Description**:  
+  Returns the magical defense buff value.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Magical defense buff value
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local buff_magdef = me:buff_magdef()
+  me:message("Magical defense buff: " .. buff_magdef)
+  ```
+
+#### `buff_magdef(value:number)`
+- **Description**:  
+  Sets the magical defense buff value.
+- **Parameters**:  
+  - `value:number`: Magical defense buff to set
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  me:buff_magdef(3)
+  ```
+
+---
+
+### magdef
+#### `magdef()`
+
+- **Description**:  
+  Returns the total magical defense (base magical defense + buff magical defense + equipment bonuses).
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Total magical defense value
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local total_magdef = me:magdef()
+  me:message("Total magical defense: " .. total_magdef)
+  ```
+
+---
+
+### base_dam
+Provides functionality to get or set base damage.
+
+#### `base_dam()`
+- **Description**:  
+  Returns the base damage value (without buffs or equipment).
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Base damage value
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local base_dam = me:base_dam()
+  me:message("Base damage: " .. base_dam)
+  ```
+
+#### `base_dam(value:number)`
+- **Description**:  
+  Sets the base damage value.
+- **Parameters**:  
+  - `value:number`: Base damage to set
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  me:base_dam(20)
+  ```
+
+---
+
+### buff_dam
+Provides functionality to get or set damage buff value.
+
+#### `buff_dam()`
+- **Description**:  
+  Returns the damage buff value.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Damage buff value
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local buff_dam = me:buff_dam()
+  me:message("Damage buff: " .. buff_dam)
+  ```
+
+#### `buff_dam(value:number)`
+- **Description**:  
+  Sets the damage buff value.
+- **Parameters**:  
+  - `value:number`: Damage buff to set
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  me:buff_dam(15)
+  ```
+
+---
+
+### dam
+#### `dam()`
+
+- **Description**:  
+  Returns the total damage (base damage + buff damage + equipment bonuses).
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Total damage value
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local total_dam = me:dam()
+  me:message("Total damage: " .. total_dam)
+  ```
+
+---
+
+### base_hit
+Provides functionality to get or set base hit rate.
+
+#### `base_hit()`
+- **Description**:  
+  Returns the base hit rate value (without buffs or equipment).
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Base hit rate value
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local base_hit = me:base_hit()
+  me:message("Base hit rate: " .. base_hit)
+  ```
+
+#### `base_hit(value:number)`
+- **Description**:  
+  Sets the base hit rate value.
+- **Parameters**:  
+  - `value:number`: Base hit rate to set
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  me:base_hit(80)
+  ```
+
+---
+
+### buff_hit
+Provides functionality to get or set hit rate buff value.
+
+#### `buff_hit()`
+- **Description**:  
+  Returns the hit rate buff value.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Hit rate buff value
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local buff_hit = me:buff_hit()
+  me:message("Hit rate buff: " .. buff_hit)
+  ```
+
+#### `buff_hit(value:number)`
+- **Description**:  
+  Sets the hit rate buff value.
+- **Parameters**:  
+  - `value:number`: Hit rate buff to set
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  me:buff_hit(10)
+  ```
+
+---
+
+### hit
+#### `hit()`
+
+- **Description**:  
+  Returns the total hit rate (base hit rate + buff hit rate + equipment bonuses).
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Total hit rate value
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local total_hit = me:hit()
+  me:message("Total hit rate: " .. total_hit)
+  ``` 

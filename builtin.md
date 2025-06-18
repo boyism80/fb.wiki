@@ -1,5 +1,5 @@
-## Builtin functions
-이 문서는 루아스크립트에서 사용되는 Built-in 함수를 설명합니다.
+## Builtin Functions
+This document describes the built-in functions used in Lua scripts.
 * [model](builtin-model)
 * [context](builtin-context)
 * [object](builtin-object)
@@ -19,4 +19,4 @@
 * [clan](builtin-clan)
 * [clan-member](builtin-clan-member)
 * [lua](builtin-lua)
-* [thread](builtin-thread)
+* [thread](builtin-thread) 
