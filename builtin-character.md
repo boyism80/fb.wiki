@@ -3,14 +3,15 @@
 This document describes functions available to character type objects.
 
 ## Table of Contents
-- [Basic Information Functions](#basic-info-functions)
+- [Basic Information Functions](#basic-information-functions)
   - [look](#look)
   - [color](#color)
   - [sex](#sex)
+  - [money](#money)
   - [birthday](#birthday)
   - [active](#active)
   - [title](#title)
-- [Stats Functions](#stat-functions)
+- [Stats Functions](#stats-functions)
   - [level](#level)
   - [exp](#exp)
   - [base_hp](#base_hp)
@@ -21,7 +22,7 @@ This document describes functions available to character type objects.
   - [base_dam](#base_dam)
   - [base_hit](#base_hit)
 - [Item Functions](#item-functions)
-  - [item](#item)
+  - [item (inventory access)](#item-inventory-access)
   - [items](#items)
   - [equipments](#equipments)
   - [dropitem](#dropitem)
@@ -30,12 +31,12 @@ This document describes functions available to character type objects.
   - [weapon](#weapon)
   - [weapon_damage](#weapon_damage)
   - [armor_color](#armor_color)
-- [State and Appearance Functions](#state-functions)
+- [State and Appearance Functions](#state-and-appearance-functions)
   - [state](#state)
-  - [assert_state](#assert_state)
+  - [assert](#assert)
   - [disguise](#disguise)
   - [super_hide](#super_hide)
-- [Class and Promotion Functions](#class-functions)
+- [Class and Promotion Functions](#class-and-promotion-functions)
   - [class](#class)
   - [promotion](#promotion)
 - [Storage Functions](#storage-functions)
@@ -43,7 +44,7 @@ This document describes functions available to character type objects.
   - [stored_item](#stored_item)
   - [store_item](#store_item)
   - [retrieve_item](#retrieve_item)
-- [Group and Clan Functions](#group-clan-functions)
+- [Group and Clan Functions](#group-and-clan-functions)
   - [group](#group)
   - [create_group](#create_group)
   - [clan](#clan)
@@ -57,11 +58,14 @@ This document describes functions available to character type objects.
 - [Communication Functions](#communication-functions)
   - [whisper](#whisper)
   - [send_mail](#send_mail)
+- [Dialog Functions](#dialog-functions)
   - [dialog](#dialog)
   - [list](#list)
   - [input](#input)
   - [menu](#menu)
-- [Game System Functions](#system-functions)
+  - [item (shop dialog)](#item-shop-dialog)
+  - [slot](#slot)
+- [Game System Functions](#game-system-functions)
   - [nation](#nation)
   - [gain](#gain)
   - [detect](#detect)
@@ -69,18 +73,18 @@ This document describes functions available to character type objects.
   - [script](#script)
   - [ad](#ad)
   - [web](#web)
-  - [slot](#slot)
 - [Mob Functions](#mob-functions)
   - [spawn_mob](#spawn_mob)
   - [spawned_mobs](#spawned_mobs)
   - [creature](#creature)
   - [teleport](#teleport)
-  - [summon](#summon)
 - [Spell Functions](#spell-functions)
   - [mkspell](#mkspell)
   - [rmspell](#rmspell)
 
 ---
+
+## Basic Information Functions
 
 ### look
 Provides functionality to get or set the character's appearance ID.
@@ -253,7 +257,9 @@ Provides functionality to get or set the character's experience points.
 
 ---
 
-### item
+## Item Functions
+
+### item (inventory access)
 Provides multiple ways to access items in the character's inventory.
 
 #### `item(index:number)`
@@ -303,6 +309,8 @@ Provides multiple ways to access items in the character's inventory.
       me:rmitem("도토리", 1)
   end
   ```
+
+
 
 ---
 
@@ -383,23 +391,75 @@ Provides multiple ways to access items in the character's inventory.
 ---
 
 ### rmitem
-#### `rmitem(target, count:number, delete_type:number)`
+Provides functionality to remove items from the character's inventory using different target types.
 
+#### `rmitem(index:number, count:number, delete_type:number)`
 - **Description**:  
-  Removes items from the character's inventory.
+  Removes items from the specified inventory slot index.
 - **Parameters**:  
-  - `target`: Can be item object, model object, slot index, or item name
+  - `index:number`: Inventory slot index (0-based)
   - `count:number`: Number of items to remove (default: 1)
   - `delete_type:number`: Deletion type (default: REMOVED)
-- **Return Value**:  
-  - None
+- **Return Value**: None
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
-  me:rmitem(item"���丮", 1, ITEM_DELETE_TYPE_REDUCE)
+  me:rmitem(4)  -- Remove item from slot 4
+  me:rmitem(0, 3, ITEM_DELETE_TYPE_REDUCE)  -- Remove 3 items from slot 0
+  ```
+
+#### `rmitem(name:string, count:number, delete_type:number)`
+- **Description**:  
+  Removes items with the specified name from inventory.
+- **Parameters**:  
+  - `name:string`: Item name to search for and remove
+  - `count:number`: Number of items to remove (default: 1)
+  - `delete_type:number`: Deletion type (default: REMOVED)
+- **Return Value**: None
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  me:rmitem("도토리", 2)  -- Remove 2 "도토리" items
+  me:rmitem("목검", 1, ITEM_DELETE_TYPE_REDUCE)  -- Remove with specific delete type
+  ```
+
+#### `rmitem(item:fb.game.item, count:number, delete_type:number)`
+- **Description**:  
+  Removes the specified item object from inventory.
+- **Parameters**:  
+  - `item:fb.game.item`: Item object to remove
+  - `count:number`: Number of items to remove (default: 1)
+  - `delete_type:number`: Deletion type (default: REMOVED)
+- **Return Value**: None
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local item = me:item("도토리")
+  if item then
+      me:rmitem(item, 1, ITEM_DELETE_TYPE_REDUCE)
+  end
+  ```
+
+#### `rmitem(model:fb.model.item, count:number, delete_type:number)`
+- **Description**:  
+  Removes items matching the specified model from inventory.
+- **Parameters**:  
+  - `model:fb.model.item`: Item model to search for and remove
+  - `count:number`: Number of items to remove (default: 1)
+  - `delete_type:number`: Deletion type (default: REMOVED)
+- **Return Value**: None
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local model = name2item("목검")
+  if model then
+      me:rmitem(model, 1, ITEM_DELETE_TYPE_REDUCE)
+  end
   ```
 
 ---
+
+## Storage Functions
 
 ### deposited_money
 Provides functionality to get or set deposited money (bank money).
@@ -935,6 +995,8 @@ Provides functionality to get or set the character's base hit rate.
 
 ---
 
+## Game System Functions
+
 ### nation
 Provides functionality to get or set the character's nation.
 
@@ -1021,6 +1083,8 @@ Provides functionality to get or set the character's birthday.
 
 ---
 
+## State and Appearance Functions
+
 ### state
 When called on an object (self) without arguments, returns the character's current state (`STATE`). When `value:STATE` is passed, sets the character's state to that value.
 
@@ -1051,27 +1115,59 @@ When called on an object (self) without arguments, returns the character's curre
 
 ---
 
-### assert_state
-#### `assert_state(states...)`
+### assert
+Validates the character's state against allowed states. Supports both table and individual argument formats in a single unified function.
 
+#### `assert()`
 - **Description**:  
-  Checks multiple `STATE` values passed as arguments to verify if the character satisfies all those states. Returns an exception message as a string if not satisfied.
-
-- **Parameters**:  
-  - **`states...`**: Multiple `STATE` values (`STATE_GHOST`, `STATE_RIDING`, etc.)
-
-- **Return Value**:  
-  - **`string`**: Exception message if conditions fail  
-  - `nil` if conditions are satisfied
-
+  When called without parameters, always returns true (success).
+- **Parameters**: None
+- **Return Value**: `boolean`: Always returns true
 - **Example**:  
   ```lua
-  local error = me:assert_state(STATE_GHOST, STATE_RIDING)
-  if error ~= nil then
-      me:message(error)
-      return false
+  -- This is a real usage example from game scripts
+  local success = me:assert()  -- Always returns true
+  ```
+
+#### `assert(states:table)`
+- **Description**:  
+  Validates the character's state against a table of allowed states. Throws an exception if the character's current state is not in the allowed states list.
+- **Parameters**:  
+  - `states:table`: Table of allowed STATE values (e.g., {STATE_NORMAL, STATE_GHOST})
+- **Return Value**:  
+  - `nil`: Success when states are validated
+  - `string`: Error message if validation fails
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local error = me:assert({STATE_NORMAL, STATE_GHOST})
+  if error then
+      me:message("State validation failed: " .. error)
+      return
   end
   ```
+
+#### `assert(state1, state2, ...)`
+- **Description**:  
+  Alternative syntax that validates the character's state against multiple states passed as individual arguments. Functionally identical to the table version.
+- **Parameters**:  
+  - `state1, state2, ...`: Multiple individual STATE values (STATE_GHOST, STATE_RIDING, etc.)
+- **Return Value**:  
+  - `nil`: Success when states are validated
+  - `string`: Error message if validation fails
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local error = me:assert(STATE_NORMAL, STATE_GHOST)
+  if error then
+      me:message("State validation failed: " .. error)
+      return
+  end
+  ```
+
+**Note**: This function intelligently detects whether the first parameter is a table or individual states and processes accordingly, providing maximum flexibility for different coding styles.
+
+
 
 ---
 
@@ -1104,6 +1200,40 @@ When called on an object (self) without arguments or when not given a non-nil va
   ```
 
 ---
+
+### super_hide
+Provides functionality to get or set the character's super hide state.
+
+#### `super_hide()`
+- **Description**:  
+  Returns the character's current super hide state.
+- **Parameters**: None
+- **Return Value**: `boolean`: Current super hide state
+- **Example**:
+  ```lua
+  -- This is a real usage example from game scripts
+  local is_hidden = me:super_hide()
+  if is_hidden then
+      me:message("You are super hidden")
+  end
+  ```
+
+#### `super_hide(value:boolean)`
+- **Description**:  
+  Sets the character's super hide state to the specified value.
+- **Parameters**:
+  - `value:boolean`: Super hide state to set (true to hide, false to show)
+- **Return Value**: None
+- **Example**:
+  ```lua
+  -- This is a real usage example from game scripts
+  me:super_hide(true)  -- Enable super hide
+  me:super_hide(false) -- Disable super hide
+  ```
+
+---
+
+## Class and Promotion Functions
 
 ### class
 When called on an object (self) without arguments, returns the character's class (`CLASS`). When `value:CLASS` is passed, sets the character's class to that value.
@@ -1170,6 +1300,8 @@ When called on an object (self) without arguments, returns the character's curre
 
 ---
 
+## Stats Functions
+
 ### level
 When called on an object (self) without arguments, returns the character's current level. When `value:number` is passed, sets the character's level to that value (0~255 range).
 
@@ -1201,35 +1333,7 @@ When called on an object (self) without arguments, returns the character's curre
 
 ---
 
-### title
-Gets or sets the character's title.
-
-#### `title()`
-- **Description**:  
-  Returns the character's current title string
-- **Parameters**: None
-- **Return Value**: `string` (current title)
-- **Example**:
-  ```lua
-  -- Get title
-  local t = me:title()
-  me:message("Current Title: " .. (t or "None"))
-  ```
-
-#### `title(value:string)`
-- **Description**:  
-  Sets the character's title to `value`
-- **Parameters**:  
-  - **`value:string`**: Title to set
-- **Return Value**: None
-- **Example**:
-  ```lua
-  -- Set title
-  me:title("Champion")
-  me:message("Set Title to Champion")
-  ```
-
----
+## Spell Functions
 
 ### mkspell
 #### `mkspell(name:string)`
@@ -1288,6 +1392,679 @@ Provides functionality to remove spells from the character's spell list.
   ```lua
   -- This is a real usage example from game scripts
   me:rmspell(learned_spells[selected+1])
+  ```
+
+---
+
+## Dialog Functions
+
+### item (shop dialog)
+#### `item(obj:fb.game.object|fb.model.object, message:string, items:table)`
+
+- **Description**:  
+  Shows an item dialog (shop-style interface) with a list of items and their prices. This is completely different from the inventory access `item()` function.
+- **Parameters**:  
+  - `obj:fb.game.object|fb.model.object`: Object or model to show dialog from (typically an NPC)
+  - `message:string`: Dialog message to display to the user
+  - `items:table`: Array of item entries, each entry is {item_name_or_model, price}
+- **Return Value**: Selected item information or nil if cancelled
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local shop_items = {
+      {"도토리", 100},          -- Item by name with price
+      {"토끼고기", 500},        -- Another item by name
+      {name2item("목검"), 1000} -- Item by model object
+  }
+  local selection = me:item(npc, "Welcome to our shop! What would you like to buy?", shop_items)
+  if selection then
+      me:message("You selected an item from the shop")
+  else
+      me:message("Purchase cancelled")
+  end
+  ```
+
+**Note**: This `item()` function is completely separate from the inventory access `item()` function. They share the same name but serve entirely different purposes:
+- **Inventory `item()`**: Access items in character's inventory
+- **Dialog `item()`**: Display shop-style item selection interface
+
+---
+
+### dialog
+#### `dialog(obj:fb.game.object|fb.model.object, message:string, [button_prev:boolean], [button_next:boolean])`
+
+- **Description**:  
+  Shows a dialog box to the character with the specified message and optional navigation buttons.
+- **Parameters**:  
+  - `obj:fb.game.object|fb.model.object`: Object or model to show dialog from
+  - `message:string`: Dialog message to display
+  - `[button_prev:boolean]`: Whether to show previous button (default: false)
+  - `[button_next:boolean]`: Whether to show next button (default: false)
+- **Return Value**: User response (varies based on dialog type)
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local response = me:dialog(npc, "Welcome to our shop!", true, true)
+  if response then
+      me:message("User responded: " .. tostring(response))
+  end
+  ```
+
+---
+
+### list
+#### `list(obj:fb.game.object|fb.model.object, message:string, items:table, [button_prev:boolean], [preset:table])`
+
+- **Description**:  
+  Shows a list dialog with multiple selectable items and optional character appearance preset.
+- **Parameters**:  
+  - `obj:fb.game.object|fb.model.object`: Object or model to show dialog from
+  - `message:string`: Dialog message to display
+  - `items:table`: Array of strings representing list items
+  - `[button_prev:boolean]`: Whether to show previous button (default: false)
+  - `[preset:table]`: Character appearance preset with keys: sex, state, face, hair_color, weapon, weapon_color, armor, armor_color, shield, shield_color
+- **Return Value**: Selected item index (1-based) or nil if cancelled
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local face = 3  -- Face ID to preview
+  local preset = {
+      ['face'] = face
+  }
+  local index, button = me:list(npc, '다음에 또 수술을 해 줄 수는 있지만, 수술을 계속한다고 결코 좋아지지는 않는다. 이 모습을 선택하겠느냐?', 
+                                {'선택', '이전 모습으로', '다음 모습으로', '수술 포기'}, false, preset)
+  if index == nil then
+      return
+  end
+  me:message("You selected option: " .. index)
+  ```
+
+---
+
+### input
+#### `input(obj:fb.game.object|fb.model.object, message:string, [message_top:string], [message_bot:string], [maxlen:number], [prev:boolean])`
+
+- **Description**:  
+  Shows an input dialog for text entry with optional additional messages and constraints.
+- **Parameters**:  
+  - `obj:fb.game.object|fb.model.object`: Object or model to show dialog from
+  - `message:string`: Main dialog message
+  - `[message_top:string]`: Additional message at top
+  - `[message_bot:string]`: Additional message at bottom
+  - `[maxlen:number]`: Maximum input length (default: 255)
+  - `[prev:boolean]`: Whether to show previous button (default: false)
+- **Return Value**: User input string or nil if cancelled
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local input = me:input(npc, "Enter your name:", "Please provide", "Max 20 characters", 20, false)
+  if input then
+      me:message("You entered: " .. input)
+  else
+      me:message("Input cancelled")
+  end
+  ```
+
+---
+
+### menu
+#### `menu(obj:fb.game.object|fb.model.object, message:string, options:table)`
+
+- **Description**:  
+  Shows a menu dialog with selectable options.
+- **Parameters**:  
+  - `obj:fb.game.object|fb.model.object`: Object or model to show dialog from
+  - `message:string`: Dialog message to display
+  - `options:table`: Array of strings representing menu options
+- **Return Value**: Selected option index (1-based) or nil if cancelled
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local options = {"Start Quest", "Check Progress", "Abandon Quest"}
+  local choice = me:menu(npc, "Quest Management", options)
+  if choice == 1 then
+      me:message("Starting new quest...")
+  elseif choice == 2 then
+      me:message("Checking quest progress...")
+  end
+  ```
+
+---
+
+### slot
+#### `slot(obj:fb.game.object|fb.model.object, message:string, slots:table)`
+
+- **Description**:  
+  Shows a slot dialog for selecting inventory slots.
+- **Parameters**:  
+  - `obj:fb.game.object|fb.model.object`: Object or model to show dialog from
+  - `message:string`: Dialog message to display
+  - `slots:table`: Array of slot indices to display
+- **Return Value**: Selected slot index or nil if cancelled
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local available_slots = {1, 2, 3, 4, 5}  -- Slots 1-5
+  local choice = me:slot(npc, "Select an inventory slot:", available_slots)
+  if choice then
+      me:message("You selected slot: " .. choice)
+  end
+  ```
+
+---
+
+## Achievement Functions
+
+### achievements
+#### `achievements()`
+
+- **Description**:  
+  Returns a table containing all achievements that the character has earned.
+- **Parameters**: None
+- **Return Value**:  
+  - `table`: Table with indices as keys and achievement objects as values
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local achievements = me:achievements()
+  for i, achievement in pairs(achievements) do
+      me:message("Achievement: " .. achievement:name())
+  end
+  ```
+
+---
+
+### achievement
+#### `achievement(id:number)`
+
+- **Description**:  
+  Returns the achievement with the specified ID if the character has earned it.
+- **Parameters**:  
+  - `id:number`: Achievement ID to retrieve
+- **Return Value**:  
+  - `fb.game.achievement|nil`: Achievement object or nil if not found
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local achievement = me:achievement(1001)
+  if achievement then
+      me:message("You have achievement: " .. achievement:name())
+  else
+      me:message("You don't have this achievement")
+  end
+  ```
+
+---
+
+### push_achievement
+Provides functionality to add achievements to the character.
+
+#### `push_achievement(id:number, [text:string])`
+- **Description**:  
+  Adds an achievement with the specified ID to the character. If the character already has this achievement, returns nil.
+- **Parameters**:  
+  - `id:number`: Achievement ID to add
+  - `[text:string]`: Optional custom text for the achievement
+- **Return Value**:  
+  - `fb.game.achievement|nil`: Added achievement object or nil if already exists
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local achievement = me:push_achievement(1001)
+  if achievement then
+      me:message("Achievement earned: " .. achievement:name())
+  else
+      me:message("You already have this achievement")
+  end
+  
+  -- With custom text
+  local achievement = me:push_achievement(1002, "Custom achievement text")
+  ```
+
+#### `push_achievement(achievement:fb.game.achievement, [text:string])`
+- **Description**:  
+  Adds the specified achievement object to the character. If the character already has this achievement, returns nil.
+- **Parameters**:  
+  - `achievement:fb.game.achievement`: Achievement object to add
+  - `[text:string]`: Optional custom text for the achievement
+- **Return Value**:  
+  - `fb.game.achievement|nil`: Added achievement object or nil if already exists
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local existing_achievement = me:achievement(1001)  -- Get existing achievement
+  if existing_achievement then
+      local new_achievement = me:push_achievement(existing_achievement, "Custom text")
+      if new_achievement then
+          me:message("Achievement earned!")
+      else
+          me:message("Already have this achievement")
+      end
+  end
+  ```
+
+---
+
+### erase_achievement
+#### `erase_achievement(id:number)`
+
+- **Description**:  
+  Removes the achievement with the specified ID from the character.
+- **Parameters**:  
+  - `id:number`: Achievement ID to remove
+- **Return Value**:  
+  - `boolean`: true if achievement was removed, false if not found
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local success = me:erase_achievement(1001)
+  if success then
+      me:message("Achievement removed")
+  else
+      me:message("Achievement not found")
+  end
+  ```
+
+---
+
+## Communication Functions
+
+### whisper
+#### `whisper(to:string, message:string)`
+
+- **Description**:  
+  Sends a whisper message to another character. This is an async operation that may fail if the target is not found.
+- **Parameters**:  
+  - `to:string`: Name of the target character
+  - `message:string`: Message to send
+- **Return Value**:  
+  - `nil|string`: nil on success, error message string on failure
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local result = me:whisper("운영자", "Hello!")
+  if result then
+      me:message("Failed to send whisper: " .. result)
+  else
+      me:message("Whisper sent successfully")
+  end
+  ```
+
+---
+
+### send_mail
+#### `send_mail(to:string, [title:string], [contents:string])`
+
+- **Description**:  
+  Sends a mail to another character with optional title and contents.
+- **Parameters**:  
+  - `to:string`: Name of the recipient character
+  - `[title:string]`: Mail title (default: "mail title")
+  - `[contents:string]`: Mail contents (default: "mail contents")
+- **Return Value**: None
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  me:send_mail("운영자", "Important Notice", "Please check this message.")
+  me:send_mail("friend")  -- Uses default title and contents
+  ```
+
+
+
+---
+
+## Group and Clan Functions
+
+### group
+Provides functionality to get the character's group or execute a function with group access.
+
+#### `group()`
+- **Description**:  
+  Returns the character's current group object, or nil if not in a group.
+- **Parameters**: None
+- **Return Value**: `fb.game.group|nil`: Group object or nil if not in a group
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local group = me:group()
+  if group then
+      me:message("You are in group: " .. group:master())
+  else
+      me:message("You are not in a group")
+  end
+  ```
+
+#### `group(func:function)`
+- **Description**:  
+  Executes the provided function with the character and group as parameters. The group object is locked during function execution, but becomes invalid if yield functions are used inside the callback.
+- **Parameters**:  
+  - `func:function`: Function to execute with (character, group) parameters
+- **Return Value**: Varies based on function return
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  me:group(function(ch, group)
+      if group then
+          me:message("Group master: " .. group:master())
+          local members = group:members()
+          me:message("Group has " .. #members .. " members")
+      end
+  end)
+  ```
+
+## ⚠️ **CRITICAL WARNING: Thread Safety for group()**
+
+**The group object has inherent thread safety limitations that can cause race conditions.**
+
+### **Lock Scope Rules**
+
+#### **1. Direct Object Access: `me:group()`**
+- **Lock scope**: Valid until the next yield function is called
+- **Safe usage**: Only when no yield functions are used after getting the object
+- **Unsafe after**: Any yield function call (`me:sleep()`, `me:input()`, `me:menu()`, etc.)
+
+```lua
+-- ✅ SAFE: No yield functions used
+local group = me:group()
+if group then
+    local master = group:master()  -- Safe: no yield occurred
+    me:message("Group master: " .. master)
+end
+
+-- ❌ DANGEROUS: yield function breaks the lock
+local group = me:group()  -- Lock acquired
+me:sleep(1000)           -- yield occurs - lock RELEASED!
+local master = group:master()  -- UNSAFE! Lock is gone, may crash
+```
+
+#### **2. Function Callback Access: `me:group(function)`**
+- **Lock scope**: Valid only during function execution
+- **Safe usage**: Only when no yield functions are used inside the callback
+- **Data copying**: Never copy group data outside the function scope
+
+```lua
+-- ✅ SAFE: No yield inside function
+me:group(function(ch, group)
+    if group then
+        local master = group:master()  -- Safe: within function scope
+        me:message("Group master: " .. master)
+    end
+    -- Lock released when function ends
+end)
+
+-- ❌ DANGEROUS: yield inside function
+me:group(function(ch, group)
+    if group then
+        me:sleep(1000)  -- yield occurs - lock RELEASED!
+        local master = group:master()  -- UNSAFE! Lock is gone
+    end
+end)
+
+-- ❌ DANGEROUS: copying data outside function scope
+local copied_group = nil
+me:group(function(ch, group)
+    copied_group = group  -- NEVER do this!
+end)
+-- copied_group is now invalid - lock was released
+```
+
+### **Common yield-causing functions**
+- `me:sleep()`, `me:input()`, `me:menu()`, `me:prompt()`
+- Any function that waits for user input or time delays
+
+---
+
+### create_group
+#### `create_group(name:string)`
+
+- **Description**:  
+  Creates a new group with the specified name. The character becomes the group leader.
+- **Parameters**:  
+  - `name:string`: Name of the group to create
+- **Return Value**:  
+  - `boolean`: true if group creation succeeded, false otherwise
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local success = me:create_group("MyGroup")
+  if success then
+      me:message("Group created successfully")
+  else
+      me:message("Failed to create group")
+  end
+  ```
+
+---
+
+### clan
+Provides functionality to get the character's clan or execute a function with clan access.
+
+#### `clan()`
+- **Description**:  
+  Returns the character's current clan object, or nil if not in a clan.
+- **Parameters**: None
+- **Return Value**: `fb.game.clan|nil`: Clan object or nil if not in a clan
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local clan = me:clan()
+  if clan then
+      me:message("You are in clan: " .. clan:name())
+  else
+      me:message("You are not in a clan")
+  end
+  ```
+
+#### `clan(func:function)`
+- **Description**:  
+  Executes the provided function with the character and clan as parameters. The clan object is locked during function execution, but becomes invalid if yield functions are used inside the callback.
+- **Parameters**:  
+  - `func:function`: Function to execute with (character, clan) parameters
+- **Return Value**: Varies based on function return
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  me:clan(function(ch, clan)
+      if clan then
+          me:message("Clan name: " .. clan:name())
+          local members = clan:members()
+          me:message("Clan has " .. #members .. " members")
+      end
+  end)
+  ```
+
+## ⚠️ **CRITICAL WARNING: Thread Safety for clan()**
+
+**The clan object has inherent thread safety limitations that can cause race conditions.**
+
+### **Lock Scope Rules**
+
+#### **1. Direct Object Access: `me:clan()`**
+- **Lock scope**: Valid until the next yield function is called
+- **Safe usage**: Only when no yield functions are used after getting the object
+- **Unsafe after**: Any yield function call (`me:sleep()`, `me:input()`, `me:menu()`, etc.)
+
+```lua
+-- ✅ SAFE: No yield functions used
+local clan = me:clan()
+if clan then
+    local name = clan:name()  -- Safe: no yield occurred
+    me:message("Clan name: " .. name)
+end
+
+-- ❌ DANGEROUS: yield function breaks the lock
+local clan = me:clan()   -- Lock acquired
+me:sleep(1000)          -- yield occurs - lock RELEASED!
+local name = clan:name()  -- UNSAFE! Lock is gone, may crash
+```
+
+#### **2. Function Callback Access: `me:clan(function)`**
+- **Lock scope**: Valid only during function execution
+- **Safe usage**: Only when no yield functions are used inside the callback
+- **Data copying**: Never copy clan data outside the function scope
+
+```lua
+-- ✅ SAFE: No yield inside function
+me:clan(function(ch, clan)
+    if clan then
+        local name = clan:name()  -- Safe: within function scope
+        me:message("Clan name: " .. name)
+    end
+    -- Lock released when function ends
+end)
+
+-- ❌ DANGEROUS: yield inside function
+me:clan(function(ch, clan)
+    if clan then
+        me:sleep(1000)  -- yield occurs - lock RELEASED!
+        local name = clan:name()  -- UNSAFE! Lock is gone
+    end
+end)
+
+-- ❌ DANGEROUS: copying data outside function scope
+local copied_clan = nil
+me:clan(function(ch, clan)
+    copied_clan = clan  -- NEVER do this!
+end)
+-- copied_clan is now invalid - lock was released
+```
+
+### **Common yield-causing functions**
+- `me:sleep()`, `me:input()`, `me:menu()`, `me:prompt()`
+- Any function that waits for user input or time delays
+
+---
+
+### create_clan
+#### `create_clan(name:string)`
+
+- **Description**:  
+  Creates a new clan with the specified name. The character becomes the clan leader.
+- **Parameters**:  
+  - `name:string`: Name of the clan to create
+- **Return Value**:  
+  - `nil|string`: nil on success, error message string on failure
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local result = me:create_clan("MyClan")
+  if result then
+      me:message("Failed to create clan: " .. result)
+  else
+      me:message("Clan created successfully")
+  end
+  ```
+
+---
+
+### destroy_clan
+#### `destroy_clan()`
+
+- **Description**:  
+  Destroys the character's current clan. Only the clan leader can destroy the clan.
+- **Parameters**: None
+- **Return Value**:  
+  - `nil|string`: nil on success, error message string on failure
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local result = me:destroy_clan()
+  if result then
+      me:message("Failed to destroy clan: " .. result)
+  else
+      me:message("Clan destroyed successfully")
+  end
+  ```
+
+---
+
+## Mob Functions
+
+### spawn_mob
+#### `spawn_mob(name:string, [position:table|x:number, y:number], [owned:boolean])`
+
+- **Description**:  
+  Spawns a mob with the specified name at the given position. If no position is provided, spawns at the character's current location.
+- **Parameters**:  
+  - `name:string`: Name of the mob to spawn
+  - `[position:table]`: Position as table {x, y} (optional)
+  - `[x:number, y:number]`: Position as separate coordinates (optional)
+  - `[owned:boolean]`: Whether the spawned mob is owned by the character (default: true)
+- **Return Value**:  
+  - `fb.game.mob|nil`: Spawned mob object or nil if failed
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local mob = me:spawn_mob("가재", {100, 200}, true)
+  if mob then
+      me:message("Spawned mob at position")
+  end
+  
+  -- Spawn at character's current position
+  local mob2 = me:spawn_mob("다람쥐")
+  ```
+
+---
+
+### spawned_mobs
+#### `spawned_mobs()`
+
+- **Description**:  
+  Returns a table containing all mobs spawned by this character.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `table`: Table with indices as keys and spawned mob objects as values
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local mobs = me:spawned_mobs()
+  for i, mob in pairs(mobs) do
+      me:message("Spawned mob " .. i .. ": " .. mob:model():name())
+  end
+  ```
+
+---
+
+### creature
+#### `creature()`
+
+- **Description**:  
+  Returns the character's creature type or ID.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Character's creature type/ID
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local creature_type = me:creature()
+  me:message("Creature type: " .. creature_type)
+  ```
+
+---
+
+### teleport
+#### `teleport(target:fb.game.character)`
+
+- **Description**:  
+  Teleports the character to the target character's location.
+- **Parameters**:  
+  - `target:fb.game.character`: Target character to teleport to
+- **Return Value**:  
+  - `boolean`: true if teleport succeeded, false otherwise
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local target = find_character("PlayerName")
+  if target then
+      local success = me:teleport(target)
+      if success then
+          me:message("Teleported successfully")
+      else
+          me:message("Teleport failed")
+      end
+  end
   ```
 
 ---
