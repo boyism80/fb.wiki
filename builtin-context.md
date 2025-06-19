@@ -371,4 +371,4 @@ This document describes global context functions available in the game environme
   ```lua
   -- This is a real usage example from game scripts
   broadcast("Server maintenance in 10 minutes", MESSAGE_TYPE_NOTICE, BROADCAST_TYPE_ALL)
-  ``` 
+  ```

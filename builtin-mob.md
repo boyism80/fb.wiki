@@ -121,4 +121,4 @@ Provides two functionalities to get or set the mob's oblivion target.
   for _, item in pairs(mob_items) do
       me:message("Mob has item: " .. item:model():name())
   end
-  ``` 
+  ```

@@ -523,4 +523,4 @@ Provides functionality to get or set the object's hidden state.
   ```lua
   -- This is a real usage example from game scripts
   me:hidden(true)  -- Hide the object
-  ``` 
+  ```

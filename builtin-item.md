@@ -148,4 +148,4 @@ Provides functionality to get or set custom names for weapon items.
   if weapon then
       weapon:rename(nil)  -- Reset to original name
   end
-  ``` 
+  ```

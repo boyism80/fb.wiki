@@ -265,4 +265,4 @@ This document describes functions available to map type objects.
   for _, obj in pairs(objects_at_pos) do
       me:message("Item at position: " .. obj:name())
   end
-  ``` 
+  ```

@@ -83,4 +83,4 @@ This document describes functions available to door type objects.
   else
       me:message("The door is closed")
   end
-  ``` 
+  ```

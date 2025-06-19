@@ -84,4 +84,4 @@ Provides two functionalities to get or set the spell's delay.
   if spell then
       spell:delay2(500)  -- Send delay info to client
   end
-  ``` 
+  ```

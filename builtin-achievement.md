@@ -39,4 +39,4 @@ This document describes functions available to achievement type objects.
   -- This is a real usage example from game scripts
   local text = achievement:text()
   me:message("Achievement: " .. text)
-  ``` 
+  ```

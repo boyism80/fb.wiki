@@ -189,4 +189,4 @@ This document describes functions available to clan type objects.
       clan:message("Hello, clan members!")  
       clan:message("Important announcement!", MESSAGE_TYPE_ALERT)
   end
-  ``` 
+  ```

@@ -48,4 +48,4 @@ This document describes functions available to clan member type objects.
           me:message(member:name() .. " has position: " .. member_position)
       end
   end
-  ``` 
+  ```

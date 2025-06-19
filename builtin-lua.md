@@ -18,7 +18,3 @@ This document describes the functions that can be used by Lua-related (`lua`) ty
   -- This function is not called directly.
   -- Lua's garbage collector calls it automatically.
   ```
-
----
-
-Note: This document is based on the implementation in `fb/lib/src/lua.builtin.cpp`. 

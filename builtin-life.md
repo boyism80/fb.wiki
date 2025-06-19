@@ -1293,4 +1293,4 @@ Provides functionality to get or set hit rate buff value.
   -- This is a real usage example from game scripts
   local total_hit = me:hit()
   me:message("Total hit rate: " .. total_hit)
-  ``` 
+  ```

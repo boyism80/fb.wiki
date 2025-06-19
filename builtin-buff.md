@@ -57,4 +57,4 @@ Provides two functionalities to get or set the remaining duration of the buff.
   -- This is a real usage example from game scripts
   buff:time(300)  -- Set to 5 minutes
   me:message("Buff duration extended")
-  ``` 
+  ```

@@ -98,4 +98,4 @@ This document describes functions available to group type objects.
           me:message("Group message sent successfully")
       end
   end
-  ``` 
+  ```
