@@ -225,9 +225,9 @@ def write_sectioned_structure(file_handle, table_of_contents, function_contents)
         
         for function_name in function_list:
             if not function_name:
-                break
+                continue  # Skip empty entries but continue processing
+            
             # Use section-function format for anchor with cleaned section name
-            section_anchor = create_anchor(section_name)
             function_anchor = f"{section_anchor}-{function_name}"
             file_handle.write(f"  - [{function_name}](#{function_anchor})\n")
 
@@ -312,18 +312,25 @@ def process_file(file_path, create_backup=False):
         write_sorted_markdown(file, headers, table_of_contents, function_contents)
     
     # Handle backup and file replacement
-    if create_backup:
-        backup_file = f"{file_path}.backup"
-        os.rename(file_path, backup_file)
-        print(f"Backed up {file_path} to {backup_file}")
-        os.rename(output_file, file_path)
-        print(f"Replaced {file_path} with sorted version")
-    else:
-        os.remove(file_path)  # Remove original
-        os.rename(output_file, file_path)  # Replace with sorted version
-        print(f"Replaced {file_path} with sorted version (no backup)")
-    
-    return True
+    try:
+        if create_backup:
+            backup_file = f"{file_path}.backup"
+            os.rename(file_path, backup_file)
+            print(f"Backed up {file_path} to {backup_file}")
+            os.rename(output_file, file_path)
+            print(f"Replaced {file_path} with sorted version")
+        else:
+            os.remove(file_path)  # Remove original
+            os.rename(output_file, file_path)  # Replace with sorted version
+            print(f"Replaced {file_path} with sorted version (no backup)")
+        
+        return True
+    except OSError as e:
+        print(f"Error handling file operations for {file_path}: {e}")
+        # Clean up temporary file if it exists
+        if os.path.exists(output_file):
+            os.remove(output_file)
+        return False
 
 def clean_backup_files():
     """Remove all existing backup files in current directory."""
