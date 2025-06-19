@@ -226,9 +226,9 @@ def write_sectioned_structure(file_handle, table_of_contents, function_contents)
         for function_name in function_list:
             if not function_name:
                 break
-            # Use section::function format for anchor with cleaned section name
+            # Use section-function format for anchor with cleaned section name
             section_anchor = create_anchor(section_name)
-            function_anchor = f"{section_anchor}::{function_name}"
+            function_anchor = f"{section_anchor}-{function_name}"
             file_handle.write(f"  - [{function_name}](#{function_anchor})\n")
 
     # Write function contents by section
@@ -240,7 +240,7 @@ def write_sectioned_structure(file_handle, table_of_contents, function_contents)
         
         for i, function_name in enumerate(valid_function_names):
             section_anchor = create_anchor(section_name)
-            file_handle.write(f"<a id=\"{section_anchor}::{function_name}\"></a>\n")
+            file_handle.write(f"<a id=\"{section_anchor}-{function_name}\"></a>\n")
             file_handle.write(f"### {function_name}\n")
             
             # Try section-specific key first, then fallback to function name only

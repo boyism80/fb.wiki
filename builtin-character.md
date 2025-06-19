@@ -3,85 +3,85 @@
 This document describes functions available to character type objects.
 
 - [Basic Information Functions](#basic-information-functions)
-  - [look](#basic-information-functions::look)
-  - [color](#basic-information-functions::color)
-  - [sex](#basic-information-functions::sex)
-  - [money](#basic-information-functions::money)
-  - [birthday](#basic-information-functions::birthday)
-  - [active](#basic-information-functions::active)
-  - [title](#basic-information-functions::title)
+  - [look](#basic-information-functions-look)
+  - [color](#basic-information-functions-color)
+  - [sex](#basic-information-functions-sex)
+  - [money](#basic-information-functions-money)
+  - [birthday](#basic-information-functions-birthday)
+  - [active](#basic-information-functions-active)
+  - [title](#basic-information-functions-title)
 - [Stats Functions](#stats-functions)
-  - [level](#stats-functions::level)
-  - [exp](#stats-functions::exp)
-  - [base_hp](#stats-functions::base_hp)
-  - [base_mp](#stats-functions::base_mp)
-  - [base_str](#stats-functions::base_str)
-  - [base_dex](#stats-functions::base_dex)
-  - [base_int](#stats-functions::base_int)
-  - [base_dam](#stats-functions::base_dam)
-  - [base_hit](#stats-functions::base_hit)
+  - [level](#stats-functions-level)
+  - [exp](#stats-functions-exp)
+  - [base_hp](#stats-functions-base_hp)
+  - [base_mp](#stats-functions-base_mp)
+  - [base_str](#stats-functions-base_str)
+  - [base_dex](#stats-functions-base_dex)
+  - [base_int](#stats-functions-base_int)
+  - [base_dam](#stats-functions-base_dam)
+  - [base_hit](#stats-functions-base_hit)
 - [Item Functions](#item-functions)
-  - [item](#item-functions::item)
-  - [items](#item-functions::items)
-  - [equipments](#item-functions::equipments)
-  - [dropitem](#item-functions::dropitem)
-  - [mkitem](#item-functions::mkitem)
-  - [rmitem](#item-functions::rmitem)
-  - [weapon](#item-functions::weapon)
-  - [weapon_damage](#item-functions::weapon_damage)
-  - [armor_color](#item-functions::armor_color)
+  - [item](#item-functions-item)
+  - [items](#item-functions-items)
+  - [equipments](#item-functions-equipments)
+  - [dropitem](#item-functions-dropitem)
+  - [mkitem](#item-functions-mkitem)
+  - [rmitem](#item-functions-rmitem)
+  - [weapon](#item-functions-weapon)
+  - [weapon_damage](#item-functions-weapon_damage)
+  - [armor_color](#item-functions-armor_color)
 - [State and Appearance Functions](#state-and-appearance-functions)
-  - [state](#state-and-appearance-functions::state)
-  - [assert](#state-and-appearance-functions::assert)
-  - [disguise](#state-and-appearance-functions::disguise)
-  - [super_hide](#state-and-appearance-functions::super_hide)
+  - [state](#state-and-appearance-functions-state)
+  - [assert](#state-and-appearance-functions-assert)
+  - [disguise](#state-and-appearance-functions-disguise)
+  - [super_hide](#state-and-appearance-functions-super_hide)
 - [Class and Promotion Functions](#class-and-promotion-functions)
-  - [class](#class-and-promotion-functions::class)
-  - [promotion](#class-and-promotion-functions::promotion)
+  - [class](#class-and-promotion-functions-class)
+  - [promotion](#class-and-promotion-functions-promotion)
 - [Storage Functions](#storage-functions)
-  - [deposited_money](#storage-functions::deposited_money)
-  - [stored_item](#storage-functions::stored_item)
-  - [store_item](#storage-functions::store_item)
-  - [retrieve_item](#storage-functions::retrieve_item)
+  - [deposited_money](#storage-functions-deposited_money)
+  - [stored_item](#storage-functions-stored_item)
+  - [store_item](#storage-functions-store_item)
+  - [retrieve_item](#storage-functions-retrieve_item)
 - [Group and Clan Functions](#group-and-clan-functions)
-  - [group](#group-and-clan-functions::group)
-  - [create_group](#group-and-clan-functions::create_group)
-  - [clan](#group-and-clan-functions::clan)
-  - [create_clan](#group-and-clan-functions::create_clan)
-  - [destroy_clan](#group-and-clan-functions::destroy_clan)
+  - [group](#group-and-clan-functions-group)
+  - [create_group](#group-and-clan-functions-create_group)
+  - [clan](#group-and-clan-functions-clan)
+  - [create_clan](#group-and-clan-functions-create_clan)
+  - [destroy_clan](#group-and-clan-functions-destroy_clan)
 - [Achievement Functions](#achievement-functions)
-  - [achievements](#achievement-functions::achievements)
-  - [achievement](#achievement-functions::achievement)
-  - [push_achievement](#achievement-functions::push_achievement)
-  - [erase_achievement](#achievement-functions::erase_achievement)
+  - [achievements](#achievement-functions-achievements)
+  - [achievement](#achievement-functions-achievement)
+  - [push_achievement](#achievement-functions-push_achievement)
+  - [erase_achievement](#achievement-functions-erase_achievement)
 - [Communication Functions](#communication-functions)
-  - [whisper](#communication-functions::whisper)
-  - [send_mail](#communication-functions::send_mail)
+  - [whisper](#communication-functions-whisper)
+  - [send_mail](#communication-functions-send_mail)
 - [Dialog Functions](#dialog-functions)
-  - [dialog](#dialog-functions::dialog)
-  - [list](#dialog-functions::list)
-  - [input](#dialog-functions::input)
-  - [menu](#dialog-functions::menu)
-  - [item](#dialog-functions::item)
-  - [slot](#dialog-functions::slot)
+  - [dialog](#dialog-functions-dialog)
+  - [list](#dialog-functions-list)
+  - [input](#dialog-functions-input)
+  - [menu](#dialog-functions-menu)
+  - [item](#dialog-functions-item)
+  - [slot](#dialog-functions-slot)
 - [Game System Functions](#game-system-functions)
-  - [nation](#game-system-functions::nation)
-  - [gain](#game-system-functions::gain)
-  - [detect](#game-system-functions::detect)
-  - [world](#game-system-functions::world)
-  - [script](#game-system-functions::script)
-  - [ad](#game-system-functions::ad)
-  - [web](#game-system-functions::web)
+  - [nation](#game-system-functions-nation)
+  - [gain](#game-system-functions-gain)
+  - [detect](#game-system-functions-detect)
+  - [world](#game-system-functions-world)
+  - [script](#game-system-functions-script)
+  - [ad](#game-system-functions-ad)
+  - [web](#game-system-functions-web)
 - [Mob Functions](#mob-functions)
-  - [spawn_mob](#mob-functions::spawn_mob)
-  - [spawned_mobs](#mob-functions::spawned_mobs)
-  - [creature](#mob-functions::creature)
-  - [teleport](#mob-functions::teleport)
+  - [spawn_mob](#mob-functions-spawn_mob)
+  - [spawned_mobs](#mob-functions-spawned_mobs)
+  - [creature](#mob-functions-creature)
+  - [teleport](#mob-functions-teleport)
 - [Spell Functions](#spell-functions)
-  - [mkspell](#spell-functions::mkspell)
-  - [rmspell](#spell-functions::rmspell)
+  - [mkspell](#spell-functions-mkspell)
+  - [rmspell](#spell-functions-rmspell)
 ## Basic Information Functions
-<a id="basic-information-functions::look"></a>
+<a id="basic-information-functions-look"></a>
 ### look
 Provides functionality to get or set the character's appearance ID.
 
@@ -113,7 +113,7 @@ Provides functionality to get or set the character's appearance ID.
 
 ---
 
-<a id="basic-information-functions::color"></a>
+<a id="basic-information-functions-color"></a>
 ### color
 Provides functionality to get or set the character's color.
 
@@ -145,7 +145,7 @@ Provides functionality to get or set the character's color.
 
 ---
 
-<a id="basic-information-functions::sex"></a>
+<a id="basic-information-functions-sex"></a>
 ### sex
 Provides functionality to get or set the character's gender.
 
@@ -185,7 +185,7 @@ Provides functionality to get or set the character's gender.
 
 ---
 
-<a id="basic-information-functions::money"></a>
+<a id="basic-information-functions-money"></a>
 ### money
 Provides functionality to get or set the character's money.
 
@@ -221,7 +221,7 @@ Provides functionality to get or set the character's money.
 
 ---
 
-<a id="basic-information-functions::birthday"></a>
+<a id="basic-information-functions-birthday"></a>
 ### birthday
 Provides functionality to get or set the character's birthday.
 
@@ -256,7 +256,7 @@ Provides functionality to get or set the character's birthday.
 
 ---
 
-<a id="basic-information-functions::active"></a>
+<a id="basic-information-functions-active"></a>
 ### active
 #### `active(item:fb.game.item)`
 
@@ -277,7 +277,7 @@ Provides functionality to get or set the character's birthday.
 
 ---
 
-<a id="basic-information-functions::title"></a>
+<a id="basic-information-functions-title"></a>
 ### title
 Provides functionality to get or set the character's title.
 
@@ -314,7 +314,7 @@ Provides functionality to get or set the character's title.
 
 
 ## Stats Functions
-<a id="stats-functions::level"></a>
+<a id="stats-functions-level"></a>
 ### level
 When called on an object (self) without arguments, returns the character's current level. When `value:number` is passed, sets the character's level to that value (0~255 range).
 
@@ -346,7 +346,7 @@ When called on an object (self) without arguments, returns the character's curre
 
 ---
 
-<a id="stats-functions::exp"></a>
+<a id="stats-functions-exp"></a>
 ### exp
 Provides functionality to get or set the character's experience points.
 
@@ -382,7 +382,7 @@ Provides functionality to get or set the character's experience points.
 
 ---
 
-<a id="stats-functions::base_hp"></a>
+<a id="stats-functions-base_hp"></a>
 ### base_hp
 Provides functionality to get or set the character's base HP.
 
@@ -421,7 +421,7 @@ Provides functionality to get or set the character's base HP.
 
 ---
 
-<a id="stats-functions::base_mp"></a>
+<a id="stats-functions-base_mp"></a>
 ### base_mp
 Provides functionality to get or set the character's base MP.
 
@@ -454,7 +454,7 @@ Provides functionality to get or set the character's base MP.
 
 ---
 
-<a id="stats-functions::base_str"></a>
+<a id="stats-functions-base_str"></a>
 ### base_str
 Provides functionality to get or set the character's base strength.
 
@@ -488,7 +488,7 @@ Provides functionality to get or set the character's base strength.
 
 ---
 
-<a id="stats-functions::base_dex"></a>
+<a id="stats-functions-base_dex"></a>
 ### base_dex
 Provides functionality to get or set the character's base dexterity.
 
@@ -522,7 +522,7 @@ Provides functionality to get or set the character's base dexterity.
 
 ---
 
-<a id="stats-functions::base_int"></a>
+<a id="stats-functions-base_int"></a>
 ### base_int
 Provides functionality to get or set the character's base intelligence.
 
@@ -556,7 +556,7 @@ Provides functionality to get or set the character's base intelligence.
 
 ---
 
-<a id="stats-functions::base_dam"></a>
+<a id="stats-functions-base_dam"></a>
 ### base_dam
 Provides functionality to get or set the character's base damage.
 
@@ -589,7 +589,7 @@ Provides functionality to get or set the character's base damage.
 
 ---
 
-<a id="stats-functions::base_hit"></a>
+<a id="stats-functions-base_hit"></a>
 ### base_hit
 Provides functionality to get or set the character's base hit rate.
 
@@ -622,7 +622,7 @@ Provides functionality to get or set the character's base hit rate.
 
 
 ## Item Functions
-<a id="item-functions::item"></a>
+<a id="item-functions-item"></a>
 ### item
 Provides functionality to access items from the character's inventory by name or slot index.
 
@@ -679,7 +679,7 @@ Provides functionality to access items from the character's inventory by name or
 
 ---
 
-<a id="item-functions::items"></a>
+<a id="item-functions-items"></a>
 ### items
 #### `items()`
 
@@ -699,7 +699,7 @@ Provides functionality to access items from the character's inventory by name or
 
 ---
 
-<a id="item-functions::equipments"></a>
+<a id="item-functions-equipments"></a>
 ### equipments
 #### `equipments()`
 
@@ -720,7 +720,7 @@ Provides functionality to access items from the character's inventory by name or
 
 ---
 
-<a id="item-functions::dropitem"></a>
+<a id="item-functions-dropitem"></a>
 ### dropitem
 #### `dropitem(index:number, drop_all:boolean)`
 
@@ -739,7 +739,7 @@ Provides functionality to access items from the character's inventory by name or
 
 ---
 
-<a id="item-functions::mkitem"></a>
+<a id="item-functions-mkitem"></a>
 ### mkitem
 #### `mkitem(name:string, count:number, store:boolean)`
 
@@ -759,7 +759,7 @@ Provides functionality to access items from the character's inventory by name or
 
 ---
 
-<a id="item-functions::rmitem"></a>
+<a id="item-functions-rmitem"></a>
 ### rmitem
 Provides functionality to remove items from the character's inventory using different target types.
 
@@ -829,7 +829,7 @@ Provides functionality to remove items from the character's inventory using diff
 
 ---
 
-<a id="item-functions::weapon"></a>
+<a id="item-functions-weapon"></a>
 ### weapon
 Provides functionality to get or set the character's equipped weapon.
 
@@ -869,7 +869,7 @@ Provides functionality to get or set the character's equipped weapon.
 
 ---
 
-<a id="item-functions::weapon_damage"></a>
+<a id="item-functions-weapon_damage"></a>
 ### weapon_damage
 Provides functionality to get or set the character's weapon damage.
 
@@ -901,7 +901,7 @@ Provides functionality to get or set the character's weapon damage.
 
 ---
 
-<a id="item-functions::armor_color"></a>
+<a id="item-functions-armor_color"></a>
 ### armor_color
 Provides functionality to get or set the character's armor color.
 
@@ -933,7 +933,7 @@ Provides functionality to get or set the character's armor color.
 
 
 ## State and Appearance Functions
-<a id="state-and-appearance-functions::state"></a>
+<a id="state-and-appearance-functions-state"></a>
 ### state
 When called on an object (self) without arguments, returns the character's current state (`STATE`). When `value:STATE` is passed, sets the character's state to that value.
 
@@ -964,7 +964,7 @@ When called on an object (self) without arguments, returns the character's curre
 
 ---
 
-<a id="state-and-appearance-functions::assert"></a>
+<a id="state-and-appearance-functions-assert"></a>
 ### assert
 Validates the character's state against allowed states. Supports both table and individual argument formats in a single unified function.
 
@@ -1019,7 +1019,7 @@ Validates the character's state against allowed states. Supports both table and 
 
 ---
 
-<a id="state-and-appearance-functions::disguise"></a>
+<a id="state-and-appearance-functions-disguise"></a>
 ### disguise
 When called on an object (self) without arguments or when not given a non-nil value, returns the disguised model ID if the character is disguised, otherwise returns `nil`. When `value:number` is passed, disguises the character as that model ID.
 
@@ -1050,7 +1050,7 @@ When called on an object (self) without arguments or when not given a non-nil va
 
 ---
 
-<a id="state-and-appearance-functions::super_hide"></a>
+<a id="state-and-appearance-functions-super_hide"></a>
 ### super_hide
 Provides functionality to get or set the character's super hide state.
 
@@ -1083,7 +1083,7 @@ Provides functionality to get or set the character's super hide state.
 
 
 ## Class and Promotion Functions
-<a id="class-and-promotion-functions::class"></a>
+<a id="class-and-promotion-functions-class"></a>
 ### class
 When called on an object (self) without arguments, returns the character's class (`CLASS`). When `value:CLASS` is passed, sets the character's class to that value.
 
@@ -1119,7 +1119,7 @@ When called on an object (self) without arguments, returns the character's class
 
 ---
 
-<a id="class-and-promotion-functions::promotion"></a>
+<a id="class-and-promotion-functions-promotion"></a>
 ### promotion
 When called on an object (self) without arguments, returns the character's current promotion (job advancement) state value. When `value:number` is passed, changes the character's promotion state to that value.
 
@@ -1150,7 +1150,7 @@ When called on an object (self) without arguments, returns the character's curre
 
 
 ## Storage Functions
-<a id="storage-functions::deposited_money"></a>
+<a id="storage-functions-deposited_money"></a>
 ### deposited_money
 Provides functionality to get or set deposited money (bank money).
 
@@ -1183,7 +1183,7 @@ Provides functionality to get or set deposited money (bank money).
 
 ---
 
-<a id="storage-functions::stored_item"></a>
+<a id="storage-functions-stored_item"></a>
 ### stored_item
 Provides functionality to access stored items.
 
@@ -1220,7 +1220,7 @@ Provides functionality to access stored items.
 
 ---
 
-<a id="storage-functions::store_item"></a>
+<a id="storage-functions-store_item"></a>
 ### store_item
 #### `store_item(item:fb.game.item, count:number)`
 
@@ -1242,7 +1242,7 @@ Provides functionality to access stored items.
 
 ---
 
-<a id="storage-functions::retrieve_item"></a>
+<a id="storage-functions-retrieve_item"></a>
 ### retrieve_item
 #### `retrieve_item(item:fb.game.item, count:number)`
 
@@ -1267,7 +1267,7 @@ Provides functionality to access stored items.
 
 
 ## Group and Clan Functions
-<a id="group-and-clan-functions::group"></a>
+<a id="group-and-clan-functions-group"></a>
 ### group
 Provides functionality to get the character's group or execute a function with group access.
 
@@ -1367,7 +1367,7 @@ end)
 
 ---
 
-<a id="group-and-clan-functions::create_group"></a>
+<a id="group-and-clan-functions-create_group"></a>
 ### create_group
 #### `create_group(name:string)`
 
@@ -1390,7 +1390,7 @@ end)
 
 ---
 
-<a id="group-and-clan-functions::clan"></a>
+<a id="group-and-clan-functions-clan"></a>
 ### clan
 Provides functionality to get the character's clan or execute a function with clan access.
 
@@ -1490,7 +1490,7 @@ end)
 
 ---
 
-<a id="group-and-clan-functions::create_clan"></a>
+<a id="group-and-clan-functions-create_clan"></a>
 ### create_clan
 #### `create_clan(name:string)`
 
@@ -1513,7 +1513,7 @@ end)
 
 ---
 
-<a id="group-and-clan-functions::destroy_clan"></a>
+<a id="group-and-clan-functions-destroy_clan"></a>
 ### destroy_clan
 #### `destroy_clan()`
 
@@ -1535,7 +1535,7 @@ end)
 
 
 ## Achievement Functions
-<a id="achievement-functions::achievements"></a>
+<a id="achievement-functions-achievements"></a>
 ### achievements
 #### `achievements()`
 
@@ -1555,7 +1555,7 @@ end)
 
 ---
 
-<a id="achievement-functions::achievement"></a>
+<a id="achievement-functions-achievement"></a>
 ### achievement
 #### `achievement(id:number)`
 
@@ -1578,7 +1578,7 @@ end)
 
 ---
 
-<a id="achievement-functions::push_achievement"></a>
+<a id="achievement-functions-push_achievement"></a>
 ### push_achievement
 Provides functionality to add achievements to the character.
 
@@ -1628,7 +1628,7 @@ Provides functionality to add achievements to the character.
 
 ---
 
-<a id="achievement-functions::erase_achievement"></a>
+<a id="achievement-functions-erase_achievement"></a>
 ### erase_achievement
 #### `erase_achievement(id:number)`
 
@@ -1651,7 +1651,7 @@ Provides functionality to add achievements to the character.
 
 
 ## Communication Functions
-<a id="communication-functions::whisper"></a>
+<a id="communication-functions-whisper"></a>
 ### whisper
 #### `whisper(to:string, message:string)`
 
@@ -1675,7 +1675,7 @@ Provides functionality to add achievements to the character.
 
 ---
 
-<a id="communication-functions::send_mail"></a>
+<a id="communication-functions-send_mail"></a>
 ### send_mail
 #### `send_mail(to:string, [title:string], [contents:string])`
 
@@ -1695,7 +1695,7 @@ Provides functionality to add achievements to the character.
 
 
 ## Dialog Functions
-<a id="dialog-functions::dialog"></a>
+<a id="dialog-functions-dialog"></a>
 ### dialog
 #### `dialog(obj:fb.game.object|fb.model.object, message:string, [button_prev:boolean], [button_next:boolean])`
 
@@ -1718,7 +1718,7 @@ Provides functionality to add achievements to the character.
 
 ---
 
-<a id="dialog-functions::list"></a>
+<a id="dialog-functions-list"></a>
 ### list
 #### `list(obj:fb.game.object|fb.model.object, message:string, items:table, [button_prev:boolean], [preset:table])`
 
@@ -1748,7 +1748,7 @@ Provides functionality to add achievements to the character.
 
 ---
 
-<a id="dialog-functions::input"></a>
+<a id="dialog-functions-input"></a>
 ### input
 #### `input(obj:fb.game.object|fb.model.object, message:string, [message_top:string], [message_bot:string], [maxlen:number], [prev:boolean])`
 
@@ -1775,7 +1775,7 @@ Provides functionality to add achievements to the character.
 
 ---
 
-<a id="dialog-functions::menu"></a>
+<a id="dialog-functions-menu"></a>
 ### menu
 #### `menu(obj:fb.game.object|fb.model.object, message:string, options:table)`
 
@@ -1800,7 +1800,7 @@ Provides functionality to add achievements to the character.
 
 ---
 
-<a id="dialog-functions::item"></a>
+<a id="dialog-functions-item"></a>
 ### item
 #### `item(obj:fb.game.object|fb.model.object, message:string, items:table)`
 
@@ -1827,7 +1827,7 @@ Provides functionality to add achievements to the character.
 
 ---
 
-<a id="dialog-functions::slot"></a>
+<a id="dialog-functions-slot"></a>
 ### slot
 #### `slot(obj:fb.game.object|fb.model.object, message:string, slots:table)`
 
@@ -1850,7 +1850,7 @@ Provides functionality to add achievements to the character.
 
 
 ## Game System Functions
-<a id="game-system-functions::nation"></a>
+<a id="game-system-functions-nation"></a>
 ### nation
 Provides functionality to get or set the character's nation.
 
@@ -1883,7 +1883,7 @@ Provides functionality to get or set the character's nation.
 
 ---
 
-<a id="game-system-functions::gain"></a>
+<a id="game-system-functions-gain"></a>
 ### gain
 #### `gain(...items:fb.game.item)`
 
@@ -1902,7 +1902,7 @@ Provides functionality to get or set the character's nation.
 
 ---
 
-<a id="game-system-functions::detect"></a>
+<a id="game-system-functions-detect"></a>
 ### detect
 Provides functionality to get or set the character's detect ability.
 
@@ -1936,7 +1936,7 @@ Provides functionality to get or set the character's detect ability.
 
 
 ## Mob Functions
-<a id="mob-functions::spawn_mob"></a>
+<a id="mob-functions-spawn_mob"></a>
 ### spawn_mob
 #### `spawn_mob(name:string, [position:table|x:number, y:number], [owned:boolean])`
 
@@ -1963,7 +1963,7 @@ Provides functionality to get or set the character's detect ability.
 
 ---
 
-<a id="mob-functions::spawned_mobs"></a>
+<a id="mob-functions-spawned_mobs"></a>
 ### spawned_mobs
 #### `spawned_mobs()`
 
@@ -1984,7 +1984,7 @@ Provides functionality to get or set the character's detect ability.
 
 ---
 
-<a id="mob-functions::creature"></a>
+<a id="mob-functions-creature"></a>
 ### creature
 #### `creature()`
 
@@ -2003,7 +2003,7 @@ Provides functionality to get or set the character's detect ability.
 
 ---
 
-<a id="mob-functions::teleport"></a>
+<a id="mob-functions-teleport"></a>
 ### teleport
 #### `teleport(target:fb.game.character)`
 
@@ -2029,7 +2029,7 @@ Provides functionality to get or set the character's detect ability.
 
 
 ## Spell Functions
-<a id="spell-functions::mkspell"></a>
+<a id="spell-functions-mkspell"></a>
 ### mkspell
 #### `mkspell(name:string)`
 
@@ -2047,7 +2047,7 @@ Provides functionality to get or set the character's detect ability.
 
 ---
 
-<a id="spell-functions::rmspell"></a>
+<a id="spell-functions-rmspell"></a>
 ### rmspell
 Provides functionality to remove spells from the character's spell list.
 

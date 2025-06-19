@@ -3,54 +3,54 @@
 This document describes functions available to various model type objects.
 
 - [fb.model.spell](#fb-model-spell)
-  - [type](#fb-model-spell::type)
-  - [name](#fb-model-spell::name)
-  - [message](#fb-model-spell::message)
+  - [type](#fb-model-spell-type)
+  - [name](#fb-model-spell-name)
+  - [message](#fb-model-spell-message)
 - [fb.model.map](#fb-model-map)
-  - [id](#fb-model-map::id)
-  - [name](#fb-model-map::name)
-  - [root](#fb-model-map::root)
-  - [cardinal](#fb-model-map::cardinal)
-  - [revive](#fb-model-map::revive)
-  - [option](#fb-model-map::option)
+  - [id](#fb-model-map-id)
+  - [name](#fb-model-map-name)
+  - [root](#fb-model-map-root)
+  - [cardinal](#fb-model-map-cardinal)
+  - [revive](#fb-model-map-revive)
+  - [option](#fb-model-map-option)
 - [fb.model.object](#fb-model-object)
-  - [name](#fb-model-object::name)
-  - [look](#fb-model-object::look)
-  - [color](#fb-model-object::color)
+  - [name](#fb-model-object-name)
+  - [look](#fb-model-object-look)
+  - [color](#fb-model-object-color)
 - [fb.model.mob](#fb-model-mob)
-  - [speed](#fb-model-mob::speed)
-  - [size](#fb-model-mob::size)
-  - [damage](#fb-model-mob::damage)
-  - [drop](#fb-model-mob::drop)
+  - [speed](#fb-model-mob-speed)
+  - [size](#fb-model-mob-size)
+  - [damage](#fb-model-mob-damage)
+  - [drop](#fb-model-mob-drop)
 - [fb.model.npc](#fb-model-npc)
-  - [sell](#fb-model-npc::sell)
-  - [sell_price](#fb-model-npc::sell_price)
-  - [buy](#fb-model-npc::buy)
-  - [buy_price](#fb-model-npc::buy_price)
+  - [sell](#fb-model-npc-sell)
+  - [sell_price](#fb-model-npc-sell_price)
+  - [buy](#fb-model-npc-buy)
+  - [buy_price](#fb-model-npc-buy_price)
 - [fb.model.life](#fb-model-life)
-  - [hp](#fb-model-life::hp)
-  - [mp](#fb-model-life::mp)
+  - [hp](#fb-model-life-hp)
+  - [mp](#fb-model-life-mp)
 - [fb.model.item](#fb-model-item)
-  - [make](#fb-model-item::make)
-  - [attr](#fb-model-item::attr)
-  - [capacity](#fb-model-item::capacity)
-  - [durability](#fb-model-item::durability)
-  - [price](#fb-model-item::price)
-  - [repair_price](#fb-model-item::repair_price)
-  - [rename_price](#fb-model-item::rename_price)
-  - [storage_fee](#fb-model-item::storage_fee)
+  - [make](#fb-model-item-make)
+  - [attr](#fb-model-item-attr)
+  - [capacity](#fb-model-item-capacity)
+  - [durability](#fb-model-item-durability)
+  - [price](#fb-model-item-price)
+  - [repair_price](#fb-model-item-repair_price)
+  - [rename_price](#fb-model-item-rename_price)
+  - [storage_fee](#fb-model-item-storage_fee)
 - [fb.model.weapon](#fb-model-weapon)
-  - [damage_small](#fb-model-weapon::damage_small)
-  - [damage_large](#fb-model-weapon::damage_large)
-  - [sound](#fb-model-weapon::sound)
-  - [type](#fb-model-weapon::type)
+  - [damage_small](#fb-model-weapon-damage_small)
+  - [damage_large](#fb-model-weapon-damage_large)
+  - [sound](#fb-model-weapon-sound)
+  - [type](#fb-model-weapon-type)
 - [fb.model.achievement](#fb-model-achievement)
-  - [id](#fb-model-achievement::id)
-  - [look](#fb-model-achievement::look)
-  - [color](#fb-model-achievement::color)
-  - [text](#fb-model-achievement::text)
+  - [id](#fb-model-achievement-id)
+  - [look](#fb-model-achievement-look)
+  - [color](#fb-model-achievement-color)
+  - [text](#fb-model-achievement-text)
 ## fb.model.spell
-<a id="fb-model-spell::type"></a>
+<a id="fb-model-spell-type"></a>
 ### type
 #### `type()`
 
@@ -70,7 +70,7 @@ This document describes functions available to various model type objects.
 
 ---
 
-<a id="fb-model-spell::name"></a>
+<a id="fb-model-spell-name"></a>
 ### name
 #### `name()`
 
@@ -90,7 +90,7 @@ This document describes functions available to various model type objects.
 
 ---
 
-<a id="fb-model-spell::message"></a>
+<a id="fb-model-spell-message"></a>
 ### message
 #### `message()`
 
@@ -109,7 +109,7 @@ This document describes functions available to various model type objects.
   ```
 
 ## fb.model.map
-<a id="fb-model-map::id"></a>
+<a id="fb-model-map-id"></a>
 ### id
 #### `id()`
 
@@ -129,7 +129,7 @@ This document describes functions available to various model type objects.
 
 ---
 
-<a id="fb-model-map::name"></a>
+<a id="fb-model-map-name"></a>
 ### name
 #### `name()`
 
@@ -149,7 +149,7 @@ This document describes functions available to various model type objects.
 
 ---
 
-<a id="fb-model-map::root"></a>
+<a id="fb-model-map-root"></a>
 ### root
 #### `root()`
 
@@ -169,7 +169,7 @@ This document describes functions available to various model type objects.
 
 ---
 
-<a id="fb-model-map::cardinal"></a>
+<a id="fb-model-map-cardinal"></a>
 ### cardinal
 #### `cardinal()`
 
@@ -189,7 +189,7 @@ This document describes functions available to various model type objects.
 
 ---
 
-<a id="fb-model-map::revive"></a>
+<a id="fb-model-map-revive"></a>
 ### revive
 #### `revive()`
 
@@ -209,7 +209,7 @@ This document describes functions available to various model type objects.
 
 ---
 
-<a id="fb-model-map::option"></a>
+<a id="fb-model-map-option"></a>
 ### option
 #### `option()`
 
@@ -229,7 +229,7 @@ This document describes functions available to various model type objects.
   ```
 
 ## fb.model.object
-<a id="fb-model-object::name"></a>
+<a id="fb-model-object-name"></a>
 ### name
 #### `name()`
 
@@ -249,7 +249,7 @@ This document describes functions available to various model type objects.
 
 ---
 
-<a id="fb-model-object::look"></a>
+<a id="fb-model-object-look"></a>
 ### look
 #### `look()`
 
@@ -269,7 +269,7 @@ This document describes functions available to various model type objects.
 
 ---
 
-<a id="fb-model-object::color"></a>
+<a id="fb-model-object-color"></a>
 ### color
 #### `color()`
 
@@ -288,7 +288,7 @@ This document describes functions available to various model type objects.
   ```
 
 ## fb.model.mob
-<a id="fb-model-mob::speed"></a>
+<a id="fb-model-mob-speed"></a>
 ### speed
 #### `speed()`
 
@@ -308,7 +308,7 @@ This document describes functions available to various model type objects.
 
 ---
 
-<a id="fb-model-mob::size"></a>
+<a id="fb-model-mob-size"></a>
 ### size
 #### `size()`
 
@@ -328,7 +328,7 @@ This document describes functions available to various model type objects.
 
 ---
 
-<a id="fb-model-mob::damage"></a>
+<a id="fb-model-mob-damage"></a>
 ### damage
 #### `damage()`
 
@@ -348,7 +348,7 @@ This document describes functions available to various model type objects.
 
 ---
 
-<a id="fb-model-mob::drop"></a>
+<a id="fb-model-mob-drop"></a>
 ### drop
 #### `drop()`
 
@@ -369,7 +369,7 @@ This document describes functions available to various model type objects.
   ```
 
 ## fb.model.npc
-<a id="fb-model-npc::sell"></a>
+<a id="fb-model-npc-sell"></a>
 ### sell
 #### `sell()`
 
@@ -390,7 +390,7 @@ This document describes functions available to various model type objects.
 
 ---
 
-<a id="fb-model-npc::sell_price"></a>
+<a id="fb-model-npc-sell_price"></a>
 ### sell_price
 #### `sell_price(item_name:string)`
 
@@ -412,7 +412,7 @@ This document describes functions available to various model type objects.
 
 ---
 
-<a id="fb-model-npc::buy"></a>
+<a id="fb-model-npc-buy"></a>
 ### buy
 #### `buy()`
 
@@ -433,7 +433,7 @@ This document describes functions available to various model type objects.
 
 ---
 
-<a id="fb-model-npc::buy_price"></a>
+<a id="fb-model-npc-buy_price"></a>
 ### buy_price
 #### `buy_price(item_name:string)`
 
@@ -454,7 +454,7 @@ This document describes functions available to various model type objects.
   ```
 
 ## fb.model.life
-<a id="fb-model-life::hp"></a>
+<a id="fb-model-life-hp"></a>
 ### hp
 #### `hp()`
 
@@ -474,7 +474,7 @@ This document describes functions available to various model type objects.
 
 ---
 
-<a id="fb-model-life::mp"></a>
+<a id="fb-model-life-mp"></a>
 ### mp
 #### `mp()`
 
@@ -493,7 +493,7 @@ This document describes functions available to various model type objects.
   ```
 
 ## fb.model.item
-<a id="fb-model-item::make"></a>
+<a id="fb-model-item-make"></a>
 ### make
 #### `make()`
 
@@ -515,7 +515,7 @@ This document describes functions available to various model type objects.
 
 ---
 
-<a id="fb-model-item::attr"></a>
+<a id="fb-model-item-attr"></a>
 ### attr
 #### `attr(attribute:number)`
 
@@ -536,7 +536,7 @@ This document describes functions available to various model type objects.
 
 ---
 
-<a id="fb-model-item::capacity"></a>
+<a id="fb-model-item-capacity"></a>
 ### capacity
 #### `capacity()`
 
@@ -556,7 +556,7 @@ This document describes functions available to various model type objects.
 
 ---
 
-<a id="fb-model-item::durability"></a>
+<a id="fb-model-item-durability"></a>
 ### durability
 #### `durability()`
 
@@ -576,7 +576,7 @@ This document describes functions available to various model type objects.
 
 ---
 
-<a id="fb-model-item::price"></a>
+<a id="fb-model-item-price"></a>
 ### price
 #### `price()`
 
@@ -596,7 +596,7 @@ This document describes functions available to various model type objects.
 
 ---
 
-<a id="fb-model-item::repair_price"></a>
+<a id="fb-model-item-repair_price"></a>
 ### repair_price
 #### `repair_price()`
 
@@ -616,7 +616,7 @@ This document describes functions available to various model type objects.
 
 ---
 
-<a id="fb-model-item::rename_price"></a>
+<a id="fb-model-item-rename_price"></a>
 ### rename_price
 #### `rename_price()`
 
@@ -636,7 +636,7 @@ This document describes functions available to various model type objects.
 
 ---
 
-<a id="fb-model-item::storage_fee"></a>
+<a id="fb-model-item-storage_fee"></a>
 ### storage_fee
 #### `storage_fee()`
 
@@ -655,7 +655,7 @@ This document describes functions available to various model type objects.
   ```
 
 ## fb.model.weapon
-<a id="fb-model-weapon::damage_small"></a>
+<a id="fb-model-weapon-damage_small"></a>
 ### damage_small
 #### `damage_small()`
 
@@ -675,7 +675,7 @@ This document describes functions available to various model type objects.
 
 ---
 
-<a id="fb-model-weapon::damage_large"></a>
+<a id="fb-model-weapon-damage_large"></a>
 ### damage_large
 #### `damage_large()`
 
@@ -695,7 +695,7 @@ This document describes functions available to various model type objects.
 
 ---
 
-<a id="fb-model-weapon::sound"></a>
+<a id="fb-model-weapon-sound"></a>
 ### sound
 #### `sound()`
 
@@ -715,7 +715,7 @@ This document describes functions available to various model type objects.
 
 ---
 
-<a id="fb-model-weapon::type"></a>
+<a id="fb-model-weapon-type"></a>
 ### type
 #### `type()`
 
@@ -735,7 +735,7 @@ This document describes functions available to various model type objects.
   ```
 
 ## fb.model.achievement
-<a id="fb-model-achievement::id"></a>
+<a id="fb-model-achievement-id"></a>
 ### id
 #### `id()`
 
@@ -755,7 +755,7 @@ This document describes functions available to various model type objects.
 
 ---
 
-<a id="fb-model-achievement::look"></a>
+<a id="fb-model-achievement-look"></a>
 ### look
 #### `look()`
 
@@ -775,7 +775,7 @@ This document describes functions available to various model type objects.
 
 ---
 
-<a id="fb-model-achievement::color"></a>
+<a id="fb-model-achievement-color"></a>
 ### color
 #### `color()`
 
@@ -795,7 +795,7 @@ This document describes functions available to various model type objects.
 
 ---
 
-<a id="fb-model-achievement::text"></a>
+<a id="fb-model-achievement-text"></a>
 ### text
 #### `text()`
 
