@@ -154,20 +154,22 @@ Provides functionality to get or set the life object's MP.
 ---
 
 ### damage
-#### `damage(amount:number, from:fb.game.life, critical:boolean)`
+#### `damage(amount:number[, from:fb.game.life[, critical:boolean]])`
 
 - **Description**:  
   Deals damage to the life object.
 - **Parameters**:  
   - `amount:number`: Amount of damage to deal
   - `from:fb.game.life`: Life object that is dealing the damage (optional)
-  - `critical:boolean`: Whether this is a critical hit (default: false)
+  - `critical:boolean`: Whether this is a critical hit (optional, default: false)
 - **Return Value**:  
   - None
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
-  target:damage(50, me, false)  -- Deal 50 damage from me to target
+  target:damage(50)  -- Deal 50 damage
+  target:damage(50, me)  -- Deal 50 damage from me
+  target:damage(50, me, true)  -- Deal 50 critical damage from me
   ```
 
 ---
@@ -207,19 +209,22 @@ Provides functionality to get or set the life object's MP.
 ---
 
 ### action
-#### `action(action_type:number, duration:number)`
+#### `action(action_type:number[, duration:DURATION[, sound:number]])`
 
 - **Description**:  
   Performs an action with the specified type and duration.
 - **Parameters**:  
   - `action_type:number`: Type of action to perform
-  - `duration:number`: Duration of the action
+  - `duration:DURATION`: Duration of the action (optional, default: DURATION.SPELL)
+  - `sound:number`: Sound effect ID to play (optional, default: 0)
 - **Return Value**:  
   - None
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
-  me:action(ACTION.PICKUP, DURATION.PICKUP)
+  me:action(ACTION.PICKUP)  -- Default duration
+  me:action(ACTION.PICKUP, DURATION.PICKUP)  -- Custom duration
+  me:action(ACTION.PICKUP, DURATION.PICKUP, 1)  -- With sound effect
   ```
 
 ---
@@ -264,23 +269,22 @@ Provides functionality to get or set the life object's MP.
 ---
 
 ### cast
-#### `cast(spell, target, position)`
+#### `cast([target:fb.game.life,] spell:string|fb.game.spell)`
 
 - **Description**:  
-  Casts a spell on a target or position.
+  Casts a spell on a target or self.
 - **Parameters**:  
-  - `spell`: Spell object or spell name
-  - `target`: Target life object (optional)
-  - `position`: Target position (optional)
+  - `target:fb.game.life`: Target to cast the spell on (optional, defaults to self)
+  - `spell:string|fb.game.spell`: Spell name or spell object to cast
 - **Return Value**:  
-  - `boolean`: True if cast was successful, false otherwise
+  - None
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
-  local spell = me:spell("비영사천문")
-  if spell and me:cast(spell, target) then
-      me:message("Cast successful")
-  end
+  me:cast("생명의기원")  -- Cast on self
+  me:cast(target, "생명의기원")  -- Cast on target
+  local spell = me:spell("생명의기원")
+  me:cast(target, spell)  -- Cast using spell object
   ```
 
 ---
@@ -352,120 +356,121 @@ Provides functionality to get or set crowd control effects.
 ---
 
 ### attack
-#### `attack(target:fb.game.life)`
+#### `attack([duration:DURATION])`
 
 - **Description**:  
-  Performs a basic attack on the target.
+  Performs a basic attack on the current target.
 - **Parameters**:  
-  - `target:fb.game.life`: Target to attack
+  - `duration:DURATION`: Attack duration type (default: DURATION_ATTACK)
 - **Return Value**:  
   - None
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
-  me:attack(target)
+  me:attack()  -- Basic attack with default duration
+  me:attack(DURATION_ATTACK)  -- Explicit duration
   ```
 
 ---
 
 ### damage_rate
-Provides functionality to get or set damage rate multiplier.
+Provides functionality to get or set the life object's damage rate.
 
 #### `damage_rate()`
 - **Description**:  
-  Returns the current damage rate multiplier.
+  Returns the current damage rate of the life object.
 - **Parameters**:  
   - None
 - **Return Value**:  
-  - `number`: Current damage rate
+  - `number`: Current damage rate value
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
   local rate = me:damage_rate()
-  me:message("Damage rate: " .. rate)
+  me:message("Current damage rate: " .. rate)
   ```
 
 #### `damage_rate(value:number)`
 - **Description**:  
-  Sets the damage rate multiplier.
+  Sets the life object's damage rate to the specified value.
 - **Parameters**:  
-  - `value:number`: Damage rate to set
+  - `value:number`: Damage rate value to set
 - **Return Value**:  
   - None
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
-  me:damage_rate(1.5)  -- 150% damage
+  me:damage_rate(150)  -- Set damage rate to 150%
   ```
 
 ---
 
 ### damage_derate
-Provides functionality to get or set damage reduction rate.
+Provides functionality to get or set the life object's damage reduction rate.
 
 #### `damage_derate()`
 - **Description**:  
-  Returns the current damage reduction rate.
+  Returns the current damage reduction rate of the life object.
 - **Parameters**:  
   - None
 - **Return Value**:  
-  - `number`: Current damage reduction rate
+  - `number`: Current damage reduction rate value
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
-  local derate = me:damage_derate()
-  me:message("Damage reduction: " .. derate)
+  local rate = me:damage_derate()
+  me:message("Current damage reduction: " .. rate)
   ```
 
 #### `damage_derate(value:number)`
 - **Description**:  
-  Sets the damage reduction rate.
+  Sets the life object's damage reduction rate to the specified value.
 - **Parameters**:  
-  - `value:number`: Damage reduction rate to set
+  - `value:number`: Damage reduction rate value to set
 - **Return Value**:  
   - None
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
-  me:damage_derate(0.8)  -- 80% damage taken
+  me:damage_derate(50)  -- Set damage reduction to 50%
   ```
 
 ---
 
 ### skill_damage_rate
-Provides functionality to get or set skill damage rate multiplier.
+Provides functionality to get or set the life object's skill damage rate.
 
 #### `skill_damage_rate()`
 - **Description**:  
-  Returns the current skill damage rate multiplier.
+  Returns the current skill damage rate of the life object.
 - **Parameters**:  
   - None
 - **Return Value**:  
-  - `number`: Current skill damage rate
+  - `number`: Current skill damage rate value
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
-  local skill_rate = me:skill_damage_rate()
-  me:message("Skill damage rate: " .. skill_rate)
+  local rate = me:skill_damage_rate()
+  me:message("Current skill damage rate: " .. rate)
   ```
 
 #### `skill_damage_rate(value:number)`
 - **Description**:  
-  Sets the skill damage rate multiplier.
+  Sets the life object's skill damage rate to the specified value.
 - **Parameters**:  
-  - `value:number`: Skill damage rate to set
+  - `value:number`: Skill damage rate value to set
 - **Return Value**:  
   - None
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
-  me:skill_damage_rate(2.0)  -- 200% skill damage
+  me:skill_damage_rate(150)  -- Set skill damage rate to 150%
   ```
 
 ---
 
 ### paralysis
-Provides functionality to get or set paralysis state.
+Provides functionality to get or set the life object's paralysis state.
 
 #### `paralysis()`
 - **Description**:  
@@ -484,7 +489,7 @@ Provides functionality to get or set paralysis state.
 
 #### `paralysis(value:boolean)`
 - **Description**:  
-  Sets the paralysis state.
+  Sets the life object's paralysis state.
 - **Parameters**:  
   - `value:boolean`: True to paralyze, false to remove paralysis
 - **Return Value**:  
@@ -492,13 +497,14 @@ Provides functionality to get or set paralysis state.
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
+  me:paralysis(true)  -- Paralyze
   me:paralysis(false)  -- Remove paralysis
   ```
 
 ---
 
 ### invincible
-Provides functionality to get or set invincibility state.
+Provides functionality to get or set the life object's invincibility state.
 
 #### `invincible()`
 - **Description**:  
@@ -517,47 +523,50 @@ Provides functionality to get or set invincibility state.
 
 #### `invincible(value:boolean)`
 - **Description**:  
-  Sets the invincibility state.
+  Sets the life object's invincibility state.
 - **Parameters**:  
-  - `value:boolean`: True to make invincible, false to remove invincibility
+  - `value:boolean`: True to make invincible, false to make vulnerable
 - **Return Value**:  
   - None
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
   me:invincible(true)  -- Make invincible
+  me:invincible(false)  -- Make vulnerable
   ```
 
 ---
 
 ### cover
-Provides functionality to get or set cover state.
+Provides functionality to get or set the life object's cover state.
 
 #### `cover()`
 - **Description**:  
-  Returns the current cover state.
+  Returns whether the life object is in cover.
 - **Parameters**:  
   - None
 - **Return Value**:  
-  - `number`: Current cover state
+  - `boolean`: True if in cover, false otherwise
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
-  local cover_state = me:cover()
-  me:message("Cover state: " .. cover_state)
+  if me:cover() then
+      me:message("You are in cover!")
+  end
   ```
 
-#### `cover(value:number)`
+#### `cover(value:boolean)`
 - **Description**:  
-  Sets the cover state.
+  Sets the life object's cover state.
 - **Parameters**:  
-  - `value:number`: Cover state to set
+  - `value:boolean`: True to enter cover, false to exit cover
 - **Return Value**:  
   - None
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
-  me:cover(1)  -- Set cover state
+  me:cover(true)  -- Enter cover
+  me:cover(false)  -- Exit cover
   ```
 
 ---
@@ -595,33 +604,33 @@ Provides functionality to get or set base HP.
 ---
 
 ### buff_hp
-Provides functionality to get or set HP buff value.
+Provides functionality to get or set the life object's HP buff value.
 
 #### `buff_hp()`
 - **Description**:  
-  Returns the HP buff value.
+  Returns the current HP buff value of the life object.
 - **Parameters**:  
   - None
 - **Return Value**:  
-  - `number`: HP buff value
+  - `number`: Current HP buff value
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
-  local buff_hp = me:buff_hp()
-  me:message("HP buff: " .. buff_hp)
+  local buff = me:buff_hp()
+  me:message("Current HP buff: " .. buff)
   ```
 
 #### `buff_hp(value:number)`
 - **Description**:  
-  Sets the HP buff value.
+  Sets the life object's HP buff value.
 - **Parameters**:  
-  - `value:number`: HP buff to set
+  - `value:number`: HP buff value to set
 - **Return Value**:  
   - None
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
-  me:buff_hp(200)
+  me:buff_hp(1000)  -- Add 1000 HP from buffs
   ```
 
 ---
@@ -677,33 +686,33 @@ Provides functionality to get or set base MP.
 ---
 
 ### buff_mp
-Provides functionality to get or set MP buff value.
+Provides functionality to get or set the life object's MP buff value.
 
 #### `buff_mp()`
 - **Description**:  
-  Returns the MP buff value.
+  Returns the current MP buff value of the life object.
 - **Parameters**:  
   - None
 - **Return Value**:  
-  - `number`: MP buff value
+  - `number`: Current MP buff value
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
-  local buff_mp = me:buff_mp()
-  me:message("MP buff: " .. buff_mp)
+  local buff = me:buff_mp()
+  me:message("Current MP buff: " .. buff)
   ```
 
 #### `buff_mp(value:number)`
 - **Description**:  
-  Sets the MP buff value.
+  Sets the life object's MP buff value.
 - **Parameters**:  
-  - `value:number`: MP buff to set
+  - `value:number`: MP buff value to set
 - **Return Value**:  
   - None
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
-  me:buff_mp(100)
+  me:buff_mp(500)  -- Add 500 MP from buffs
   ```
 
 ---
@@ -759,33 +768,33 @@ Provides functionality to get or set base strength.
 ---
 
 ### buff_str
-Provides functionality to get or set strength buff value.
+Provides functionality to get or set the life object's STR buff value.
 
 #### `buff_str()`
 - **Description**:  
-  Returns the strength buff value.
+  Returns the current STR buff value of the life object.
 - **Parameters**:  
   - None
 - **Return Value**:  
-  - `number`: Strength buff value
+  - `number`: Current STR buff value
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
-  local buff_str = me:buff_str()
-  me:message("Strength buff: " .. buff_str)
+  local buff = me:buff_str()
+  me:message("Current STR buff: " .. buff)
   ```
 
 #### `buff_str(value:number)`
 - **Description**:  
-  Sets the strength buff value.
+  Sets the life object's STR buff value.
 - **Parameters**:  
-  - `value:number`: Strength buff to set
+  - `value:number`: STR buff value to set
 - **Return Value**:  
   - None
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
-  me:buff_str(10)
+  me:buff_str(50)  -- Add 50 STR from buffs
   ```
 
 ---
