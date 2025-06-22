@@ -357,18 +357,20 @@ This document describes global context functions available in the game environme
 ---
 
 ### broadcast
-#### `broadcast(message:string, message_type:number, broadcast_type:number)`
+#### `broadcast(message:string[, message_type:MESSAGE_TYPE][, broadcast_type:BROADCAST_TYPE])`
 
 - **Description**:  
   Broadcasts a message to all players or specific groups.
 - **Parameters**:  
-  - `message:string`:  Message to broadcast
-  - `message_type:number`:  Message type (MESSAGE_TYPE enum)
-  - `broadcast_type:number`:  Broadcast scope (BROADCAST_TYPE enum)
+  - `message:string`: Message to broadcast
+  - `[message_type:MESSAGE_TYPE]`: Message type (default: MESSAGE_TYPE_STATE)
+  - `[broadcast_type:BROADCAST_TYPE]`: Broadcast scope (default: BROADCAST_TYPE_GLOBAL)
 - **Return Value**:  
   - None
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
-  broadcast("Server maintenance in 10 minutes", MESSAGE_TYPE_NOTICE, BROADCAST_TYPE_ALL)
+  broadcast("서버 점검이 시작됩니다")  -- Default message type and broadcast type
+  broadcast("중요한 공지사항", MESSAGE_TYPE_NOTIFY)  -- With specific message type
+  broadcast("전체 공지", MESSAGE_TYPE_WORLD, BROADCAST_TYPE_WORLD)  -- With specific types
   ```

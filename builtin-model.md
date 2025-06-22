@@ -59,7 +59,7 @@ This document describes functions available to various model type objects.
 - **Parameters**:  
   - None
 - **Return Value**:  
-  - `number`: Spell type value
+  - `SPELL_TYPE`: Spell type value (SPELL_TYPE_* enum values)
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
@@ -724,7 +724,7 @@ This document describes functions available to various model type objects.
 - **Parameters**:  
   - None
 - **Return Value**:  
-  - `number`: Weapon type value
+  - `WEAPON_TYPE`: Weapon type value (WEAPON_TYPE_* enum values)
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts

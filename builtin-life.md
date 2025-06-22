@@ -54,20 +54,20 @@ This document describes functions available to life type objects (characters, mo
 ---
 
 ### message
-#### `message(text:string, type:number)`
+#### `message(text:string[, type:MESSAGE_TYPE])`
 
 - **Description**:  
   Sends a message to the life object. Only works for character objects.
 - **Parameters**:  
   - `text:string`: Message text to send
-  - `type:number`: Message type (default: MESSAGE_TYPE_STATE)
+  - `[type:MESSAGE_TYPE]`: Message type (default: MESSAGE_TYPE_STATE)
 - **Return Value**:  
   - None
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
   me:message("Hello world!")
-  me:message("Important message", MESSAGE_TYPE_NOTICE)
+  me:message("Important message", MESSAGE_TYPE_NOTIFY)
   ```
 
 ---
@@ -154,14 +154,14 @@ Provides functionality to get or set the life object's MP.
 ---
 
 ### damage
-#### `damage(amount:number[, from:fb.game.life[, critical:boolean]])`
+#### `damage(amount:number[, from:fb.game.life][, critical:boolean])`
 
 - **Description**:  
-  Deals damage to the life object.
+  Deals damage to this life object.
 - **Parameters**:  
   - `amount:number`: Amount of damage to deal
-  - `from:fb.game.life`: Life object that is dealing the damage (optional)
-  - `critical:boolean`: Whether this is a critical hit (optional, default: false)
+  - `[from:fb.game.life]`: Life object that is dealing the damage
+  - `[critical:boolean]`: Whether this is a critical hit (default: false)
 - **Return Value**:  
   - None
 - **Example**:  
@@ -209,22 +209,22 @@ Provides functionality to get or set the life object's MP.
 ---
 
 ### action
-#### `action(action_type:number[, duration:DURATION[, sound:number]])`
+#### `action(action:ACTION[, duration:DURATION][, sound:number])`
 
 - **Description**:  
-  Performs an action with the specified type and duration.
+  Makes the life object perform an action.
 - **Parameters**:  
-  - `action_type:number`: Type of action to perform
-  - `duration:DURATION`: Duration of the action (optional, default: DURATION.SPELL)
-  - `sound:number`: Sound effect ID to play (optional, default: 0)
+  - `action:ACTION`: Action to perform
+  - `[duration:DURATION]`: Duration of the action (default: DURATION_SPELL)
+  - `[sound:number]`: Sound effect ID to play (default: 0)
 - **Return Value**:  
   - None
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
-  me:action(ACTION.PICKUP)  -- Default duration
-  me:action(ACTION.PICKUP, DURATION.PICKUP)  -- Custom duration
-  me:action(ACTION.PICKUP, DURATION.PICKUP, 1)  -- With sound effect
+  me:action(ACTION_PICKUP)  -- Default duration
+  me:action(ACTION_PICKUP, DURATION_PICKUP)  -- Custom duration
+  me:action(ACTION_PICKUP, DURATION_PICKUP, 1)  -- With sound effect
   ```
 
 ---
@@ -269,22 +269,20 @@ Provides functionality to get or set the life object's MP.
 ---
 
 ### cast
-#### `cast([target:fb.game.life,] spell:string|fb.game.spell)`
+#### `cast(spell:string[, target:fb.game.life])`
 
 - **Description**:  
   Casts a spell on a target or self.
 - **Parameters**:  
-  - `target:fb.game.life`: Target to cast the spell on (optional, defaults to self)
-  - `spell:string|fb.game.spell`: Spell name or spell object to cast
+  - `spell:string`: Spell name to cast
+  - `[target:fb.game.life]`: Target to cast the spell on (defaults to self for self-target spells)
 - **Return Value**:  
   - None
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
   me:cast("생명의기원")  -- Cast on self
-  me:cast(target, "생명의기원")  -- Cast on target
-  local spell = me:spell("생명의기원")
-  me:cast(target, spell)  -- Cast using spell object
+  me:cast("생명의기원", target)  -- Cast on target
   ```
 
 ---
@@ -322,35 +320,35 @@ Provides functionality to get or set crowd control effects.
 ---
 
 ### add_cc
-#### `add_cc(cc_type:number)`
+#### `add_cc(cc_type:CROWD_CONTROL)`
 
 - **Description**:  
   Adds a crowd control effect to the life object.
 - **Parameters**:  
-  - `cc_type:number`: Type of CC effect to add
+  - `cc_type:CROWD_CONTROL`: Type of CC effect to add
 - **Return Value**:  
   - None
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
-  me:add_cc(CC_TYPE_STUN)
+  me:add_cc(CROWD_CONTROL_STUN)
   ```
 
 ---
 
 ### remove_cc
-#### `remove_cc(cc_type:number)`
+#### `remove_cc(cc_type:CROWD_CONTROL)`
 
 - **Description**:  
   Removes a crowd control effect from the life object.
 - **Parameters**:  
-  - `cc_type:number`: Type of CC effect to remove
+  - `cc_type:CROWD_CONTROL`: Type of CC effect to remove
 - **Return Value**:  
   - None
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
-  me:remove_cc(CC_TYPE_STUN)
+  me:remove_cc(CROWD_CONTROL_STUN)
   ```
 
 ---
@@ -361,7 +359,7 @@ Provides functionality to get or set crowd control effects.
 - **Description**:  
   Performs a basic attack on the current target.
 - **Parameters**:  
-  - `duration:DURATION`: Attack duration type (default: DURATION_ATTACK)
+  - `[duration:DURATION]`: Attack duration type (default: DURATION_ATTACK)
 - **Return Value**:  
   - None
 - **Example**:  
@@ -792,514 +790,4 @@ Provides functionality to get or set the life object's STR buff value.
 - **Return Value**:  
   - None
 - **Example**:  
-  ```lua
-  -- This is a real usage example from game scripts
-  me:buff_str(50)  -- Add 50 STR from buffs
-  ```
-
----
-
-### str
-#### `str()`
-
-- **Description**:  
-  Returns the total strength (base strength + buff strength + equipment bonuses).
-- **Parameters**:  
-  - None
-- **Return Value**:  
-  - `number`: Total strength value
-- **Example**:  
-  ```lua
-  -- This is a real usage example from game scripts
-  local message = string.format('%s %s 레벨 %d\n%s힘: %d 민첩성: %d 지능: %d', you:class(), you:name(), you:level(), title, you:str(), you:dex(), you:int())
-  ```
-
----
-
-### base_dex
-Provides functionality to get or set base dexterity.
-
-#### `base_dex()`
-- **Description**:  
-  Returns the base dexterity value (without buffs or equipment).
-- **Parameters**:  
-  - None
-- **Return Value**:  
-  - `number`: Base dexterity value
-- **Example**:  
-  ```lua
-  -- This is a real usage example from game scripts
-  local base_dex = me:base_dex()
-  me:message("Base dexterity: " .. base_dex)
-  ```
-
-#### `base_dex(value:number)`
-- **Description**:  
-  Sets the base dexterity value.
-- **Parameters**:  
-  - `value:number`: Base dexterity to set
-- **Return Value**:  
-  - None
-- **Example**:  
-  ```lua
-  -- This is a real usage example from game scripts
-  me:base_dex(40)
-  ```
-
----
-
-### buff_dex
-Provides functionality to get or set dexterity buff value.
-
-#### `buff_dex()`
-- **Description**:  
-  Returns the dexterity buff value.
-- **Parameters**:  
-  - None
-- **Return Value**:  
-  - `number`: Dexterity buff value
-- **Example**:  
-  ```lua
-  -- This is a real usage example from game scripts
-  local buff_dex = me:buff_dex()
-  me:message("Dexterity buff: " .. buff_dex)
-  ```
-
-#### `buff_dex(value:number)`
-- **Description**:  
-  Sets the dexterity buff value.
-- **Parameters**:  
-  - `value:number`: Dexterity buff to set
-- **Return Value**:  
-  - None
-- **Example**:  
-  ```lua
-  -- This is a real usage example from game scripts
-  me:buff_dex(8)
-  ```
-
----
-
-### dex
-#### `dex()`
-
-- **Description**:  
-  Returns the total dexterity (base dexterity + buff dexterity + equipment bonuses).
-- **Parameters**:  
-  - None
-- **Return Value**:  
-  - `number`: Total dexterity value
-- **Example**:  
-  ```lua
-  -- This is a real usage example from game scripts
-  local message = string.format('%s %s 레벨 %d\n%s힘: %d 민첩성: %d 지능: %d', you:class(), you:name(), you:level(), title, you:str(), you:dex(), you:int())
-  ```
-
----
-
-### base_int
-Provides functionality to get or set base intelligence.
-
-#### `base_int()`
-- **Description**:  
-  Returns the base intelligence value (without buffs or equipment).
-- **Parameters**:  
-  - None
-- **Return Value**:  
-  - `number`: Base intelligence value
-- **Example**:  
-  ```lua
-  -- This is a real usage example from game scripts
-  local base_int = me:base_int()
-  me:message("Base intelligence: " .. base_int)
-  ```
-
-#### `base_int(value:number)`
-- **Description**:  
-  Sets the base intelligence value.
-- **Parameters**:  
-  - `value:number`: Base intelligence to set
-- **Return Value**:  
-  - None
-- **Example**:  
-  ```lua
-  -- This is a real usage example from game scripts
-  me:base_int(30)
-  ```
-
----
-
-### buff_int
-Provides functionality to get or set intelligence buff value.
-
-#### `buff_int()`
-- **Description**:  
-  Returns the intelligence buff value.
-- **Parameters**:  
-  - None
-- **Return Value**:  
-  - `number`: Intelligence buff value
-- **Example**:  
-  ```lua
-  -- This is a real usage example from game scripts
-  local buff_int = me:buff_int()
-  me:message("Intelligence buff: " .. buff_int)
-  ```
-
-#### `buff_int(value:number)`
-- **Description**:  
-  Sets the intelligence buff value.
-- **Parameters**:  
-  - `value:number`: Intelligence buff to set
-- **Return Value**:  
-  - None
-- **Example**:  
-  ```lua
-  -- This is a real usage example from game scripts
-  me:buff_int(12)
-  ```
-
----
-
-### int
-#### `int()`
-
-- **Description**:  
-  Returns the total intelligence (base intelligence + buff intelligence + equipment bonuses).
-- **Parameters**:  
-  - None
-- **Return Value**:  
-  - `number`: Total intelligence value
-- **Example**:  
-  ```lua
-  -- This is a real usage example from game scripts
-  local percent = 0.5 + ((me:int() / 255) * 0.5)
-  ```
-
----
-
-### base_phydef
-Provides functionality to get or set base physical defense.
-
-#### `base_phydef()`
-- **Description**:  
-  Returns the base physical defense value (without buffs or equipment).
-- **Parameters**:  
-  - None
-- **Return Value**:  
-  - `number`: Base physical defense value
-- **Example**:  
-  ```lua
-  -- This is a real usage example from game scripts
-  local base_phydef = me:base_phydef()
-  me:message("Base physical defense: " .. base_phydef)
-  ```
-
-#### `base_phydef(value:number)`
-- **Description**:  
-  Sets the base physical defense value.
-- **Parameters**:  
-  - `value:number`: Base physical defense to set
-- **Return Value**:  
-  - None
-- **Example**:  
-  ```lua
-  -- This is a real usage example from game scripts
-  me:base_phydef(10)
-  ```
-
----
-
-### buff_phydef
-Provides functionality to get or set physical defense buff value.
-
-#### `buff_phydef()`
-- **Description**:  
-  Returns the physical defense buff value.
-- **Parameters**:  
-  - None
-- **Return Value**:  
-  - `number`: Physical defense buff value
-- **Example**:  
-  ```lua
-  -- This is a real usage example from game scripts
-  local buff_phydef = me:buff_phydef()
-  me:message("Physical defense buff: " .. buff_phydef)
-  ```
-
-#### `buff_phydef(value:number)`
-- **Description**:  
-  Sets the physical defense buff value.
-- **Parameters**:  
-  - `value:number`: Physical defense buff to set
-- **Return Value**:  
-  - None
-- **Example**:  
-  ```lua
-  -- This is a real usage example from game scripts
-  me:buff_phydef(5)
-  ```
-
----
-
-### phydef
-#### `phydef()`
-
-- **Description**:  
-  Returns the total physical defense (base physical defense + buff physical defense + equipment bonuses).
-- **Parameters**:  
-  - None
-- **Return Value**:  
-  - `number`: Total physical defense value
-- **Example**:  
-  ```lua
-  -- This is a real usage example from game scripts
-  local total_phydef = me:phydef()
-  me:message("Total physical defense: " .. total_phydef)
-  ```
-
----
-
-### base_magdef
-Provides functionality to get or set base magical defense.
-
-#### `base_magdef()`
-- **Description**:  
-  Returns the base magical defense value (without buffs or equipment).
-- **Parameters**:  
-  - None
-- **Return Value**:  
-  - `number`: Base magical defense value
-- **Example**:  
-  ```lua
-  -- This is a real usage example from game scripts
-  local base_magdef = me:base_magdef()
-  me:message("Base magical defense: " .. base_magdef)
-  ```
-
-#### `base_magdef(value:number)`
-- **Description**:  
-  Sets the base magical defense value.
-- **Parameters**:  
-  - `value:number`: Base magical defense to set
-- **Return Value**:  
-  - None
-- **Example**:  
-  ```lua
-  -- This is a real usage example from game scripts
-  me:base_magdef(8)
-  ```
-
----
-
-### buff_magdef
-Provides functionality to get or set magical defense buff value.
-
-#### `buff_magdef()`
-- **Description**:  
-  Returns the magical defense buff value.
-- **Parameters**:  
-  - None
-- **Return Value**:  
-  - `number`: Magical defense buff value
-- **Example**:  
-  ```lua
-  -- This is a real usage example from game scripts
-  local buff_magdef = me:buff_magdef()
-  me:message("Magical defense buff: " .. buff_magdef)
-  ```
-
-#### `buff_magdef(value:number)`
-- **Description**:  
-  Sets the magical defense buff value.
-- **Parameters**:  
-  - `value:number`: Magical defense buff to set
-- **Return Value**:  
-  - None
-- **Example**:  
-  ```lua
-  -- This is a real usage example from game scripts
-  me:buff_magdef(3)
-  ```
-
----
-
-### magdef
-#### `magdef()`
-
-- **Description**:  
-  Returns the total magical defense (base magical defense + buff magical defense + equipment bonuses).
-- **Parameters**:  
-  - None
-- **Return Value**:  
-  - `number`: Total magical defense value
-- **Example**:  
-  ```lua
-  -- This is a real usage example from game scripts
-  local total_magdef = me:magdef()
-  me:message("Total magical defense: " .. total_magdef)
-  ```
-
----
-
-### base_dam
-Provides functionality to get or set base damage.
-
-#### `base_dam()`
-- **Description**:  
-  Returns the base damage value (without buffs or equipment).
-- **Parameters**:  
-  - None
-- **Return Value**:  
-  - `number`: Base damage value
-- **Example**:  
-  ```lua
-  -- This is a real usage example from game scripts
-  local base_dam = me:base_dam()
-  me:message("Base damage: " .. base_dam)
-  ```
-
-#### `base_dam(value:number)`
-- **Description**:  
-  Sets the base damage value.
-- **Parameters**:  
-  - `value:number`: Base damage to set
-- **Return Value**:  
-  - None
-- **Example**:  
-  ```lua
-  -- This is a real usage example from game scripts
-  me:base_dam(20)
-  ```
-
----
-
-### buff_dam
-Provides functionality to get or set damage buff value.
-
-#### `buff_dam()`
-- **Description**:  
-  Returns the damage buff value.
-- **Parameters**:  
-  - None
-- **Return Value**:  
-  - `number`: Damage buff value
-- **Example**:  
-  ```lua
-  -- This is a real usage example from game scripts
-  local buff_dam = me:buff_dam()
-  me:message("Damage buff: " .. buff_dam)
-  ```
-
-#### `buff_dam(value:number)`
-- **Description**:  
-  Sets the damage buff value.
-- **Parameters**:  
-  - `value:number`: Damage buff to set
-- **Return Value**:  
-  - None
-- **Example**:  
-  ```lua
-  -- This is a real usage example from game scripts
-  me:buff_dam(15)
-  ```
-
----
-
-### dam
-#### `dam()`
-
-- **Description**:  
-  Returns the total damage (base damage + buff damage + equipment bonuses).
-- **Parameters**:  
-  - None
-- **Return Value**:  
-  - `number`: Total damage value
-- **Example**:  
-  ```lua
-  -- This is a real usage example from game scripts
-  local total_dam = me:dam()
-  me:message("Total damage: " .. total_dam)
-  ```
-
----
-
-### base_hit
-Provides functionality to get or set base hit rate.
-
-#### `base_hit()`
-- **Description**:  
-  Returns the base hit rate value (without buffs or equipment).
-- **Parameters**:  
-  - None
-- **Return Value**:  
-  - `number`: Base hit rate value
-- **Example**:  
-  ```lua
-  -- This is a real usage example from game scripts
-  local base_hit = me:base_hit()
-  me:message("Base hit rate: " .. base_hit)
-  ```
-
-#### `base_hit(value:number)`
-- **Description**:  
-  Sets the base hit rate value.
-- **Parameters**:  
-  - `value:number`: Base hit rate to set
-- **Return Value**:  
-  - None
-- **Example**:  
-  ```lua
-  -- This is a real usage example from game scripts
-  me:base_hit(80)
-  ```
-
----
-
-### buff_hit
-Provides functionality to get or set hit rate buff value.
-
-#### `buff_hit()`
-- **Description**:  
-  Returns the hit rate buff value.
-- **Parameters**:  
-  - None
-- **Return Value**:  
-  - `number`: Hit rate buff value
-- **Example**:  
-  ```lua
-  -- This is a real usage example from game scripts
-  local buff_hit = me:buff_hit()
-  me:message("Hit rate buff: " .. buff_hit)
-  ```
-
-#### `buff_hit(value:number)`
-- **Description**:  
-  Sets the hit rate buff value.
-- **Parameters**:  
-  - `value:number`: Hit rate buff to set
-- **Return Value**:  
-  - None
-- **Example**:  
-  ```lua
-  -- This is a real usage example from game scripts
-  me:buff_hit(10)
-  ```
-
----
-
-### hit
-#### `hit()`
-
-- **Description**:  
-  Returns the total hit rate (base hit rate + buff hit rate + equipment bonuses).
-- **Parameters**:  
-  - None
-- **Return Value**:  
-  - `number`: Total hit rate value
-- **Example**:  
-  ```lua
-  -- This is a real usage example from game scripts
-  local total_hit = me:hit()
-  me:message("Total hit rate: " .. total_hit)
   ```

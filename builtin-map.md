@@ -110,22 +110,26 @@ This document describes functions available to map type objects.
 ---
 
 ### nears
-#### `nears(position:table, object_type:number)`
+#### `nears(position:table[, object_type:OBJECT_TYPE])`
 
 - **Description**:  
   Returns objects near the specified position on the map.
 - **Parameters**:  
   - `position:table`: Position table with {x, y} coordinates
-  - `object_type:number`: Object type filter (OBJECT_TYPE enum, default: UNKNOWN)
+  - `[object_type:OBJECT_TYPE]`: Object type filter (default: OBJECT_TYPE_UNKNOWN)
 - **Return Value**:  
   - `table`: Table containing nearby objects
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
-  local nears = current_map:nears({100, 100}, OBJECT_TYPE_CHARACTER)
-  for _, obj in pairs(nears) do
-      me:message("Nearby character: " .. obj:name())
+  local position = {10, 20}
+  local nearby_objects = map:nears(position)  -- Get all nearby objects
+  for i, obj in ipairs(nearby_objects) do
+      me:message("Found object: " .. obj:name())
   end
+  
+  -- Get only characters near position
+  local nearby_chars = map:nears(position, OBJECT_TYPE_CHARACTER)
   ```
 
 ---
@@ -249,20 +253,27 @@ This document describes functions available to map type objects.
 ---
 
 ### at
-#### `at(position, object_type:number)`
+#### `at(x:number, y:number[, object_type:OBJECT_TYPE])`
 
 - **Description**:  
-  Returns objects at the specified position of the given type.
+  Returns the first object at the specified position of the given type.
 - **Parameters**:  
-  - `position`: Position to check (table {x, y} or x, y coordinates)
-  - `object_type:number`: Object type filter (OBJECT_TYPE enum, optional)
+  - `x:number`: X coordinate
+  - `y:number`: Y coordinate
+  - `[object_type:OBJECT_TYPE]`: Object type filter (default: OBJECT_TYPE_UNKNOWN)
 - **Return Value**:  
-  - `table`: Table containing objects at the position
+  - `fb.game.object|nil`: Object at the position or nil if none found
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
-  local objects_at_pos = current_map:at({100, 100}, OBJECT_TYPE_ITEM)
-  for _, obj in pairs(objects_at_pos) do
-      me:message("Item at position: " .. obj:name())
+  local obj = map:at(10, 20)  -- Get any object at position (10, 20)
+  if obj then
+      me:message("Found object: " .. obj:name())
+  end
+  
+  -- Get only character at specific position
+  local character = map:at(15, 25, OBJECT_TYPE_CHARACTER)
+  if character then
+      me:message("Character found: " .. character:name())
   end
   ```

@@ -763,68 +763,22 @@ Provides functionality to access items from the character's inventory by name or
 ### rmitem
 Provides functionality to remove items from the character's inventory using different target types.
 
-#### `rmitem(index:number, count:number, delete_type:number)`
+#### `rmitem(target[, count:number][, delete_type:ITEM_DELETE_TYPE])`
+
 - **Description**:  
-  Removes items from the specified inventory slot index.
+  Removes items from the character's inventory.
 - **Parameters**:  
-  - `index:number`: Inventory slot index (0-based)
-  - `count:number`: Number of items to remove (default: 1)
-  - `delete_type:number`: Deletion type (default: REMOVED)
-- **Return Value**: None
+  - `target`: Can be item object, model object, slot index, or item name
+  - `[count:number]`: Number of items to remove (default: 1)
+  - `[delete_type:ITEM_DELETE_TYPE]`: Deletion type (ITEM_DELETE_TYPE_REMOVED, ITEM_DELETE_TYPE_REDUCE, default: ITEM_DELETE_TYPE_REMOVED)
+- **Return Value**:  
+  - None
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
   me:rmitem(4)  -- Remove item from slot 4
-  me:rmitem(0, 3, ITEM_DELETE_TYPE_REDUCE)  -- Remove 3 items from slot 0
-  ```
-
-#### `rmitem(name:string, count:number, delete_type:number)`
-- **Description**:  
-  Removes items with the specified name from inventory.
-- **Parameters**:  
-  - `name:string`: Item name to search for and remove
-  - `count:number`: Number of items to remove (default: 1)
-  - `delete_type:number`: Deletion type (default: REMOVED)
-- **Return Value**: None
-- **Example**:  
-  ```lua
-  -- This is a real usage example from game scripts
-  me:rmitem("도토리", 2)  -- Remove 2 "도토리" items
-  me:rmitem("목검", 1, ITEM_DELETE_TYPE_REDUCE)  -- Remove with specific delete type
-  ```
-
-#### `rmitem(item:fb.game.item, count:number, delete_type:number)`
-- **Description**:  
-  Removes the specified item object from inventory.
-- **Parameters**:  
-  - `item:fb.game.item`: Item object to remove
-  - `count:number`: Number of items to remove (default: 1)
-  - `delete_type:number`: Deletion type (default: REMOVED)
-- **Return Value**: None
-- **Example**:  
-  ```lua
-  -- This is a real usage example from game scripts
-  local item = me:item("도토리")
-  if item then
-      me:rmitem(item, 1, ITEM_DELETE_TYPE_REDUCE)
-  end
-  ```
-
-#### `rmitem(model:fb.model.item, count:number, delete_type:number)`
-- **Description**:  
-  Removes items matching the specified model from inventory.
-- **Parameters**:  
-  - `model:fb.model.item`: Item model to search for and remove
-  - `count:number`: Number of items to remove (default: 1)
-  - `delete_type:number`: Deletion type (default: REMOVED)
-- **Return Value**: None
-- **Example**:  
-  ```lua
-  -- This is a real usage example from game scripts
-  local model = name2item("목검")
-  if model then
-      me:rmitem(model, 1, ITEM_DELETE_TYPE_REDUCE)
-  end
+  me:rmitem("목도", 2)  -- Remove 2 "목도" items
+  me:rmitem(0, 3, ITEM_DELETE_TYPE_REDUCE)  -- Remove 3 items from slot 0 with reduce type
   ```
 
 ---
@@ -935,31 +889,34 @@ Provides functionality to get or set the character's armor color.
 ## State and Appearance Functions
 <a id="state-and-appearance-functions-state"></a>
 ### state
-When called on an object (self) without arguments, returns the character's current state (`STATE`). When `value:STATE` is passed, sets the character's state to that value.
+Provides functionality to get or set the character's state.
 
 #### `state()`
 - **Description**:  
-  When called without arguments, returns the character's current state (`STATE`)
-- **Parameters**: None
-- **Return Value**: `number`
-- **Example**:
+  Returns the character's current state.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Current state value
+- **Example**:  
   ```lua
-  -- Getter example: Display current state
-  local st = me:state()
-  me:message("Current state: " .. st)
+  -- This is a real usage example from game scripts
+  local current_state = me:state()
+  me:message("Current state: " .. current_state)
   ```
 
 #### `state(value:STATE)`
 - **Description**:  
-  When `value:STATE` is passed, sets the character's state to that value
-- **Parameters**:
-  - **`value:STATE`**: State to set (e.g., `STATE_NORMAL(0)`, `STATE_GHOST(1)`, `STATE_TRANSLUCENCY`, etc.)
-- **Return Value**: None
-- **Example**:
+  Sets the character's state to the specified value.
+- **Parameters**:  
+  - `value:STATE`: State to set (STATE_NORMAL, STATE_GHOST, STATE_TRANSLUCENCY, STATE_RIDING, STATE_DISGUISE, STATE_HALF_CLOACK, STATE_CLOACK)
+- **Return Value**:  
+  - None
+- **Example**:  
   ```lua
-  -- Setter example: Change state to translucency
+  -- This is a real usage example from game scripts
   me:state(STATE_TRANSLUCENCY)
-  me:message("Changed state to TRANSLUCENCY")
+  me:message("Changed state to translucency")
   ```
 
 ---
@@ -1580,50 +1537,26 @@ end)
 
 <a id="achievement-functions-push_achievement"></a>
 ### push_achievement
-Provides functionality to add achievements to the character.
+Provides functionality to grant achievements to the character.
 
-#### `push_achievement(id:number, [text:string])`
+#### `push_achievement(id:number[, text:string][, icon:number][, color:number])`
 - **Description**:  
-  Adds an achievement with the specified ID to the character. If the character already has this achievement, returns nil.
+  Grants an achievement to the character with optional custom text, icon, and color.
 - **Parameters**:  
-  - `id:number`: Achievement ID to add
+  - `id:number`: Achievement ID to grant
   - `[text:string]`: Optional custom text for the achievement
+  - `[icon:number]`: Optional custom icon ID
+  - `[color:number]`: Optional custom color
 - **Return Value**:  
-  - `fb.game.achievement|nil`: Added achievement object or nil if already exists
+  - `fb.game.achievement|nil`: Achievement object if newly granted, nil if already possessed
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
-  local achievement = me:push_achievement(1001)
+  local achievement = me:push_achievement(1)  -- Grant achievement with ID 1
   if achievement then
-      me:message("Achievement earned: " .. achievement:name())
-  else
-      me:message("You already have this achievement")
+      me:message("New achievement unlocked!")
   end
-  
-  -- With custom text
-  local achievement = me:push_achievement(1002, "Custom achievement text")
-  ```
-
-#### `push_achievement(achievement:fb.game.achievement, [text:string])`
-- **Description**:  
-  Adds the specified achievement object to the character. If the character already has this achievement, returns nil.
-- **Parameters**:  
-  - `achievement:fb.game.achievement`: Achievement object to add
-  - `[text:string]`: Optional custom text for the achievement
-- **Return Value**:  
-  - `fb.game.achievement|nil`: Added achievement object or nil if already exists
-- **Example**:  
-  ```lua
-  -- This is a real usage example from game scripts
-  local existing_achievement = me:achievement(1001)  -- Get existing achievement
-  if existing_achievement then
-      local new_achievement = me:push_achievement(existing_achievement, "Custom text")
-      if new_achievement then
-          me:message("Achievement earned!")
-      else
-          me:message("Already have this achievement")
-      end
-  end
+  me:push_achievement(2, "Custom achievement text")  -- Grant with custom text
   ```
 
 ---
@@ -1677,7 +1610,7 @@ Provides functionality to add achievements to the character.
 
 <a id="communication-functions-send_mail"></a>
 ### send_mail
-#### `send_mail(to:string, [title:string], [contents:string])`
+#### `send_mail(to:string[, title:string][, contents:string])`
 
 - **Description**:  
   Sends a mail to another character with optional title and contents.
@@ -1685,12 +1618,14 @@ Provides functionality to add achievements to the character.
   - `to:string`: Name of the recipient character
   - `[title:string]`: Mail title (default: "mail title")
   - `[contents:string]`: Mail contents (default: "mail contents")
-- **Return Value**: None
+- **Return Value**:  
+  - None
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
-  me:send_mail("운영자", "Important Notice", "Please check this message.")
-  me:send_mail("friend")  -- Uses default title and contents
+  me:send_mail("운영자")  -- Send with default title and contents
+  me:send_mail("운영자", "중요한 메일")  -- Send with custom title
+  me:send_mail("운영자", "중요한 메일", "이것은 메일 내용입니다")  -- Send with custom title and contents
   ```
 
 

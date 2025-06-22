@@ -83,18 +83,18 @@ This document describes functions available to object type objects (base class f
 ---
 
 ### sound
-#### `sound(sound_type:number)`
+#### `sound(sound_type:SOUND)`
 
 - **Description**:  
   Plays a sound effect for the object.
 - **Parameters**:  
-  - `sound_type:number`: Sound type to play (SOUND enum value)
+  - `sound_type:SOUND`: Sound type to play (SOUND_* enum values)
 - **Return Value**:  
   - None
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
-  me:sound(SOUND.PICKUP)
+  me:sound(SOUND_PICKUP)
   ```
 
 ---
@@ -196,37 +196,42 @@ Provides functionality to get or set the object's facing direction.
 ---
 
 ### chat
-#### `chat(message:string)`
+#### `chat(message:string[, type:CHAT_TYPE][, decorate:boolean])`
 
 - **Description**:  
   Makes the object display a chat message.
 - **Parameters**:  
   - `message:string`: Message to display
+  - `[type:CHAT_TYPE]`: Chat type (default: CHAT_TYPE_NORMAL)
+  - `[decorate:boolean]`: Whether to decorate the message (default: true)
 - **Return Value**:  
   - None
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
   npc:chat("Welcome to our shop!")
+  npc:chat("Important announcement", CHAT_TYPE_SHOUT)
   ```
 
 ---
 
 ### buff
-#### `buff(spell_name_or_model)`
+#### `buff(spell_name_or_model:string|fb.model.spell[, seconds:number][, caster:fb.game.object])`
 
 - **Description**:  
-  Gets a buff by spell name or model, or applies a buff to the object.
+  Applies a buff to the object using spell name or model.
 - **Parameters**:  
-  - `spell_name_or_model`: Spell name (string) or spell model object
+  - `spell_name_or_model:string|fb.model.spell`: Spell name (string) or spell model object
+  - `[seconds:number]`: Duration of the buff in seconds
+  - `[caster:fb.game.object]`: Object that cast the buff
 - **Return Value**:  
-  - `fb.game.buff|nil`: Buff object or nil if not found
+  - `fb.game.buff|nil`: Buff object if successfully applied, nil if failed
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
-  local buff = me:buff("무장")
+  local buff = me:buff("무장", 300)  -- Apply armor buff for 5 minutes
   if buff then
-      me:message("You have the armor buff")
+      me:message("Armor buff applied")
   end
   ```
 
@@ -379,13 +384,13 @@ Provides functionality to get or set the object's map.
 ---
 
 ### nears
-#### `nears(range:number, object_type:number)`
+#### `nears([range:number][, object_type:OBJECT_TYPE])`
 
 - **Description**:  
   Returns a table of nearby objects within the specified range and of the specified type.
 - **Parameters**:  
-  - `range:number`: Search range (optional)
-  - `object_type:number`: Object type filter (optional)
+  - `[range:number]`: Search range
+  - `[object_type:OBJECT_TYPE]`: Object type filter (OBJECT_TYPE_* enum values)
 - **Return Value**:  
   - `table`: Table containing nearby objects
 - **Example**:  
@@ -419,12 +424,12 @@ Provides functionality to get or set the object's map.
 ---
 
 ### is
-#### `is(object_type:number)`
+#### `is(object_type:OBJECT_TYPE)`
 
 - **Description**:  
   Checks if the object is of the specified type.
 - **Parameters**:  
-  - `object_type:number`: Object type to check (OBJECT_TYPE enum)
+  - `object_type:OBJECT_TYPE`: Object type to check (OBJECT_TYPE_* enum values)
 - **Return Value**:  
   - `boolean`: True if object is of the specified type, false otherwise
 - **Example**:  
