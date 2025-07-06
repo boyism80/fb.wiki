@@ -76,47 +76,53 @@ This document describes functions available to map type objects.
 #### `area()`
 
 - **Description**:  
-  Returns both the width and height of the map.
+  Returns the width and height of the map.
 - **Parameters**:  
   - None
 - **Return Value**:  
-  - `number, number`: Width and height
+  - `number, number`: Width and height of the map
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
-  local width, height = current_map:area()
-  me:message("Map size: " .. width .. "x" .. height)
+  local w, h = me:map():area()
+  me:message("Map size: " .. w .. "x" .. h)
   ```
 
 ---
 
 ### objects
-#### `objects()`
+#### `objects([type:OBJECT_TYPE])`
 
 - **Description**:  
-  Returns a table containing all objects currently on the map.
+  Returns a table containing all objects on the map, optionally filtered by type.
 - **Parameters**:  
-  - None
+  - `[type:OBJECT_TYPE]`: Optional. The type of objects to return (e.g., `OBJECT_TYPE_MOB`, `OBJECT_TYPE_ITEM`). If omitted, all objects are returned.
 - **Return Value**:  
-  - `table`: Table containing all map objects
+  - `table`: A table of `fb.game.object` instances.
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
-  for _, obj in pairs(current_map:objects()) do
-      me:message("Object on map: " .. obj:name())
+  -- Get all mobs on the current map
+  local mobs = me:map():objects(OBJECT_TYPE_MOB)
+  me:message("Found " .. #mobs .. " mobs on the map.")
+
+  -- Get all items on the map
+  local items = me:map():objects(OBJECT_TYPE_ITEM)
+  for _, item in ipairs(items) do
+    me:message("Found item: " .. item:name())
   end
   ```
 
 ---
 
 ### nears
-#### `nears(position:table[, object_type:OBJECT_TYPE])`
+#### `nears(position:table[, type:OBJECT_TYPE])`
 
 - **Description**:  
   Returns objects near the specified position on the map.
 - **Parameters**:  
   - `position:table`: Position table with {x, y} coordinates
-  - `[object_type:OBJECT_TYPE]`: Object type filter (default: OBJECT_TYPE_UNKNOWN)
+  - `[type:OBJECT_TYPE]`: Optional. The type of objects to return (e.g., `OBJECT_TYPE_CHARACTER`, `OBJECT_TYPE_MOB`). If omitted, all objects are returned.
 - **Return Value**:  
   - `table`: Table containing nearby objects
 - **Example**:  

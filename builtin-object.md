@@ -25,6 +25,8 @@ This document describes functions available to object type objects (base class f
 - [ptr](#ptr)
 - [near](#near)
 - [hidden](#hidden)
+- [__tostring](#tostring)
+- [destroy](#destroy)
 
 ---
 
@@ -528,4 +530,45 @@ Provides functionality to get or set the object's hidden state.
   ```lua
   -- This is a real usage example from game scripts
   me:hidden(true)  -- Hide the object
+  ```
+
+---
+
+<a id="tostring"></a>
+### __tostring
+#### `__tostring()`
+
+- **Description**:  
+  Returns the string representation of the object, which is its name. This allows the object to be used directly in functions like `print()` or string concatenations.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `string`: The name of the object.
+- **Example**:
+  ```lua
+  -- This is a real usage example from game scripts
+  me:message("My name is " .. me)
+  ```
+
+---
+
+<a id="destroy"></a>
+### destroy
+#### `destroy()`
+
+- **Description**:  
+  Destroys the object, removing it from the game world. This is an asynchronous operation.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  -- Spawn a mob and then destroy it.
+  local mob = me:spawn_mob("다람쥐", me:position())
+  if mob then
+      me:message("Mob spawned, will be destroyed shortly.")
+      mob:destroy()
+  end
   ```
