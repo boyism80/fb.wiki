@@ -6,6 +6,7 @@ This document describes functions available to group type objects.
 - [members](#members)
 - [nears](#nears)
 - [message](#message)
+- [kick](#kick)
 
 ---
 
@@ -91,11 +92,29 @@ This document describes functions available to group type objects.
   -- This is a real usage example from game scripts
   local group = me:group()
   if group then
-      local result = group:message("Hello group members!", MESSAGE_TYPE_NOTICE)
-      if result then
-          me:message("Error sending group message: " .. result)
-      else
-          me:message("Group message sent successfully")
-      end
+      group:message("Hello, group members!")
+      group:message("Important announcement!", MESSAGE_TYPE_ALERT)
+  end
+  ```
+
+---
+
+### kick
+#### `kick(kicker_name:string, target_name:string)`
+
+- **Description**:  
+  Forces the target member to leave the group by the group master. Only the group master can kick members.
+- **Parameters**:  
+  - `kicker_name:string`:  Name of the character performing the kick (must be group master)
+  - `target_name:string`:  Name of the member to kick
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local group = me:group()
+  if group then
+      group:kick("운영자", "낙랑")  -- Kick "낙랑" by "운영자" (group master)
+      me:message("Member kicked from group")
   end
   ```

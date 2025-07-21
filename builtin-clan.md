@@ -8,6 +8,7 @@ This document describes functions available to clan type objects.
 - [title](#title)
 - [join](#join)
 - [leave](#leave)
+- [kick](#kick)
 - [message](#message)
 
 ---
@@ -147,14 +148,12 @@ This document describes functions available to clan type objects.
 ---
 
 ### leave
-#### `leave(member_name:string[, kick:boolean])`
+#### `leave(member_name:string)`
 
 - **Description**:  
-  Removes the member with the specified name from the clan.  
-  If `kick` is `true`, it's treated as forced expulsion; if `false`, as voluntary departure.
+  Removes the member with the specified name from the clan as a voluntary departure.
 - **Parameters**:  
-  - `member_name:string`:  Name of the member to remove  
-  - `[kick:boolean]`:  Whether it's forced expulsion (optional, default `false`)
+  - `member_name:string`:  Name of the member to remove
 - **Return Value**:  
   - None
 - **Example**:  
@@ -163,22 +162,20 @@ This document describes functions available to clan type objects.
   local clan = me:clan()
   if clan then
       clan:leave("낙랑")         -- Voluntary departure
-      clan:leave("다람쥐", true)  -- Forced expulsion
-      me:message("Member removed from clan")
+      me:message("Member left clan")
   end
   ```
 
 ---
 
-### message
-#### `message(text:string[, type:number])`
+### kick
+#### `kick(kicker_name:string, target_name:string)`
 
 - **Description**:  
-  Sends a `text` message to clan chat.  
-  `type` is the message type (`MESSAGE_TYPE_*` enum, default `MESSAGE_TYPE_STATE`).
+  Forces the target member to leave the clan by an authorized kicker. The kicker must have sufficient privileges to kick the target.
 - **Parameters**:  
-  - `text:string`:  Message content to send  
-  - `[type:number]`:  Message type (optional, default `MESSAGE_TYPE_STATE`)
+  - `kicker_name:string`:  Name of the character performing the kick
+  - `target_name:string`:  Name of the member to kick
 - **Return Value**:  
   - None
 - **Example**:  
@@ -186,7 +183,12 @@ This document describes functions available to clan type objects.
   -- This is a real usage example from game scripts
   local clan = me:clan()
   if clan then
-      clan:message("Hello, clan members!")  
-      clan:message("Important announcement!", MESSAGE_TYPE_ALERT)
+      clan:kick("운영자", "낙랑")  -- Kick "낙랑" by "운영자"
+      me:message("Member kicked from clan")
   end
   ```
+
+---
+
+### message
+#### `message(text:string[, type:number])`
