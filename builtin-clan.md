@@ -9,6 +9,7 @@ This document describes functions available to clan type objects.
 - [join](#join)
 - [leave](#leave)
 - [kick](#kick)
+- [change_role](#change_role)
 - [message](#message)
 
 ---
@@ -186,6 +187,38 @@ This document describes functions available to clan type objects.
   if clan then
       clan:kick("운영자", "낙랑")  -- Kick "낙랑" by "운영자"
       me:message("Member kicked from clan")
+  end
+  ```
+
+---
+
+### change_role
+#### `change_role(changer:fb.game.character, target:string, role:CLAN_ROLE)`
+
+- **Description**:  
+  Changes the role of a clan member. Only authorized clan members can change roles of members with lower privileges.
+- **Parameters**:  
+  - `changer:fb.game.character`: The character performing the role change (must have sufficient privileges)
+  - `target:string`: Name of the character whose role will be changed
+  - `role:CLAN_ROLE`: New role to assign (MATE, OFFICER, DEPUTY, MASTER)
+- **Return Value**:  
+  - `string|nil`: Error message if the operation fails, nil if successful
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local clan = me:clan()
+  if clan == nil then
+      me:dialog(npc, '클랜 없음')
+      return
+  end
+
+  local name = me:input(npc, '상대 이름 입력')
+  local role = me:input(npc, '직책 입력')
+  local error = clan:change_role(me, name, tonumber(role))
+  if error ~= nil then
+      me:dialog(npc, error)
+  else
+      me:dialog(npc, '직책 변경 성공')
   end
   ```
 
