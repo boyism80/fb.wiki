@@ -106,21 +106,26 @@ This document describes functions available to clan type objects.
   end
   ```
 
-#### `title(new_title:string)`
+#### `title(changer:fb.game.character, title:string)`
 
 - **Description**:  
-  Sets the clan's title to `new_title`.
+  Sets the title of the clan that the changer belongs to. The changer must have Master role or higher privileges to modify the clan title.
 - **Parameters**:  
-  - `new_title:string`:  Title name to set
+  - `changer:fb.game.character`: Character object performing the title change (must have Master role or higher)
+  - `title:string`: Title name to set
 - **Return Value**:  
-  - None
+  - `string|nil`: Error message if the operation fails, `nil` if successful
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
   local clan = me:clan()
   if clan then
-      clan:title("국내성")
-      me:message("Clan title updated")
+      local error = clan:title(me, "문파 칭호는")
+      if error ~= nil then
+          me:dialog(npc, error)
+      else
+          me:dialog(npc, "문파 칭호 변경 성공")
+      end
   end
   ```
 
@@ -225,4 +230,24 @@ This document describes functions available to clan type objects.
 ---
 
 ### message
-#### `message(text:string[, type:number])`
+#### `message(text:string[, type:MESSAGE_TYPE])`
+
+- **Description**:  
+  Sends a message to all clan members.
+- **Parameters**:  
+  - `text:string`: Message content to send to clan members
+  - `type:MESSAGE_TYPE`: Message type (optional, default: MESSAGE_TYPE.NOTIFY)
+- **Return Value**:  
+  - `string|nil`: Error message if the operation fails, `nil` if successful
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local clan = me:clan()
+  if clan then
+      local message = me:input(npc, '내용')
+      local error = clan:message(message)
+      if error ~= nil then
+          me:dialog(npc, error)
+      end
+  end
+  ```
