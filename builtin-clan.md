@@ -126,12 +126,13 @@ This document describes functions available to clan type objects.
 ---
 
 ### join
-#### `join(member:fb.model.character)`
+#### `join(inviter:fb.model.character, invitee:fb.model.character)`
 
 - **Description**:  
-  Makes the specified character join the clan.
+  Makes the specified character join the clan through an invitation from another clan member. The inviter must have sufficient privileges (Mate or higher) to invite members.
 - **Parameters**:  
-  - `member:fb.model.character`:  Character object to join
+  - `inviter:fb.model.character`: Character object performing the invitation (must have Mate or higher position)
+  - `invitee:fb.model.character`: Character object to be invited to the clan
 - **Return Value**:  
   - None
 - **Example**:  
@@ -140,7 +141,7 @@ This document describes functions available to clan type objects.
   local clan = me:clan()
   local new_member = name2ch("낙랑")
   if clan and new_member then
-      clan:join(new_member)
+      clan:join(me, new_member)  -- me invites new_member to the clan
       me:message("New member joined the clan")
   end
   ```
