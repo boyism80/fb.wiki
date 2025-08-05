@@ -80,6 +80,11 @@ This document describes functions available to character type objects.
 - [Spell Functions](#spell-functions)
   - [mkspell](#spell-functions-mkspell)
   - [rmspell](#spell-functions-rmspell)
+- [Quest Functions](#quest-functions)
+  - [quest](#quest-functions-quest)
+  - [start_quest](#quest-functions-start_quest)
+  - [remove_quest](#quest-functions-remove_quest)
+  - [can_start_quest](#quest-functions-can_start_quest)
 ## Basic Information Functions
 <a id="basic-information-functions-look"></a>
 ### look
@@ -2025,3 +2030,96 @@ Provides functionality to remove spells from the character's spell list.
   me:rmspell(learned_spells[selected+1])
   ```
 
+
+## Quest Functions
+<a id="quest-functions-quest"></a>
+### quest
+#### `quest(id:integer)`
+
+- **Description**:  
+  Returns the quest object for the specified quest ID.
+- **Parameters**:  
+  - `id:integer`: Quest ID
+- **Return Value**:  
+  - `fb.game.quest|nil`: Quest object if found, nil otherwise
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local quest = me:quest(1001)
+  if quest then
+      me:message("Quest found")
+  else
+      me:message("Quest not found")
+  end
+  ```
+
+---
+
+<a id="quest-functions-start_quest"></a>
+### start_quest
+#### `start_quest(id:integer)`
+
+- **Description**:  
+  Starts a quest with the specified ID.
+- **Parameters**:  
+  - `id:integer`: Quest ID to start
+- **Return Value**:  
+  - `fb.game.quest|boolean`: Quest object if successful, false otherwise
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local quest = me:start_quest(1001)
+  if quest then
+      me:message("Quest started successfully")
+  else
+      me:message("Failed to start quest")
+  end
+  ```
+
+---
+
+<a id="quest-functions-remove_quest"></a>
+### remove_quest
+#### `remove_quest(id:integer|quest:fb.game.quest)`
+
+- **Description**:  
+  Removes a quest by ID or quest object.
+- **Parameters**:  
+  - `id:integer`: Quest ID to remove, OR
+  - `quest:fb.game.quest`: Quest object to remove
+- **Return Value**:  
+  - `boolean`: true if successful, false otherwise
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  -- Remove by ID
+  local success = me:remove_quest(1001)
+  
+  -- Remove by quest object
+  local quest = me:quest(1001)
+  if quest then
+      local success = me:remove_quest(quest)
+  end
+  ```
+
+---
+
+<a id="quest-functions-can_start_quest"></a>
+### can_start_quest
+#### `can_start_quest(id:integer)`
+
+- **Description**:  
+  Checks if the character can start the specified quest.
+- **Parameters**:  
+  - `id:integer`: Quest ID to check
+- **Return Value**:  
+  - `boolean`: true if can start quest, false otherwise
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  if me:can_start_quest(1001) then
+      me:message("You can start this quest")
+  else
+      me:message("You cannot start this quest")
+  end
+  ```

@@ -49,6 +49,10 @@ This document describes functions available to various model type objects.
   - [look](#fb-model-achievement-look)
   - [color](#fb-model-achievement-color)
   - [text](#fb-model-achievement-text)
+- [fb.model.quest](#fb-model-quest)
+  - [step](#fb-model-quest-step)
+  - [progress](#fb-model-quest-progress)
+  - [reward](#fb-model-quest-reward)
 ## fb.model.spell
 <a id="fb-model-spell-type"></a>
 ### type
@@ -811,4 +815,72 @@ This document describes functions available to various model type objects.
   local achievement_model = me:achievement('첫번째업적'):model()
   local achievement_text = achievement_model:text()
   me:message("Achievement: " .. achievement_text)
+  ```
+
+## fb.model.quest
+<a id="fb-model-quest-step"></a>
+### step
+#### `step()`
+
+- **Description**:  
+  Returns the total number of steps in the quest.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `integer`: Total number of steps
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local quest = me:quest(1001)
+  if quest then
+      local model = quest:model()
+      local total_steps = model:step()
+      me:message("Total steps: " .. total_steps)
+  end
+  ```
+
+---
+
+<a id="fb-model-quest-progress"></a>
+### progress
+#### `progress()`
+
+- **Description**:  
+  Returns the target progress value for the current step.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `integer`: Target progress value
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local quest = me:quest(1001)
+  if quest then
+      local model = quest:model()
+      local target_progress = model:progress()
+      me:message("Target progress: " .. target_progress)
+  end
+  ```
+
+---
+
+<a id="fb-model-quest-reward"></a>
+### reward
+#### `reward()`
+
+- **Description**:  
+  Returns the reward information for the quest.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `string`: Reward information
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local quest = me:quest(1001)
+  if quest then
+      local model = quest:model()
+      local reward = model:reward()
+      me:message("Reward: " .. reward)
+  end
   ``` 

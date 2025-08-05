@@ -18,5 +18,6 @@ This document describes the built-in functions used in Lua scripts.
 * [door](builtin-door)
 * [clan](builtin-clan)
 * [clan-member](builtin-clan-member)
+* [quest](builtin-quest)
 * [lua](builtin-lua)
 * [thread](builtin-thread) 
