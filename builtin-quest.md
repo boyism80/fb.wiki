@@ -2,19 +2,19 @@
 
 This document describes functions available to quest type objects.
 
-- [model](mdc:#fb-game-quest::model)
-- [step](mdc:#fb-game-quest::step)
-- [progress](mdc:#fb-game-quest::progress)
-- [inc_progress](mdc:#fb-game-quest::inc_progress)
-- [inc_step](mdc:#fb-game-quest::inc_step)
-- [complete](mdc:#fb-game-quest::complete)
-- [completed](mdc:#fb-game-quest::completed)
-- [completed_progress](mdc:#fb-game-quest::completed_progress)
-- [completed_step](mdc:#fb-game-quest::completed_step)
+- [model](#model)
+- [step](#step)
+- [progress](#progress)
+- [inc_progress](#inc_progress)
+- [inc_step](#inc_step)
+- [complete](#complete)
+- [completed](#completed)
+- [completed_progress](#completed_progress)
+- [completed_step](#completed_step)
 
 ---
 
-<a id="fb-game-quest::model"></a>
+
 ### model
 #### `model()`
 
@@ -36,7 +36,7 @@ This document describes functions available to quest type objects.
 
 ---
 
-<a id="fb-game-quest::step"></a>
+
 ### step
 #### `step()`
 
@@ -58,7 +58,7 @@ This document describes functions available to quest type objects.
 
 ---
 
-<a id="fb-game-quest::progress"></a>
+
 ### progress
 #### `progress()`
 
@@ -80,7 +80,7 @@ This document describes functions available to quest type objects.
 
 ---
 
-<a id="fb-game-quest::inc_progress"></a>
+
 ### inc_progress
 #### `inc_progress(value:integer)`
 
@@ -104,7 +104,7 @@ This document describes functions available to quest type objects.
 
 ---
 
-<a id="fb-game-quest::inc_step"></a>
+
 ### inc_step
 #### `inc_step(value:integer)`
 
@@ -128,7 +128,7 @@ This document describes functions available to quest type objects.
 
 ---
 
-<a id="fb-game-quest::complete"></a>
+
 ### complete
 #### `complete()`
 
@@ -152,7 +152,7 @@ This document describes functions available to quest type objects.
 
 ---
 
-<a id="fb-game-quest::completed"></a>
+
 ### completed
 #### `completed()`
 
@@ -175,7 +175,7 @@ This document describes functions available to quest type objects.
 
 ---
 
-<a id="fb-game-quest::completed_progress"></a>
+
 ### completed_progress
 #### `completed_progress()`
 
@@ -198,7 +198,7 @@ This document describes functions available to quest type objects.
 
 ---
 
-<a id="fb-game-quest::completed_step"></a>
+
 ### completed_step
 #### `completed_step()`
 
