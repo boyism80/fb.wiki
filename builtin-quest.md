@@ -2,19 +2,20 @@
 
 This document describes functions available to quest type objects.
 
-- [model](#model)
-- [step](#step)
-- [progress](#progress)
-- [inc_progress](#inc_progress)
-- [inc_step](#inc_step)
-- [complete](#complete)
-- [completed](#completed)
-- [completed_progress](#completed_progress)
-- [completed_step](#completed_step)
+- [model](#fb-game-quest::model)
+- [step](#fb-game-quest::step)
+- [progress](#fb-game-quest::progress)
+- [param](#fb-game-quest::param)
+- [inc_progress](#fb-game-quest::inc_progress)
+- [inc_step](#fb-game-quest::inc_step)
+- [complete](#fb-game-quest::complete)
+- [completed](#fb-game-quest::completed)
+- [completed_progress](#fb-game-quest::completed_progress)
+- [completed_step](#fb-game-quest::completed_step)
 
 ---
 
-
+<a id="fb-game-quest::model"></a>
 ### model
 #### `model()`
 
@@ -30,22 +31,23 @@ This document describes functions available to quest type objects.
   local quest = me:quest(1001)
   if quest then
       local model = quest:model()
-      -- Access model properties
+      me:message("Quest model: " .. model:name())
   end
   ```
 
 ---
 
-
+<a id="fb-game-quest::step"></a>
 ### step
-#### `step()`
+Provides functionality to get or set the quest step.
 
+#### `step()`
 - **Description**:  
   Returns the current step number of the quest.
 - **Parameters**:  
   - None
 - **Return Value**:  
-  - `integer`: Current step number (1-based)
+  - `number`: Current step number (1-based)
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
@@ -56,18 +58,36 @@ This document describes functions available to quest type objects.
   end
   ```
 
+#### `step(value:number)`
+- **Description**:  
+  Sets the quest step to the specified value.
+- **Parameters**:  
+  - `value:number`: New step number to set
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local quest = me:quest(1001)
+  if quest then
+      quest:step(3)  -- Set quest to step 3
+      me:message("Quest step set to 3")
+  end
+  ```
+
 ---
 
-
+<a id="fb-game-quest::progress"></a>
 ### progress
-#### `progress()`
+Provides functionality to get or set the quest progress.
 
+#### `progress()`
 - **Description**:  
   Returns the current progress value of the quest.
 - **Parameters**:  
   - None
 - **Return Value**:  
-  - `integer`: Current progress value
+  - `number`: Current progress value
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
@@ -78,16 +98,73 @@ This document describes functions available to quest type objects.
   end
   ```
 
+#### `progress(value:number)`
+- **Description**:  
+  Sets the quest progress to the specified value.
+- **Parameters**:  
+  - `value:number`: New progress value to set
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local quest = me:quest(1001)
+  if quest then
+      quest:progress(50)  -- Set progress to 50
+      me:message("Quest progress set to 50")
+  end
+  ```
+
 ---
 
+<a id="fb-game-quest::param"></a>
+### param
+Provides functionality to get or set the quest parameter.
 
+#### `param()`
+- **Description**:  
+  Returns the current quest parameter string.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `string`: Current quest parameter
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local quest = me:quest(1001)
+  if quest then
+      local param = quest:param()
+      me:message("Quest parameter: " .. param)
+  end
+  ```
+
+#### `param(value:string)`
+- **Description**:  
+  Sets the quest parameter to the specified string.
+- **Parameters**:  
+  - `value:string`: New parameter string to set
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local quest = me:quest(1001)
+  if quest then
+      quest:param("custom_data")  -- Set parameter to "custom_data"
+      me:message("Quest parameter set")
+  end
+  ```
+
+---
+
+<a id="fb-game-quest::inc_progress"></a>
 ### inc_progress
-#### `inc_progress(value:integer)`
+#### `inc_progress([value:number])`
 
 - **Description**:  
   Increases the quest progress by the specified value.
 - **Parameters**:  
-  - `value:integer` (optional): Amount to increase progress (default: 1)
+  - `value:number` (optional): Amount to increase progress (default: 1)
 - **Return Value**:  
   - `boolean`: true if successful, false otherwise
 - **Example**:  
@@ -104,14 +181,14 @@ This document describes functions available to quest type objects.
 
 ---
 
-
+<a id="fb-game-quest::inc_step"></a>
 ### inc_step
-#### `inc_step(value:integer)`
+#### `inc_step([value:number])`
 
 - **Description**:  
   Increases the quest step by the specified value.
 - **Parameters**:  
-  - `value:integer` (optional): Amount to increase step (default: 1)
+  - `value:number` (optional): Amount to increase step (default: 1)
 - **Return Value**:  
   - `boolean`: true if successful, false otherwise
 - **Example**:  
@@ -128,7 +205,7 @@ This document describes functions available to quest type objects.
 
 ---
 
-
+<a id="fb-game-quest::complete"></a>
 ### complete
 #### `complete()`
 
@@ -152,7 +229,7 @@ This document describes functions available to quest type objects.
 
 ---
 
-
+<a id="fb-game-quest::completed"></a>
 ### completed
 #### `completed()`
 
@@ -175,7 +252,7 @@ This document describes functions available to quest type objects.
 
 ---
 
-
+<a id="fb-game-quest::completed_progress"></a>
 ### completed_progress
 #### `completed_progress()`
 
@@ -198,7 +275,7 @@ This document describes functions available to quest type objects.
 
 ---
 
-
+<a id="fb-game-quest::completed_step"></a>
 ### completed_step
 #### `completed_step()`
 
