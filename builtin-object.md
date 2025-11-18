@@ -90,13 +90,13 @@ This document describes functions available to object type objects (base class f
 - **Description**:  
   Plays a sound effect for the object.
 - **Parameters**:  
-  - `sound_type:SOUND`: Sound type to play (SOUND_* enum values)
+  - `sound_type:SOUND`: Sound type to play (e.g., `SOUND.PICKUP`, `SOUND.ATTACK`)
 - **Return Value**:  
   - None
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
-  me:sound(SOUND_PICKUP)
+  me:sound(SOUND.PICKUP)
   ```
 
 ---
@@ -204,7 +204,7 @@ Provides functionality to get or set the object's facing direction.
   Makes the object display a chat message.
 - **Parameters**:  
   - `message:string`: Message to display
-  - `[type:CHAT_TYPE]`: Chat type (default: CHAT_TYPE_NORMAL)
+  - `[type:CHAT_TYPE]`: Chat type (default: CHAT_TYPE.NORMAL)
   - `[decorate:boolean]`: Whether to decorate the message (default: true)
 - **Return Value**:  
   - None
@@ -212,7 +212,7 @@ Provides functionality to get or set the object's facing direction.
   ```lua
   -- This is a real usage example from game scripts
   npc:chat("Welcome to our shop!")
-  npc:chat("Important announcement", CHAT_TYPE_SHOUT)
+  npc:chat("Important announcement", CHAT_TYPE.SHOUT)
   ```
 
 ---
@@ -392,13 +392,13 @@ Provides functionality to get or set the object's map.
   Returns a table of nearby objects within the specified range and of the specified type.
 - **Parameters**:  
   - `[range:number]`: Search range
-  - `[object_type:OBJECT_TYPE]`: Object type filter (OBJECT_TYPE_* enum values)
+  - `[object_type:OBJECT_TYPE]`: Object type filter (e.g., `OBJECT_TYPE.CHARACTER`, `OBJECT_TYPE.ITEM`)
 - **Return Value**:  
   - `table`: Table containing nearby objects
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
-  for _, obj in pairs(me:nears(5, OBJECT_TYPE_CHARACTER)) do
+  for _, obj in pairs(me:nears(5, OBJECT_TYPE.CHARACTER)) do
       me:message("Nearby character: " .. obj:name())
   end
   ```
@@ -431,13 +431,13 @@ Provides functionality to get or set the object's map.
 - **Description**:  
   Checks if the object is of the specified type.
 - **Parameters**:  
-  - `object_type:OBJECT_TYPE`: Object type to check (OBJECT_TYPE_* enum values)
+  - `object_type:OBJECT_TYPE`: Object type to check (e.g., `OBJECT_TYPE.CHARACTER`, `OBJECT_TYPE.ITEM`)
 - **Return Value**:  
   - `boolean`: True if object is of the specified type, false otherwise
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
-  if me:is(OBJECT_TYPE_CHARACTER) then
+  if me:is(OBJECT_TYPE.CHARACTER) then
       me:message("This is a character")
   end
   ```

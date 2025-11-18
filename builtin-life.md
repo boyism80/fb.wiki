@@ -60,14 +60,14 @@ This document describes functions available to life type objects (characters, mo
   Sends a message to the life object. Only works for character objects.
 - **Parameters**:  
   - `text:string`: Message text to send
-  - `[type:MESSAGE_TYPE]`: Message type (default: MESSAGE_TYPE_STATE)
+  - `[type:MESSAGE_TYPE]`: Message type (default: MESSAGE_TYPE.STATE)
 - **Return Value**:  
   - None
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
   me:message("Hello world!")
-  me:message("Important message", MESSAGE_TYPE_NOTIFY)
+  me:message("Important message", MESSAGE_TYPE.NOTIFY)
   ```
 
 ---
@@ -215,16 +215,16 @@ Provides functionality to get or set the life object's MP.
   Makes the life object perform an action.
 - **Parameters**:  
   - `action:ACTION`: Action to perform
-  - `[duration:DURATION]`: Duration of the action (default: DURATION_SPELL)
+  - `[duration:DURATION]`: Duration of the action (default: DURATION.SPELL)
   - `[sound:number]`: Sound effect ID to play (default: 0)
 - **Return Value**:  
   - None
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
-  me:action(ACTION_PICKUP)  -- Default duration
-  me:action(ACTION_PICKUP, DURATION_PICKUP)  -- Custom duration
-  me:action(ACTION_PICKUP, DURATION_PICKUP, 1)  -- With sound effect
+  me:action(ACTION.PICKUP)  -- Default duration
+  me:action(ACTION.PICKUP, DURATION.PICKUP)  -- Custom duration
+  me:action(ACTION.PICKUP, DURATION.PICKUP, 1)  -- With sound effect
   ```
 
 ---
@@ -331,7 +331,7 @@ Provides functionality to get or set crowd control effects.
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
-  me:add_cc(CROWD_CONTROL_STUN)
+  me:add_cc(CROWD_CONTROL.STUN)
   ```
 
 ---
@@ -348,7 +348,7 @@ Provides functionality to get or set crowd control effects.
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
-  me:remove_cc(CROWD_CONTROL_STUN)
+  me:remove_cc(CROWD_CONTROL.STUN)
   ```
 
 ---
@@ -359,14 +359,14 @@ Provides functionality to get or set crowd control effects.
 - **Description**:  
   Performs a basic attack on the current target.
 - **Parameters**:  
-  - `[duration:DURATION]`: Attack duration type (default: DURATION_ATTACK)
+  - `[duration:DURATION]`: Attack duration type (default: DURATION.ATTACK)
 - **Return Value**:  
   - None
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
   me:attack()  -- Basic attack with default duration
-  me:attack(DURATION_ATTACK)  -- Explicit duration
+  me:attack(DURATION.ATTACK)  -- Explicit duration
   ```
 
 ---

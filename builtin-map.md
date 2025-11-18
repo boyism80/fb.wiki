@@ -96,18 +96,18 @@ This document describes functions available to map type objects.
 - **Description**:  
   Returns a table containing all objects on the map, optionally filtered by type.
 - **Parameters**:  
-  - `[type:OBJECT_TYPE]`: Optional. The type of objects to return (e.g., `OBJECT_TYPE_MOB`, `OBJECT_TYPE_ITEM`). If omitted, all objects are returned.
+  - `[type:OBJECT_TYPE]`: Optional. The type of objects to return (e.g., `OBJECT_TYPE.MOB`, `OBJECT_TYPE.ITEM`). If omitted, all objects are returned.
 - **Return Value**:  
   - `table`: A table of `fb.game.object` instances.
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
   -- Get all mobs on the current map
-  local mobs = me:map():objects(OBJECT_TYPE_MOB)
+  local mobs = me:map():objects(OBJECT_TYPE.MOB)
   me:message("Found " .. #mobs .. " mobs on the map.")
 
   -- Get all items on the map
-  local items = me:map():objects(OBJECT_TYPE_ITEM)
+  local items = me:map():objects(OBJECT_TYPE.ITEM)
   for _, item in ipairs(items) do
     me:message("Found item: " .. item:name())
   end
@@ -122,7 +122,7 @@ This document describes functions available to map type objects.
   Returns objects near the specified position on the map.
 - **Parameters**:  
   - `position:table`: Position table with {x, y} coordinates
-  - `[type:OBJECT_TYPE]`: Optional. The type of objects to return (e.g., `OBJECT_TYPE_CHARACTER`, `OBJECT_TYPE_MOB`). If omitted, all objects are returned.
+  - `[type:OBJECT_TYPE]`: Optional. The type of objects to return (e.g., `OBJECT_TYPE.CHARACTER`, `OBJECT_TYPE.MOB`). If omitted, all objects are returned.
 - **Return Value**:  
   - `table`: Table containing nearby objects
 - **Example**:  
@@ -135,7 +135,7 @@ This document describes functions available to map type objects.
   end
   
   -- Get only characters near position
-  local nearby_chars = map:nears(position, OBJECT_TYPE_CHARACTER)
+  local nearby_chars = map:nears(position, OBJECT_TYPE.CHARACTER)
   ```
 
 ---
@@ -266,7 +266,7 @@ This document describes functions available to map type objects.
 - **Parameters**:  
   - `x:number`: X coordinate
   - `y:number`: Y coordinate
-  - `[object_type:OBJECT_TYPE]`: Object type filter (default: OBJECT_TYPE_UNKNOWN)
+  - `[object_type:OBJECT_TYPE]`: Object type filter (default: OBJECT_TYPE.UNKNOWN)
 - **Return Value**:  
   - `fb.game.object|nil`: Object at the position or nil if none found
 - **Example**:  
@@ -278,7 +278,7 @@ This document describes functions available to map type objects.
   end
   
   -- Get only character at specific position
-  local character = map:at(15, 25, OBJECT_TYPE_CHARACTER)
+  local character = map:at(15, 25, OBJECT_TYPE.CHARACTER)
   if character then
       me:message("Character found: " .. character:name())
   end

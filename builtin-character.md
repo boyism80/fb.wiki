@@ -160,14 +160,14 @@ Provides functionality to get or set the character's gender.
 - **Parameters**:  
   - None
 - **Return Value**:  
-  - `number`: Gender value (SEX_MAN = 0, SEX_WOMAN = 1)
+  - `number`: Gender value (SEX.MAN = 0, SEX.WOMAN = 1)
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
-  if me:sex() == SEX_MAN then
-      me:sex(SEX_WOMAN)
+  if me:sex() == SEX.MAN then
+      me:sex(SEX.WOMAN)
   else
-      me:sex(SEX_MAN)
+      me:sex(SEX.MAN)
   end
   ```
 
@@ -175,16 +175,16 @@ Provides functionality to get or set the character's gender.
 - **Description**:  
   Sets the character's gender to the specified value.
 - **Parameters**:  
-  - `value:number`: Gender value (SEX_MAN = 0, SEX_WOMAN = 1)
+  - `value:number`: Gender value (SEX.MAN = 0, SEX.WOMAN = 1)
 - **Return Value**:  
   - None
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
-  if me:sex() == SEX_MAN then
-      me:sex(SEX_WOMAN)
+  if me:sex() == SEX.MAN then
+      me:sex(SEX.WOMAN)
   else
-      me:sex(SEX_MAN)
+      me:sex(SEX.MAN)
   end
   ```
 
@@ -419,8 +419,8 @@ Provides functionality to get or set the character's base HP.
   local value = table.unpack(args)
   me:base_hp(tonumber(value))
   me:hp(me:maxhp())
-  if me:state() == STATE_GHOST then
-      me:state(STATE_NORMAL)
+  if me:state() == STATE.GHOST then
+      me:state(STATE.NORMAL)
   end
   ```
 
@@ -775,7 +775,7 @@ Provides functionality to remove items from the character's inventory using diff
 - **Parameters**:  
   - `target`: Can be item object, model object, slot index, or item name
   - `[count:number]`: Number of items to remove (default: 1)
-  - `[delete_type:ITEM_DELETE_TYPE]`: Deletion type (ITEM_DELETE_TYPE_REMOVED, ITEM_DELETE_TYPE_REDUCE, default: ITEM_DELETE_TYPE_REMOVED)
+  - `[delete_type:ITEM_DELETE_TYPE]`: Deletion type (ITEM_DELETE_TYPE.REMOVED, ITEM_DELETE_TYPE.REDUCE, default: ITEM_DELETE_TYPE.REMOVED)
 - **Return Value**:  
   - None
 - **Example**:  
@@ -783,7 +783,7 @@ Provides functionality to remove items from the character's inventory using diff
   -- This is a real usage example from game scripts
   me:rmitem(4)  -- Remove item from slot 4
   me:rmitem("목도", 2)  -- Remove 2 "목도" items
-  me:rmitem(0, 3, ITEM_DELETE_TYPE_REDUCE)  -- Remove 3 items from slot 0 with reduce type
+  me:rmitem(0, 3, ITEM_DELETE_TYPE.REDUCE)  -- Remove 3 items from slot 0 with reduce type
   ```
 
 ---
@@ -914,13 +914,13 @@ Provides functionality to get or set the character's state.
 - **Description**:  
   Sets the character's state to the specified value.
 - **Parameters**:  
-  - `value:STATE`: State to set (STATE_NORMAL, STATE_GHOST, STATE_TRANSLUCENCY, STATE_RIDING, STATE_DISGUISE, STATE_HALF_CLOACK, STATE_CLOACK)
+  - `value:STATE`: State to set (STATE.NORMAL, STATE.GHOST, STATE.TRANSLUCENCY, STATE.RIDING, STATE.DISGUISE, STATE.HALF_CLOACK, STATE.CLOACK)
 - **Return Value**:  
   - None
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
-  me:state(STATE_TRANSLUCENCY)
+  me:state(STATE.TRANSLUCENCY)
   me:message("Changed state to translucency")
   ```
 
@@ -945,14 +945,14 @@ Validates the character's state against allowed states. Supports both table and 
 - **Description**:  
   Validates the character's state against a table of allowed states. Throws an exception if the character's current state is not in the allowed states list.
 - **Parameters**:  
-  - `states:table`: Table of allowed STATE values (e.g., {STATE_NORMAL, STATE_GHOST})
+  - `states:table`: Table of allowed STATE values (e.g., {STATE.NORMAL, STATE.GHOST})
 - **Return Value**:  
   - `nil`: Success when states are validated
   - `string`: Error message if validation fails
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
-  local error = me:assert({STATE_NORMAL, STATE_GHOST})
+  local error = me:assert({STATE.NORMAL, STATE.GHOST})
   if error then
       me:message("State validation failed: " .. error)
       return
@@ -963,14 +963,14 @@ Validates the character's state against allowed states. Supports both table and 
 - **Description**:  
   Alternative syntax that validates the character's state against multiple states passed as individual arguments. Functionally identical to the table version.
 - **Parameters**:  
-  - `state1, state2, ...`: Multiple individual STATE values (STATE_GHOST, STATE_RIDING, etc.)
+  - `state1, state2, ...`: Multiple individual STATE values (STATE.GHOST, STATE.RIDING, etc.)
 - **Return Value**:  
   - `nil`: Success when states are validated
   - `string`: Error message if validation fails
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
-  local error = me:assert(STATE_NORMAL, STATE_GHOST)
+  local error = me:assert(STATE.NORMAL, STATE.GHOST)
   if error then
       me:message("State validation failed: " .. error)
       return
@@ -1057,7 +1057,7 @@ When called on an object (self) without arguments, returns the character's class
 - **Example**:
   ```lua
   -- This is a real usage example from game scripts
-  if me:class() ~= CLASS_NONE then
+  if me:class() ~= CLASS.NONE then
       me:dialog(npc, '이미 직업이 있지 않느냐? 한번 선택한 직업은 바꿀 수 없느니라.')
       return
   end
@@ -1067,7 +1067,7 @@ When called on an object (self) without arguments, returns the character's class
 - **Description**:  
   When `value:CLASS` is passed, sets the character's class to that value
 - **Parameters**:
-  - **`value:CLASS`**: Class to set (`CLASS_WARRIOR(1)`, `CLASS_MAGE(3)`, etc.)
+  - **`value:CLASS`**: Class to set (`CLASS.WARRIOR(1)`, `CLASS.MAGE(3)`, etc.)
 - **Return Value**: None
 - **Example**:
   ```lua
@@ -1836,7 +1836,7 @@ Provides functionality to get or set the character's nation.
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
-  local items = map:belows(x, y, OBJECT_TYPE_ITEM)
+  local items = map:belows(x, y, OBJECT_TYPE.ITEM)
   me:gain(table.unpack(items))
   ```
 

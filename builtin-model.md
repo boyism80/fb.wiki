@@ -63,7 +63,7 @@ This document describes functions available to various model type objects.
 - **Parameters**:  
   - None
 - **Return Value**:  
-  - `SPELL_TYPE`: Spell type value (SPELL_TYPE_* enum values)
+  - `SPELL_TYPE`: Spell category (e.g., `SPELL_TYPE.INPUT`, `SPELL_TYPE.TARGET`)
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
@@ -728,13 +728,13 @@ This document describes functions available to various model type objects.
 - **Parameters**:  
   - None
 - **Return Value**:  
-  - `WEAPON_TYPE`: Weapon type value (WEAPON_TYPE_* enum values)
+  - `WEAPON_TYPE`: Weapon category (e.g., `WEAPON_TYPE.NORMAL`, `WEAPON_TYPE.BOW`)
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
   local weapon_model = me:weapon():model()
   local weapon_type = weapon_model:type()
-  local is_bow = (weapon_type == WEAPON_TYPE_BOW)
+  local is_bow = (weapon_type == WEAPON_TYPE.BOW)
   me:message("Is bow: " .. tostring(is_bow))
   ```
 

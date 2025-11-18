@@ -84,7 +84,7 @@ This document describes functions available to group type objects.
   Sends a message to all members of the group.
 - **Parameters**:  
   - `text:string`:  Message text to send
-  - `type:number`:  Message type (MESSAGE_TYPE enum, default: MESSAGE_TYPE_STATE)
+  - `type:number`:  Message type (MESSAGE_TYPE enum, default: MESSAGE_TYPE.STATE)
 - **Return Value**:  
   - `nil|string`:  nil on success, error message on failure
 - **Example**:  
@@ -93,7 +93,7 @@ This document describes functions available to group type objects.
   local group = me:group()
   if group then
       group:message("Hello, group members!")
-      group:message("Important announcement!", MESSAGE_TYPE_ALERT)
+      group:message("Important announcement!", MESSAGE_TYPE.ALERT)
   end
   ```
 
