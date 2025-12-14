@@ -3,7 +3,7 @@
 This document describes functions available to object type objects (base class for all game objects).
 
 - [model](#model)
-- [id](#id)
+- [oid](#oid)
 - [name](#name)
 - [sound](#sound)
 - [position](#position)
@@ -48,8 +48,8 @@ This document describes functions available to object type objects (base class f
 
 ---
 
-### id
-#### `id()`
+### oid
+#### `oid()`
 
 - **Description**:  
   Returns the unique sequence ID of the object.
@@ -60,7 +60,7 @@ This document describes functions available to object type objects (base class f
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
-  local obj_id = me:id()
+  local obj_id = me:oid()
   me:message("Object ID: " .. obj_id)
   ```
 
