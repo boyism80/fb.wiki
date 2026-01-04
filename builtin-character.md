@@ -5,7 +5,7 @@ This document describes functions available to character type objects.
 - [Basic Information Functions](#basic-information-functions)
   - [look](#basic-information-functions-look)
   - [color](#basic-information-functions-color)
-  - [sex](#basic-information-functions-sex)
+  - [gender](#basic-information-functions-gender)
   - [money](#basic-information-functions-money)
   - [birthday](#basic-information-functions-birthday)
   - [active](#basic-information-functions-active)
@@ -150,41 +150,41 @@ Provides functionality to get or set the character's color.
 
 ---
 
-<a id="basic-information-functions-sex"></a>
-### sex
+<a id="basic-information-functions-gender"></a>
+### gender
 Provides functionality to get or set the character's gender.
 
-#### `sex()`
+#### `gender()`
 - **Description**:  
   Returns the character's current gender.
 - **Parameters**:  
   - None
 - **Return Value**:  
-  - `number`: Gender value (SEX.MAN = 0, SEX.WOMAN = 1)
+  - `number`: Gender value (GENDER.MAN = 0, GENDER.WOMAN = 1)
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
-  if me:sex() == SEX.MAN then
-      me:sex(SEX.WOMAN)
+  if me:gender() == GENDER.MAN then
+      me:gender(GENDER.WOMAN)
   else
-      me:sex(SEX.MAN)
+      me:gender(GENDER.MAN)
   end
   ```
 
-#### `sex(value:number)`
+#### `gender(value:number)`
 - **Description**:  
   Sets the character's gender to the specified value.
 - **Parameters**:  
-  - `value:number`: Gender value (SEX.MAN = 0, SEX.WOMAN = 1)
+  - `value:number`: Gender value (GENDER.MAN = 0, GENDER.WOMAN = 1)
 - **Return Value**:  
   - None
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
-  if me:sex() == SEX.MAN then
-      me:sex(SEX.WOMAN)
+  if me:gender() == GENDER.MAN then
+      me:gender(GENDER.WOMAN)
   else
-      me:sex(SEX.MAN)
+      me:gender(GENDER.MAN)
   end
   ```
 
@@ -1669,7 +1669,7 @@ Provides functionality to grant achievements to the character.
   - `message:string`: Dialog message to display
   - `items:table`: Array of strings representing list items
   - `[button_prev:boolean]`: Whether to show previous button (default: false)
-  - `[preset:table]`: Character appearance preset with keys: sex, state, face, hair_color, weapon, weapon_color, armor, armor_color, shield, shield_color
+  - `[preset:table]`: Character appearance preset with keys: gender, state, face, hair_color, weapon, weapon_color, armor, armor_color, shield, shield_color
 - **Return Value**: Selected item index (1-based) or nil if cancelled
 - **Example**:  
   ```lua
