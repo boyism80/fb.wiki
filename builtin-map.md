@@ -242,19 +242,36 @@ This document describes functions available to map type objects.
 ---
 
 ### tile
-#### `tile(position)`
+Provides functionality to get or set tile information at a specified position.
 
+#### `tile(position)`
 - **Description**:  
-  Returns the tile information at the specified position.
+  Returns detailed tile information at the specified position.
 - **Parameters**:  
   - `position`: Position to check (table {x, y} or x, y coordinates)
 - **Return Value**:  
-  - `number`: Tile type/ID
+  - `number, number, boolean`: Tile ID, object ID, and blocked status
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
-  local tile_type = current_map:tile({100, 100})
-  me:message("Tile type: " .. tile_type)
+  local tile_id, object_id, is_blocked = current_map:tile({100, 100})
+  me:message("Tile ID: " .. tile_id .. ", Object: " .. object_id .. ", Blocked: " .. tostring(is_blocked))
+  ```
+
+#### `tile(position, tile_id:number, object_id:number, blocked:boolean)`
+- **Description**:  
+  Sets the tile information at the specified position and updates nearby characters.
+- **Parameters**:  
+  - `position`: Position to set (table {x, y} or x, y coordinates)
+  - `tile_id:number`: Tile ID to set
+  - `object_id:number`: Object ID to set
+  - `blocked:boolean`: Whether the tile is blocked
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  current_map:tile({100, 100}, 10, 0, false)  -- Set tile, no object, not blocked
   ```
 
 ---

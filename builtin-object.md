@@ -148,12 +148,12 @@ Provides functionality to get or set the object's position.
 ---
 
 ### front_position
-#### `front_position()`
+#### `front_position([step:number])`
 
 - **Description**:  
-  Returns the position in front of the object based on its current direction.
+  Returns the position in front of the object based on its current direction. Optionally specify how many steps forward.
 - **Parameters**:  
-  - None
+  - `step:number`: Number of steps forward (default: 1)
 - **Return Value**:  
   - `number, number`: X and Y coordinates of front position
 - **Example**:  
@@ -161,6 +161,9 @@ Provides functionality to get or set the object's position.
   -- This is a real usage example from game scripts
   local front_x, front_y = me:front_position()
   me:message("Front position: " .. front_x .. ", " .. front_y)
+  
+  -- Get position 2 steps ahead
+  local far_x, far_y = me:front_position(2)
   ```
 
 ---

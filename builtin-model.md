@@ -161,37 +161,47 @@ This document describes functions available to various model type objects.
 #### `root()`
 
 - **Description**:  
-  Returns the root position of the map.
+  Returns the root map model of this map. The root map represents the parent or main map reference.
 - **Parameters**:  
   - None
 - **Return Value**:  
-  - `table`: Root position coordinates
+  - `fb.model.map|nil`: Root map model or nil if no root map is set
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
   local map_model = me:map():model()
-  local root_pos = map_model:root()
-  me:message("Root position: " .. root_pos.x .. ", " .. root_pos.y)
+  local root_map = map_model:root()
+  if root_map then
+      me:message("Root map: " .. root_map:name())
+  end
   ```
 
 ---
 
 <a id="fb-model-map-cardinal"></a>
 ### cardinal
-#### `cardinal()`
+#### `cardinal(direction:CARDINAL_DIRECTION)`
 
 - **Description**:  
-  Returns the cardinal direction information of the map.
+  Returns the map connection information for a given cardinal direction. The result contains the target map and position/boundary information.
 - **Parameters**:  
-  - None
+  - `direction:CARDINAL_DIRECTION`: Cardinal direction (NORTH, SOUTH, EAST, WEST)
 - **Return Value**:  
-  - `number`: Cardinal direction value
+  - `table|nil`: Table with format `{[1]=map_model, [2]=x, [3]=y, [4]=right, [5]=bottom}` or nil if no connection in that direction
+    - `[1]`: Target map model (fb.model.map)
+    - `[2]`: X coordinate
+    - `[3]`: Y coordinate  
+    - `[4]`: Right boundary
+    - `[5]`: Bottom boundary
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
   local map_model = me:map():model()
-  local cardinal = map_model:cardinal()
-  me:message("Cardinal: " .. cardinal)
+  local north_info = map_model:cardinal(CARDINAL_DIRECTION.NORTH)
+  if north_info then
+      me:message("North map: " .. north_info[1]:name())
+      me:message("Position: " .. north_info[2] .. ", " .. north_info[3])
+  end
   ```
 
 ---
@@ -201,17 +211,21 @@ This document describes functions available to various model type objects.
 #### `revive()`
 
 - **Description**:  
-  Returns the revive position for the map.
+  Returns the revive map information for this map. Maps directions to map models where players will revive.
 - **Parameters**:  
   - None
 - **Return Value**:  
-  - `table`: Revive position coordinates
+  - `table|nil`: Table mapping direction values to map models `{[direction]=map_model, ...}` or nil if no revive maps configured
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
   local map_model = me:map():model()
-  local revive_pos = map_model:revive()
-  me:message("Revive position: " .. revive_pos.x .. ", " .. revive_pos.y)
+  local revive_maps = map_model:revive()
+  if revive_maps then
+      for direction, map in pairs(revive_maps) do
+          me:message("Revive direction " .. direction .. ": " .. map:name())
+      end
+  end
   ```
 
 ---
