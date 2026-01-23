@@ -6,7 +6,7 @@ This document describes functions available to group type objects.
 - [members](#members)
 - [nears](#nears)
 - [message](#message)
-- [kick](#kick)
+- [toggle](#toggle)
 
 ---
 
@@ -99,22 +99,26 @@ This document describes functions available to group type objects.
 
 ---
 
-### kick
-#### `kick(kicker_name:string, target_name:string)`
+### toggle
+#### `toggle(actor:fb.game.character, target_name:string)`
 
 - **Description**:  
-  Forces the target member to leave the group by the group master. Only the group master can kick members.
+  Toggles group membership for the target character. If the target is in the group, they will be removed; if not in the group, they will be added. Only the group master can toggle membership.
 - **Parameters**:  
-  - `kicker_name:string`:  Name of the character performing the kick (must be group master)
-  - `target_name:string`:  Name of the member to kick
+  - `actor:fb.game.character`:  Character performing the action (must be group master)
+  - `target_name:string`:  Name of the character to add/remove
 - **Return Value**:  
-  - None
+  - `nil|string`:  nil on success, error message on failure
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
   local group = me:group()
   if group then
-      group:kick("운영자", "낙랑")  -- Kick "낙랑" by "운영자" (group master)
-      me:message("Member kicked from group")
+      local result = group:toggle(me, "낙랑")
+      if result then
+          me:message("Error: " .. result)
+      else
+          me:message("Group membership toggled for 낙랑")
+      end
   end
   ```

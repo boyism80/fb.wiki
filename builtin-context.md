@@ -2,24 +2,73 @@
 
 This document describes global context functions available in the game environment.
 
-- [seed](#seed)
-- [sleep](#sleep)
-- [name2mob](#name2mob)
-- [name2spell](#name2spell)
-- [name2npc](#name2npc)
-- [name2map](#name2map)
-- [name2ch](#name2ch)
-- [name2item](#name2item)
-- [pursuit_sell](#pursuit_sell)
-- [pursuit_buy](#pursuit_buy)
-- [sell](#sell)
-- [buy](#buy)
-- [spell2model](#spell2model)
-- [item2model](#item2model)
-- [mob2model](#mob2model)
-- [npc2model](#npc2model)
-- [map2model](#map2model)
-- [broadcast](#broadcast)
+- [Utility Functions](#utility-functions)
+  - [log](#log)
+  - [seed](#seed)
+  - [sleep](#sleep)
+  - [baram_time](#baram_time)
+- [Lookup Functions by Name](#lookup-functions-by-name)
+  - [name2mob](#name2mob)
+  - [name2spell](#name2spell)
+  - [name2npc](#name2npc)
+  - [name2map](#name2map)
+  - [name2ch](#name2ch)
+  - [name2item](#name2item)
+- [Lookup Functions by ID](#lookup-functions-by-id)
+  - [id2mob](#id2mob)
+  - [id2spell](#id2spell)
+  - [id2npc](#id2npc)
+  - [id2map](#id2map)
+  - [id2ch](#id2ch)
+  - [id2item](#id2item)
+- [Pursuit/Commerce Functions](#pursuit-commerce-functions)
+  - [pursuit_sell](#pursuit_sell)
+  - [pursuit_sell_price](#pursuit_sell_price)
+  - [pursuit_sell_name](#pursuit_sell_name)
+  - [pursuit_buy](#pursuit_buy)
+- [Server Management](#server-management)
+  - [broadcast](#broadcast)
+  - [timer](#timer)
+  - [weather](#weather)
+  - [bright](#bright)
+  - [save](#save)
+  - [maps](#maps)
+  - [mknpc](#mknpc)
+  - [shutdown](#shutdown)
+- [Admin Functions](#admin-functions)
+  - [ban](#ban)
+  - [unban](#unban)
+- [Korean Language Support](#korean-language-support)
+  - [name_with](#name_with)
+  - [assert_korean](#assert_korean)
+  - [CP949](#cp949)
+- [Development Functions](#development-functions)
+  - [debug](#debug)
+  - [assert_alive](#assert_alive)
+  - [regex](#regex)
+- [Class Conversion](#class-conversion)
+  - [name2class](#name2class)
+  - [class2name](#class2name)
+
+---
+
+## Utility Functions
+
+### log
+#### `log(message:string)`
+
+- **Description**:  
+  Logs a message to the server log for debugging and monitoring purposes.
+- **Parameters**:  
+  - `message:string`: Message to log
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  log("Player entered special area")
+  log("Quest completed: " .. quest_name)
+  ```
 
 ---
 
@@ -57,6 +106,26 @@ This document describes global context functions available in the game environme
   ```
 
 ---
+
+### baram_time
+#### `baram_time()`
+
+- **Description**:  
+  Returns the current game time in "Baram" (wind) time format.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `string`: Current game time string
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local current_time = baram_time()
+  me:message("Current time: " .. current_time)
+  ```
+
+---
+
+## Lookup Functions by Name
 
 ### name2mob
 #### `name2mob(name:string)`
@@ -122,11 +191,11 @@ This document describes global context functions available in the game environme
 #### `name2map(name:string)`
 
 - **Description**:  
-  Gets a map object by name.
+  Gets a map model by name.
 - **Parameters**:  
   - `name:string`:  Name of the map
 - **Return Value**:  
-  - `fb.game.map|nil`:  Map object or nil if not found
+  - `fb.model.map|nil`:  Map model object or nil if not found
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
@@ -178,6 +247,130 @@ This document describes global context functions available in the game environme
 
 ---
 
+## Lookup Functions by ID
+
+### id2mob
+#### `id2mob(id:number)`
+
+- **Description**:  
+  Gets a mob model by its unique ID.
+- **Parameters**:  
+  - `id:number`: Mob model ID
+- **Return Value**:  
+  - `fb.model.mob|nil`: Mob model object or nil if not found
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local mob_model = id2mob(1001)
+  if mob_model then
+      me:message("Found mob: " .. mob_model:name())
+  end
+  ```
+
+---
+
+### id2spell
+#### `id2spell(id:number)`
+
+- **Description**:  
+  Gets a spell model by its unique ID.
+- **Parameters**:  
+  - `id:number`: Spell model ID
+- **Return Value**:  
+  - `fb.model.spell|nil`: Spell model object or nil if not found
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local spell_model = id2spell(2001)
+  if spell_model then
+      me:message("Found spell: " .. spell_model:name())
+  end
+  ```
+
+---
+
+### id2npc
+#### `id2npc(id:number)`
+
+- **Description**:  
+  Gets an NPC model by its unique ID.
+- **Parameters**:  
+  - `id:number`: NPC model ID
+- **Return Value**:  
+  - `fb.model.npc|nil`: NPC model object or nil if not found
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local npc_model = id2npc(3001)
+  if npc_model then
+      me:message("Found NPC: " .. npc_model:name())
+  end
+  ```
+
+---
+
+### id2map
+#### `id2map(id:number)`
+
+- **Description**:  
+  Gets a map model by its unique ID.
+- **Parameters**:  
+  - `id:number`: Map model ID
+- **Return Value**:  
+  - `fb.model.map|nil`: Map model object or nil if not found
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local map_model = id2map(4001)
+  if map_model then
+      me:message("Found map: " .. map_model:name())
+  end
+  ```
+
+---
+
+### id2ch
+#### `id2ch(id:number)`
+
+- **Description**:  
+  Gets a character object by its unique ID.
+- **Parameters**:  
+  - `id:number`: Character unique ID
+- **Return Value**:  
+  - `fb.game.character|nil`: Character object or nil if not found
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local char = id2ch(10001)
+  if char then
+      me:message("Found character: " .. char:name())
+  end
+  ```
+
+---
+
+### id2item
+#### `id2item(id:number)`
+
+- **Description**:  
+  Gets an item model by its unique ID.
+- **Parameters**:  
+  - `id:number`: Item model ID
+- **Return Value**:  
+  - `fb.model.item|nil`: Item model object or nil if not found
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local item_model = id2item(5001)
+  if item_model then
+      me:message("Found item: " .. item_model:name())
+  end
+  ```
+
+---
+
+## Pursuit/Commerce Functions
+
 ### pursuit_sell
 #### `pursuit_sell(pursuit_id:number)`
 
@@ -216,145 +409,48 @@ This document describes global context functions available in the game environme
 
 ---
 
-### sell
-#### `sell(item_name:string)`
+### pursuit_sell_price
+#### `pursuit_sell_price(pursuit_id:number, item_name:string)`
 
 - **Description**:  
-  Gets selling information for a specific item.
+  Gets the selling price of a specific item for a pursuit/profession.
 - **Parameters**:  
-  - `item_name:string`:  Name of the item
+  - `pursuit_id:number`: Pursuit/profession ID
+  - `item_name:string`: Name of the item
 - **Return Value**:  
-  - `table|nil`:  Selling information or nil if not sellable
+  - `number|nil`: Selling price or nil if not found
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
-  local sell_info = sell("도토리")
-  if sell_info then
-      me:message("Sell price: " .. sell_info.price)
+  local price = pursuit_sell_price(npc:model():sell(), "도토리")
+  if price then
+      me:message("Sell price: " .. price)
   end
   ```
 
 ---
 
-### buy
-#### `buy(item_name:string)`
+### pursuit_sell_name
+#### `pursuit_sell_name(pursuit_id:number)`
 
 - **Description**:  
-  Gets buying information for a specific item.
+  Gets the group name for a pursuit/profession selling category.
 - **Parameters**:  
-  - `item_name:string`:  Name of the item
+  - `pursuit_id:number`: Pursuit/profession ID
 - **Return Value**:  
-  - `table|nil`:  Buying information or nil if not buyable
+  - `string|nil`: Group name or nil if not found
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
-  local buy_info = buy("도토리")
-  if buy_info then
-      me:message("Buy price: " .. buy_info.price)
+  local group_name = pursuit_sell_name(npc:model():sell())
+  if group_name then
+      me:message("Selling group: " .. group_name)
   end
   ```
 
 ---
 
-### spell2model
-#### `spell2model(spell_name:string)`
-
-- **Description**:  
-  Converts a spell name to its model object (alias for name2spell).
-- **Parameters**:  
-  - `spell_name:string`:  Name of the spell
-- **Return Value**:  
-  - `fb.model.spell|nil`:  Spell model object or nil if not found
-- **Example**:  
-  ```lua
-  -- This is a real usage example from game scripts
-  local spell_model = spell2model("비영사천문")
-  if spell_model then
-      me:message("Spell model: " .. spell_model:name())
-  end
-  ```
-
----
-
-### item2model
-#### `item2model(item_name:string)`
-
-- **Description**:  
-  Converts an item name to its model object (alias for name2item).
-- **Parameters**:  
-  - `item_name:string`:  Name of the item
-- **Return Value**:  
-  - `fb.model.item|nil`:  Item model object or nil if not found
-- **Example**:  
-  ```lua
-  -- This is a real usage example from game scripts
-  local item_model = item2model("도토리")
-  if item_model then
-      me:message("Item model: " .. item_model:name())
-  end
-  ```
-
----
-
-### mob2model
-#### `mob2model(mob_name:string)`
-
-- **Description**:  
-  Converts a mob name to its model object (alias for name2mob).
-- **Parameters**:  
-  - `mob_name:string`:  Name of the mob
-- **Return Value**:  
-  - `fb.model.mob|nil`:  Mob model object or nil if not found
-- **Example**:  
-  ```lua
-  -- This is a real usage example from game scripts
-  local mob_model = mob2model("다람쥐")
-  if mob_model then
-      me:message("Mob model: " .. mob_model:name())
-  end
-  ```
-
----
-
-### npc2model
-#### `npc2model(npc_name:string)`
-
-- **Description**:  
-  Converts an NPC name to its model object (alias for name2npc).
-- **Parameters**:  
-  - `npc_name:string`:  Name of the NPC
-- **Return Value**:  
-  - `fb.model.npc|nil`:  NPC model object or nil if not found
-- **Example**:  
-  ```lua
-  -- This is a real usage example from game scripts
-  local npc_model = npc2model("낙랑")
-  if npc_model then
-      me:message("NPC model: " .. npc_model:name())
-  end
-  ```
-
----
-
-### map2model
-#### `map2model(map_name:string)`
-
-- **Description**:  
-  Converts a map name to its model object.
-- **Parameters**:  
-  - `map_name:string`:  Name of the map
-- **Return Value**:  
-  - `fb.model.map|nil`:  Map model object or nil if not found
-- **Example**:  
-  ```lua
-  -- This is a real usage example from game scripts
-  local map_model = map2model("국내성")
-  if map_model then
-      me:message("Map model: " .. map_model:name())
-  end
-  ```
-
----
+## Server Management
 
 ### broadcast
 #### `broadcast(message:string[, message_type:MESSAGE_TYPE][, broadcast_type:BROADCAST_TYPE])`
@@ -373,4 +469,351 @@ This document describes global context functions available in the game environme
   broadcast("서버 점검이 시작됩니다")  -- Default message type and broadcast type
   broadcast("중요한 공지사항", MESSAGE_TYPE.NOTIFY)  -- With specific message type
   broadcast("전체 공지", MESSAGE_TYPE.WORLD, BROADCAST_TYPE.WORLD)  -- With specific types
+  ```
+
+---
+
+### timer
+#### `timer(value:number, decrease:boolean)`
+
+- **Description**:  
+  Sets a timer for all characters in the server.
+- **Parameters**:  
+  - `value:number`: Timer value in seconds
+  - `decrease:boolean`: If true, timer counts down; if false, counts up
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  timer(300, true)  -- 5 minute countdown
+  ```
+
+---
+
+### weather
+#### `weather(weather_type:number)`
+
+- **Description**:  
+  Sets the weather for all characters in the server.
+- **Parameters**:  
+  - `weather_type:number`: Weather type value (WEATHER_TYPE enum)
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  weather(1)  -- Set weather
+  ```
+
+---
+
+### bright
+#### `bright(brightness:number)`
+
+- **Description**:  
+  Sets the brightness level for all characters in the server.
+- **Parameters**:  
+  - `brightness:number`: Brightness level (0-255)
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  bright(128)  -- Set medium brightness
+  ```
+
+---
+
+### save
+#### `save()`
+
+- **Description**:  
+  Triggers a save of all game data to the database.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  save()  -- Save all game data
+  ```
+
+---
+
+### maps
+#### `maps()`
+
+- **Description**:  
+  Returns a table containing all active map objects in the server.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `table`: Table of fb.game.map objects
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local all_maps = maps()
+  for _, map in pairs(all_maps) do
+      me:message("Map: " .. map:model():name())
+  end
+  ```
+
+---
+
+### mknpc
+#### `mknpc(npc_name:string, map, position[, direction:DIRECTION])`
+
+- **Description**:  
+  Dynamically creates an NPC at the specified location.
+- **Parameters**:  
+  - `npc_name:string`: Name of the NPC model
+  - `map`: Map object (fb.game.map), model (fb.model.map), or map name (string)
+  - `position`: Position table {x, y} or x coordinate (number)
+  - `[y:number]`: Y coordinate if x was provided as number
+  - `[direction:DIRECTION]`: Direction the NPC faces (default: DIRECTION.BOTTOM)
+- **Return Value**:  
+  - `fb.game.npc|nil`: Created NPC object or nil on failure
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local npc = mknpc("낙랑", me:map(), {100, 100})
+  if npc then
+      me:message("NPC created: " .. npc:name())
+  end
+  ```
+
+---
+
+### shutdown
+#### `shutdown()`
+
+- **Description**:  
+  Initiates a server shutdown sequence.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  broadcast("서버가 5분 후 종료됩니다")
+  sleep(300000)
+  shutdown()
+  ```
+
+---
+
+## Admin Functions
+
+### ban
+#### `ban(actor:fb.game.character, player_name:string, reason:string[, days:number])`
+
+- **Description**:  
+  Bans a player from the server.
+- **Parameters**:  
+  - `actor:fb.game.character`: Character performing the ban (admin)
+  - `player_name:string`: Name of the player to ban
+  - `reason:string`: Reason for the ban
+  - `[days:number]`: Number of days to ban (nil for permanent)
+- **Return Value**:  
+  - `boolean`: True on success, false on failure
+  - `string`: Error message if failed
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local success, error = ban(me, "BadPlayer", "Violating rules", 7)
+  if success then
+      me:message("Player banned for 7 days")
+  else
+      me:message("Ban failed: " .. error)
+  end
+  ```
+
+---
+
+### unban
+#### `unban(actor:fb.game.character, player_name:string)`
+
+- **Description**:  
+  Removes a ban from a player.
+- **Parameters**:  
+  - `actor:fb.game.character`: Character performing the unban (admin)
+  - `player_name:string`: Name of the player to unban
+- **Return Value**:  
+  - `boolean`: True on success, false on failure
+  - `string`: Error message if failed
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local success, error = unban(me, "BadPlayer")
+  if success then
+      me:message("Player unbanned")
+  else
+      me:message("Unban failed: " .. error)
+  end
+  ```
+
+---
+
+## Korean Language Support
+
+### name_with
+#### `name_with(name:string[, particles:table])`
+
+- **Description**:  
+  Adds appropriate Korean particles (은/는, 이/가) to a name based on whether it ends with a consonant.
+- **Parameters**:  
+  - `name:string`: Name to process
+  - `[particles:table]`: Optional table with two particle options {consonant_particle, vowel_particle}
+- **Return Value**:  
+  - `string`: Name with appropriate particle
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local text = name_with("철수", {"이", "가"})  -- Returns "철수가"
+  local text2 = name_with("영희", {"은", "는"})  -- Returns "영희는"
+  me:message(text .. " 입장했습니다")
+  ```
+
+---
+
+### assert_korean
+#### `assert_korean(text:string)`
+
+- **Description**:  
+  Checks if the given text contains Korean characters.
+- **Parameters**:  
+  - `text:string`: Text to check
+- **Return Value**:  
+  - `boolean`: True if text contains Korean, false otherwise
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  if assert_korean(input_text) then
+      me:message("한글이 포함되어 있습니다")
+  end
+  ```
+
+---
+
+### CP949
+#### `CP949(text:string)`
+
+- **Description**:  
+  Converts text to CP949 encoding.
+- **Parameters**:  
+  - `text:string`: Text to convert
+- **Return Value**:  
+  - `string`: CP949 encoded text
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local encoded = CP949("한글 텍스트")
+  ```
+
+---
+
+## Development Functions
+
+### debug
+#### `debug()`
+
+- **Description**:  
+  Returns whether the server is running in debug mode.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `boolean`: True if in debug mode, false otherwise
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  if debug() then
+      log("Debug mode is active")
+  end
+  ```
+
+---
+
+### assert_alive
+#### `assert_alive(object:fb.game.object)`
+
+- **Description**:  
+  Checks if an object reference is still valid and alive.
+- **Parameters**:  
+  - `object:fb.game.object`: Object to check
+- **Return Value**:  
+  - `boolean`: True if object is alive, false otherwise
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  if assert_alive(target_mob) then
+      me:message("Target is still alive")
+  end
+  ```
+
+---
+
+### regex
+#### `regex(pattern:string, text:string)`
+
+- **Description**:  
+  Performs regular expression matching with named groups.
+- **Parameters**:  
+  - `pattern:string`: Regex pattern with named groups (e.g., "(?P<name>\\w+)")
+  - `text:string`: Text to match against
+- **Return Value**:  
+  - `table|nil`: Table of matched named groups, or nil if no match
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local matches = regex("(?P<name>\\w+) is (?P<age>\\d+)", "Alice is 25")
+  if matches then
+      me:message("Name: " .. matches.name .. ", Age: " .. matches.age)
+  end
+  ```
+
+---
+
+## Class Conversion
+
+### name2class
+#### `name2class(class_name:string)`
+
+- **Description**:  
+  Converts a class name to class and promotion enum values.
+- **Parameters**:  
+  - `class_name:string`: Name of the class
+- **Return Value**:  
+  - `CLASS`: Class enum value
+  - `number`: Promotion level
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local class_type, promotion = name2class("도사")
+  if class_type then
+      me:message("Class: " .. class_type .. ", Promotion: " .. promotion)
+  end
+  ```
+
+---
+
+### class2name
+#### `class2name(class:CLASS, promotion:number)`
+
+- **Description**:  
+  Converts class and promotion enum values to a class name.
+- **Parameters**:  
+  - `class:CLASS`: Class enum value
+  - `promotion:number`: Promotion level
+- **Return Value**:  
+  - `string|nil`: Class name or nil if not found
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local class_name = class2name(CLASS.MAGE, 1)
+  if class_name then
+      me:message("Class name: " .. class_name)
+  end
   ```

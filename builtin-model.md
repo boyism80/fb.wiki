@@ -27,6 +27,7 @@ This document describes functions available to various model type objects.
   - [sell_price](#fb-model-npc-sell_price)
   - [buy](#fb-model-npc-buy)
   - [buy_price](#fb-model-npc-buy_price)
+  - [interaction](#fb-model-npc-interaction)
 - [fb.model.life](#fb-model-life)
   - [hp](#fb-model-life-hp)
   - [mp](#fb-model-life-mp)
@@ -44,6 +45,8 @@ This document describes functions available to various model type objects.
   - [damage_large](#fb-model-weapon-damage_large)
   - [sound](#fb-model-weapon-sound)
   - [type](#fb-model-weapon-type)
+- [fb.model.equipment](#fb-model-equipment)
+  - [dress](#fb-model-equipment-dress)
 - [fb.model.achievement](#fb-model-achievement)
   - [id](#fb-model-achievement-id)
   - [look](#fb-model-achievement-look)
@@ -457,6 +460,28 @@ This document describes functions available to various model type objects.
   end
   ```
 
+---
+
+<a id="fb-model-npc-interaction"></a>
+### interaction
+#### `interaction()`
+
+- **Description**:  
+  Returns the NPC's interaction type. This determines what type of interaction the NPC supports (dialog, buy/sell, storage, etc.).
+- **Parameters**:
+  - None
+- **Return Value**:
+  - `number`: NPC interaction type value (NPC_INTERACTION enum)
+- **Example**:
+  ```lua
+  -- This is a real usage example from game scripts
+  local npc_model = name2npc("낙랑")
+  local interaction_type = npc_model:interaction()
+  me:message("NPC interaction type: " .. interaction_type)
+  ```
+
+---
+
 ## fb.model.life
 <a id="fb-model-life-hp"></a>
 ### hp
@@ -737,6 +762,31 @@ This document describes functions available to various model type objects.
   local is_bow = (weapon_type == WEAPON_TYPE.BOW)
   me:message("Is bow: " .. tostring(is_bow))
   ```
+
+---
+
+## fb.model.equipment
+<a id="fb-model-equipment-dress"></a>
+### dress
+#### `dress()`
+
+- **Description**:  
+  Returns the dress/appearance value of the equipment. This value represents how the equipment appears visually when worn.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Dress/appearance ID
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local equip_model = name2item("가죽갑옷")
+  if equip_model then
+      local dress_id = equip_model:dress()
+      me:message("Equipment dress ID: " .. dress_id)
+  end
+  ```
+
+---
 
 ## fb.model.achievement
 <a id="fb-model-achievement-id"></a>

@@ -1,20 +1,11 @@
 ## Built-in Functions Documentation (Lua)
 
-This document describes the functions that can be used by Lua-related (`lua`) type objects.
-
-- [__gc](#__gc)
+This document describes special Lua metamethods and functions related to Lua objects in the game.
 
 ---
 
-### __gc
-#### `__gc()`
+**Note**: There are no registered builtin functions for Lua-related objects. The Lua garbage collection and object lifecycle are handled automatically by the Lua runtime.
 
-- **Description**:  
-  A metamethod called when a Lua object is garbage collected. It performs cleanup operations for the object.
-- **Parameters**: None
-- **Return Value**: None
-- **Example**:
-  ```lua
-  -- This function is not called directly.
-  -- Lua's garbage collector calls it automatically.
-  ```
+### Lua Metamethods
+
+Lua metamethods like `__gc` (garbage collection), `__tostring` (string conversion), and `__eq` (equality comparison) are automatically handled by the Lua runtime and are not exposed as callable builtin functions. These are internal mechanisms that Lua uses to manage object lifecycles and operations.

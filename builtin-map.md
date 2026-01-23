@@ -15,6 +15,7 @@ This document describes functions available to map type objects.
 - [belows](#belows)
 - [tile](#tile)
 - [at](#at)
+- [bulk_update](#bulk_update)
 
 ---
 
@@ -282,4 +283,26 @@ This document describes functions available to map type objects.
   if character then
       me:message("Character found: " .. character:name())
   end
+  ```
+
+---
+
+<a id="bulk_update"></a>
+### bulk_update
+#### `bulk_update(oids:table)`
+
+- **Description**:  
+  Performs a bulk update operation for objects specified by their object IDs. This operation notifies clients about changes to multiple objects at once for efficiency.
+- **Parameters**:  
+  - `oids:table`: Table (array) of object IDs to update
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local oids = {}
+  for _, obj in pairs(map:objects()) do
+      table.insert(oids, obj:oid())
+  end
+  map:bulk_update(oids)
   ```

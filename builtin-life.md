@@ -50,6 +50,7 @@ This document describes functions available to life type objects (characters, mo
 - [base_hit](#base_hit)
 - [buff_hit](#buff_hit)
 - [hit](#hit)
+- [normal_attack_damage](#normal_attack_damage)
 
 ---
 
@@ -790,4 +791,28 @@ Provides functionality to get or set the life object's STR buff value.
 - **Return Value**:  
   - None
 - **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  me:buff_str(10)
+  ```
+
+---
+
+<a id="normal_attack_damage"></a>
+### normal_attack_damage
+#### `normal_attack_damage([size:MOB_SIZE])`
+
+- **Description**:  
+  Calculates the normal attack damage that would be dealt based on mob size.
+- **Parameters**:  
+  - `[size:MOB_SIZE]`: Target mob size (default: MOB_SIZE.SMALL)
+- **Return Value**:  
+  - `number`: Calculated normal attack damage
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local damage_small = me:normal_attack_damage(MOB_SIZE.SMALL)
+  local damage_large = me:normal_attack_damage(MOB_SIZE.LARGE)
+  me:message("Damage to small: " .. damage_small)
+  me:message("Damage to large: " .. damage_large)
   ```

@@ -3,6 +3,7 @@
 This document describes functions available to character type objects.
 
 - [Basic Information Functions](#basic-information-functions)
+  - [uid](#basic-information-functions-uid)
   - [look](#basic-information-functions-look)
   - [color](#basic-information-functions-color)
   - [gender](#basic-information-functions-gender)
@@ -35,6 +36,7 @@ This document describes functions available to character type objects.
   - [assert](#state-and-appearance-functions-assert)
   - [disguise](#state-and-appearance-functions-disguise)
   - [super_hide](#state-and-appearance-functions-super_hide)
+  - [role](#state-and-appearance-functions-role)
 - [Class and Promotion Functions](#class-and-promotion-functions)
   - [class](#class-and-promotion-functions-class)
   - [promotion](#class-and-promotion-functions-promotion)
@@ -43,6 +45,8 @@ This document describes functions available to character type objects.
   - [stored_item](#storage-functions-stored_item)
   - [store_item](#storage-functions-store_item)
   - [retrieve_item](#storage-functions-retrieve_item)
+  - [storage_entries](#storage-functions-storage_entries)
+  - [receive_storage_reward](#storage-functions-receive_storage_reward)
 - [Group and Clan Functions](#group-and-clan-functions)
   - [group](#group-and-clan-functions-group)
   - [create_group](#group-and-clan-functions-create_group)
@@ -77,6 +81,7 @@ This document describes functions available to character type objects.
   - [spawned_mobs](#mob-functions-spawned_mobs)
   - [creature](#mob-functions-creature)
   - [teleport](#mob-functions-teleport)
+  - [rezen_force](#mob-functions-rezen_force)
 - [Spell Functions](#spell-functions)
   - [mkspell](#spell-functions-mkspell)
   - [rmspell](#spell-functions-rmspell)
@@ -85,7 +90,34 @@ This document describes functions available to character type objects.
   - [start_quest](#quest-functions-start_quest)
   - [remove_quest](#quest-functions-remove_quest)
   - [can_start_quest](#quest-functions-can_start_quest)
+- [Marketplace Functions](#marketplace-functions)
+  - [marketplace_list](#marketplace-functions-marketplace_list)
+  - [marketplace_cancel](#marketplace-functions-marketplace_cancel)
+  - [marketplace_purchase](#marketplace-functions-marketplace_purchase)
+  - [marketplace_search](#marketplace-functions-marketplace_search)
+  - [marketplace_get_listings](#marketplace-functions-marketplace_get_listings)
+  - [marketplace_pending_listings](#marketplace-functions-marketplace_pending_listings)
 ## Basic Information Functions
+
+<a id="basic-information-functions-uid"></a>
+### uid
+#### `uid()`
+
+- **Description**:  
+  Returns the character's unique user ID. This ID is persistent and identifies the user account.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: User ID
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local user_id = me:uid()
+  me:message("Your user ID: " .. user_id)
+  ```
+
+---
+
 <a id="basic-information-functions-look"></a>
 ### look
 Provides functionality to get or set the character's appearance ID.
@@ -1043,6 +1075,40 @@ Provides functionality to get or set the character's super hide state.
   me:super_hide(false) -- Disable super hide
   ```
 
+---
+
+<a id="state-and-appearance-functions-role"></a>
+### role
+Provides functionality to get or set the character's role/admin level.
+
+#### `role()`
+- **Description**:  
+  Returns the character's current role/admin level.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Current role level
+- **Example**:
+  ```lua
+  -- This is a real usage example from game scripts
+  local role_level = me:role()
+  me:message("Your role level: " .. role_level)
+  ```
+
+#### `role(value:number)`
+- **Description**:  
+  Sets the character's role/admin level to the specified value.
+- **Parameters**:  
+  - `value:number`: Role level to set
+- **Return Value**:  
+  - None
+- **Example**:
+  ```lua
+  -- This is a real usage example from game scripts
+  me:role(10)  -- Set role level to 10
+  ```
+
+---
 
 ## Class and Promotion Functions
 <a id="class-and-promotion-functions-class"></a>
@@ -1227,6 +1293,54 @@ Provides functionality to access stored items.
   end
   ```
 
+---
+
+<a id="storage-functions-storage_entries"></a>
+### storage_entries
+#### `storage_entries()`
+
+- **Description**:  
+  Returns a table of all storage box entries available to the character. Excludes entries with no rewards, already received, or expired entries.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `table`: Table of storage box entries with entry details
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local entries = me:storage_entries()
+  for _, entry in pairs(entries) do
+      me:message("Entry ID: " .. entry.id)
+  end
+  ```
+
+---
+
+<a id="storage-functions-receive_storage_reward"></a>
+### receive_storage_reward
+#### `receive_storage_reward(entry_id:number)`
+
+- **Description**:  
+  Receives a reward from a storage box entry by entry ID. Returns true if successful, false otherwise.
+- **Parameters**:  
+  - `entry_id:number`: The storage entry ID to receive reward from
+- **Return Value**:  
+  - `boolean`: True if reward was received successfully, false otherwise
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local entries = me:storage_entries()
+  if #entries > 0 then
+      local success = me:receive_storage_reward(entries[1].id)
+      if success then
+          me:message("Reward received")
+      else
+          me:message("Failed to receive reward")
+      end
+  end
+  ```
+
+---
 
 ## Group and Clan Functions
 <a id="group-and-clan-functions-group"></a>
@@ -1967,6 +2081,26 @@ Provides functionality to get or set the character's detect ability.
   end
   ```
 
+---
+
+<a id="mob-functions-rezen_force"></a>
+### rezen_force
+#### `rezen_force([is_global:boolean])`
+
+- **Description**:  
+  Forces resurrection of dead characters/mobs. If is_global is true, resurrects all dead objects globally. If false or not provided, only resurrects objects in the current map.
+- **Parameters**:  
+  - `[is_global:boolean]`: True to resurrect globally, false for current map only (default: false)
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  me:rezen_force(false)  -- Resurrect in current map
+  me:rezen_force(true)   -- Resurrect globally
+  ```
+
+---
 
 ## Spell Functions
 <a id="spell-functions-mkspell"></a>
@@ -2121,5 +2255,155 @@ Provides functionality to remove spells from the character's spell list.
       me:message("You can start this quest")
   else
       me:message("You cannot start this quest")
+  end
+  ```
+
+---
+
+## Marketplace Functions
+
+<a id="marketplace-functions-marketplace_list"></a>
+### marketplace_list
+#### `marketplace_list(item_index:number, count:number, price:number, [expire_hours:number])`
+
+- **Description**:  
+  Lists an item on the marketplace for sale. Returns nil on success or error message string on failure.
+- **Parameters**:  
+  - `item_index:number`: Inventory slot index of the item to list
+  - `count:number`: Number of items to list
+  - `price:number`: Price per item
+  - `[expire_hours:number]`: Hours until listing expires (optional, default: 72)
+- **Return Value**:  
+  - `nil|string`: nil on success, error message string on failure
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local result = me:marketplace_list(0, 10, 1000, 48)
+  if result then
+      me:message("Failed to list: " .. result)
+  else
+      me:message("Item listed successfully")
+  end
+  ```
+
+---
+
+<a id="marketplace-functions-marketplace_cancel"></a>
+### marketplace_cancel
+#### `marketplace_cancel(listing_id:string)`
+
+- **Description**:  
+  Cancels a marketplace listing by listing ID. Returns nil on success or error message string on failure.
+- **Parameters**:  
+  - `listing_id:string`: The unique ID of the listing to cancel
+- **Return Value**:  
+  - `nil|string`: nil on success, error message string on failure
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local listings = me:marketplace_get_listings()
+  if #listings > 0 then
+      local result = me:marketplace_cancel(listings[1].id)
+      if result then
+          me:message("Failed to cancel: " .. result)
+      else
+          me:message("Listing cancelled")
+      end
+  end
+  ```
+
+---
+
+<a id="marketplace-functions-marketplace_purchase"></a>
+### marketplace_purchase
+#### `marketplace_purchase(listing_id:string, purchase_count:number)`
+
+- **Description**:  
+  Purchases items from a marketplace listing. Returns nil on success or error message string on failure.
+- **Parameters**:  
+  - `listing_id:string`: The unique ID of the listing to purchase from
+  - `purchase_count:number`: Number of items to purchase
+- **Return Value**:  
+  - `nil|string`: nil on success, error message string on failure
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local result = me:marketplace_purchase("listing_id_123", 5)
+  if result then
+      me:message("Purchase failed: " .. result)
+  else
+      me:message("Purchase successful")
+  end
+  ```
+
+---
+
+<a id="marketplace-functions-marketplace_search"></a>
+### marketplace_search
+#### `marketplace_search(option_table:table)`
+
+- **Description**:  
+  Searches the marketplace with specified options. Returns table of search results or error message string on failure.
+- **Parameters**:  
+  - `option_table:table`: Table containing search options (item_name, min_price, max_price, etc.)
+- **Return Value**:  
+  - `table|string`: Table of search results or error message string on failure
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local options = {
+      item_name = "도토리",
+      min_price = 100,
+      max_price = 1000
+  }
+  local results = me:marketplace_search(options)
+  if type(results) == "table" then
+      me:message("Found " .. #results .. " listings")
+  else
+      me:message("Search failed: " .. results)
+  end
+  ```
+
+---
+
+<a id="marketplace-functions-marketplace_get_listings"></a>
+### marketplace_get_listings
+#### `marketplace_get_listings()`
+
+- **Description**:  
+  Returns a table of all active marketplace listings created by this character.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `table`: Table of active listings
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local listings = me:marketplace_get_listings()
+  me:message("You have " .. #listings .. " active listings")
+  for _, listing in pairs(listings) do
+      me:message("Item: " .. listing.item_name .. ", Price: " .. listing.price)
+  end
+  ```
+
+---
+
+<a id="marketplace-functions-marketplace_pending_listings"></a>
+### marketplace_pending_listings
+#### `marketplace_pending_listings()`
+
+- **Description**:  
+  Returns a table of all pending marketplace listings (sold items waiting to be collected).
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `table`: Table of pending listings
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local pending = me:marketplace_pending_listings()
+  me:message("You have " .. #pending .. " pending sales")
+  for _, sale in pairs(pending) do
+      me:message("Sold: " .. sale.item_name .. " for " .. sale.total_price)
   end
   ```

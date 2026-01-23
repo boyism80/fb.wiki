@@ -22,9 +22,9 @@ This document describes functions available to object type objects (base class f
 - [front](#front)
 - [is](#is)
 - [thread](#thread)
-- [ptr](#ptr)
 - [near](#near)
 - [hidden](#hidden)
+- [__eq (==)](#eq)
 - [__tostring](#tostring)
 - [destroy](#destroy)
 
@@ -464,24 +464,6 @@ Provides functionality to get or set the object's map.
 
 ---
 
-### ptr
-#### `ptr()`
-
-- **Description**:  
-  Returns the memory pointer address of the object (for debugging purposes).
-- **Parameters**:  
-  - None
-- **Return Value**:  
-  - `number`: Memory pointer address
-- **Example**:  
-  ```lua
-  -- This is a real usage example from game scripts
-  local pointer = me:ptr()
-  me:message("Object pointer: " .. pointer)
-  ```
-
----
-
 ### near
 #### `near(target:fb.game.object)`
 
@@ -530,6 +512,31 @@ Provides functionality to get or set the object's hidden state.
   ```lua
   -- This is a real usage example from game scripts
   me:hidden(true)  -- Hide the object
+  ```
+
+---
+
+<a id="eq"></a>
+### __eq (==)
+#### Metamethod for equality comparison
+
+- **Description**:  
+  Compares two objects for equality using the `==` operator. Two objects are considered equal if they have the same object ID (oid).
+  This is a Lua metamethod that is automatically called when using the `==` operator between two objects.
+- **Parameters**:  
+  - Implicit: Two objects being compared
+- **Return Value**:  
+  - `boolean`: True if objects are equal (same oid), false otherwise
+- **Example**:
+  ```lua
+  -- This is a real usage example from game scripts
+  local obj1 = me:front()
+  local obj2 = me:front()
+  if obj1 == obj2 then
+      me:message("Same object")
+  else
+      me:message("Different objects")
+  end
   ```
 
 ---

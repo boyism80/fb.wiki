@@ -3,7 +3,7 @@
 This document describes functions available to clan member type objects.
 
 - [name](#name)
-- [position](#position)
+- [role](#role)
 
 ---
 
@@ -29,23 +29,23 @@ This document describes functions available to clan member type objects.
 
 ---
 
-### position
-#### `position()`
+### role
+#### `role()`
 
 - **Description**:  
-  Returns the position/rank of the clan member within the clan hierarchy.
+  Returns the role of the clan member within the clan hierarchy.
 - **Parameters**:  
   - None
 - **Return Value**:  
-  - `number`: Member position/rank value
+  - `CLAN_ROLE`: Member role enum value (e.g., `CLAN_ROLE.MASTER`, `CLAN_ROLE.MEMBER`)
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
   local clan = me:clan()
   if clan then
       for _, member in pairs(clan:members()) do
-          local member_position = member:position()
-          me:message(member:name() .. " has position: " .. member_position)
+          local member_role = member:role()
+          me:message(member:name() .. " has role: " .. member_role)
       end
   end
   ```
