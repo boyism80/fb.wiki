@@ -35,6 +35,8 @@ This document describes global context functions available in the game environme
   - [maps](#maps)
   - [mknpc](#mknpc)
   - [shutdown](#shutdown)
+  - [exp_multiplier](#exp_multiplier)
+  - [drop_rate_multiplier](#drop_rate_multiplier)
 - [Admin Functions](#admin-functions)
   - [ban](#ban)
   - [unban](#unban)
@@ -815,5 +817,99 @@ This document describes global context functions available in the game environme
   local class_name = class2name(CLASS.MAGE, 1)
   if class_name then
       me:message("Class name: " .. class_name)
+  end
+  ```
+
+---
+
+### exp_multiplier
+Provides functionality to get or set the experience multiplier. When setting, the change is broadcast to all game servers via internal server.
+
+#### `exp_multiplier()`
+
+- **Description**:  
+  Returns the current experience multiplier. The multiplier is a direct multiplier value (e.g., 1.0 = 1.0x, 2.0 = 2.0x, 1.5 = 1.5x).
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Current experience multiplier
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local multiplier = exp_multiplier()
+  me:message(string.format("현재 경험치 배율: %.2fx", multiplier), MESSAGE_TYPE.BROWN)
+  ```
+
+#### `exp_multiplier(value:number)`
+
+- **Description**:  
+  Sets the experience multiplier. The change is broadcast to all game servers via internal server.
+- **Parameters**:  
+  - `value:number`: Experience multiplier value
+- **Return Value**:  
+  - `boolean`: Returns `true` on success
+  - `boolean, string`: Returns `false` and error message on failure
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local value = tonumber(table.unpack(args))
+  if not value or value < 0 then
+      me:message("배율은 0 이상의 숫자여야 합니다.")
+      return true
+  end
+  exp_multiplier(value)
+  me:message(string.format("경험치 배율을 %.2fx로 설정했습니다. (모든 게임 서버에 적용됩니다)", value), MESSAGE_TYPE.BROWN)
+  
+  -- With error handling
+  local success, error_msg = exp_multiplier(1.5)
+  if not success then
+      log("Failed to set multiplier: " .. error_msg)
+  end
+  ```
+
+---
+
+### drop_rate_multiplier
+Provides functionality to get or set the drop rate multiplier. The drop rate is capped at 100% maximum. When setting, the change is broadcast to all game servers via internal server.
+
+#### `drop_rate_multiplier()`
+
+- **Description**:  
+  Returns the current drop rate multiplier. The multiplier is a direct multiplier value (e.g., 1.0 = 1.0x, 2.0 = 2.0x, 1.5 = 1.5x).
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Current drop rate multiplier
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local multiplier = drop_rate_multiplier()
+  me:message(string.format("현재 드롭률 배율: %.2fx", multiplier), MESSAGE_TYPE.BROWN)
+  ```
+
+#### `drop_rate_multiplier(value:number)`
+
+- **Description**:  
+  Sets the drop rate multiplier. The change is broadcast to all game servers via internal server. The drop rate is capped at 100% maximum.
+- **Parameters**:  
+  - `value:number`: Drop rate multiplier value
+- **Return Value**:  
+  - `boolean`: Returns `true` on success
+  - `boolean, string`: Returns `false` and error message on failure
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local value = tonumber(table.unpack(args))
+  if not value or value < 0 then
+      me:message("배율은 0 이상의 숫자여야 합니다.")
+      return true
+  end
+  drop_rate_multiplier(value)
+  me:message(string.format("드롭률 배율을 %.2fx로 설정했습니다. (모든 게임 서버에 적용됩니다)", value), MESSAGE_TYPE.BROWN)
+  
+  -- With error handling
+  local success, error_msg = drop_rate_multiplier(1.5)
+  if not success then
+      log("Failed to set multiplier: " .. error_msg)
   end
   ```
