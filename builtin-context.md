@@ -6,7 +6,9 @@ This document describes global context functions available in the game environme
   - [log](#log)
   - [seed](#seed)
   - [sleep](#sleep)
-  - [baram_time](#baram_time)
+  - [now](#now)
+  - [datetime](#datetime)
+  - [gv](#gv)
 - [Lookup Functions by Name](#lookup-functions-by-name)
   - [name2mob](#name2mob)
   - [name2spell](#name2spell)
@@ -109,20 +111,82 @@ This document describes global context functions available in the game environme
 
 ---
 
-### baram_time
-#### `baram_time()`
+### now
+#### `now()`
 
 - **Description**:  
-  Returns the current game time in "Baram" (wind) time format.
+  Returns the current server time as seconds since the Unix epoch. Useful for time comparisons, cooldown tracking, and scheduling logic.
 - **Parameters**:  
   - None
 - **Return Value**:  
-  - `string`: Current game time string
+  - `number`: Current time in seconds since epoch
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
-  local current_time = baram_time()
-  me:message("Current time: " .. current_time)
+  local start_time = now()
+  sleep(5000)
+  local elapsed = now() - start_time
+  me:message("Elapsed: " .. elapsed .. " seconds")
+  ```
+
+---
+
+### datetime
+#### `datetime()`
+
+- **Description**:  
+  Returns the current server local date and time as a table with individual fields.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `table`: Table with fields `year`, `month`, `day`, `hour`, `minute`, `second`
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local dt = datetime()
+  if dt.hour >= 20 and dt.hour < 22 then
+      me:message("이벤트 시간입니다!")
+  end
+  me:message(string.format("%d-%02d-%02d %02d:%02d:%02d", dt.year, dt.month, dt.day, dt.hour, dt.minute, dt.second))
+  ```
+
+---
+
+### gv
+Provides access to global server variables shared across all scripts. Values can be strings, numbers, or booleans.
+
+#### `gv(key:string)`
+
+- **Description**:  
+  Gets the value of a global variable by key.
+- **Parameters**:  
+  - `key:string`: Variable key name
+- **Return Value**:  
+  - `string|number|boolean|nil`: Stored value or nil if key does not exist
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local val = gv("event_active")
+  if val then
+      me:message("이벤트가 진행 중입니다")
+  end
+  ```
+
+#### `gv(key:string, value:string|number|boolean|nil)`
+
+- **Description**:  
+  Sets the value of a global variable by key. Pass nil to clear the variable.
+- **Parameters**:  
+  - `key:string`: Variable key name
+  - `value:string|number|boolean|nil`: Value to store (nil clears the key)
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  gv("event_active", true)
+  gv("event_score", 100)
+  gv("event_name", "봄맞이 이벤트")
   ```
 
 ---

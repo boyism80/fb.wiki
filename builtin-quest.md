@@ -1,8 +1,7 @@
 ## Built-in Functions Documentation (Quest)
 
-This document describes functions available to quest type objects.
+This document describes functions available to quest type objects (`fb.game.quest`).
 
-- [model](#fb-game-quest::model)
 - [step](#fb-game-quest::step)
 - [progress](#fb-game-quest::progress)
 - [param](#fb-game-quest::param)
@@ -10,30 +9,7 @@ This document describes functions available to quest type objects.
 - [inc_step](#fb-game-quest::inc_step)
 - [complete](#fb-game-quest::complete)
 - [completed](#fb-game-quest::completed)
-- [completed_progress](#fb-game-quest::completed_progress)
-- [completed_step](#fb-game-quest::completed_step)
-
----
-
-<a id="fb-game-quest::model"></a>
-### model
-#### `model()`
-
-- **Description**:  
-  Returns the quest model for the current step.
-- **Parameters**:  
-  - None
-- **Return Value**:  
-  - `fb.model.quest`: The quest model object for the current step
-- **Example**:  
-  ```lua
-  -- This is a real usage example from game scripts
-  local quest = me:quest(1001)
-  if quest then
-      local model = quest:model()
-      me:message("Quest model: " .. model:name())
-  end
-  ```
+- [resume](#fb-game-quest::resume)
 
 ---
 
@@ -70,7 +46,7 @@ Provides functionality to get or set the quest step.
   -- This is a real usage example from game scripts
   local quest = me:quest(1001)
   if quest then
-      quest:step(3)  -- Set quest to step 3
+      quest:step(3)
       me:message("Quest step set to 3")
   end
   ```
@@ -110,7 +86,7 @@ Provides functionality to get or set the quest progress.
   -- This is a real usage example from game scripts
   local quest = me:quest(1001)
   if quest then
-      quest:progress(50)  -- Set progress to 50
+      quest:progress(50)
       me:message("Quest progress set to 50")
   end
   ```
@@ -150,7 +126,7 @@ Provides functionality to get or set the quest parameter.
   -- This is a real usage example from game scripts
   local quest = me:quest(1001)
   if quest then
-      quest:param("custom_data")  -- Set parameter to "custom_data"
+      quest:param("custom_data")
       me:message("Quest parameter set")
   end
   ```
@@ -164,7 +140,7 @@ Provides functionality to get or set the quest parameter.
 - **Description**:  
   Increases the quest progress by the specified value.
 - **Parameters**:  
-  - `value:number` (optional): Amount to increase progress (default: 1)
+  - `[value:number]`: Amount to increase progress (default: 1)
 - **Return Value**:  
   - `boolean`: true if successful, false otherwise
 - **Example**:  
@@ -188,7 +164,7 @@ Provides functionality to get or set the quest parameter.
 - **Description**:  
   Increases the quest step by the specified value.
 - **Parameters**:  
-  - `value:number` (optional): Amount to increase step (default: 1)
+  - `[value:number]`: Amount to increase step (default: 1)
 - **Return Value**:  
   - `boolean`: true if successful, false otherwise
 - **Example**:  
@@ -252,46 +228,24 @@ Provides functionality to get or set the quest parameter.
 
 ---
 
-<a id="fb-game-quest::completed_progress"></a>
-### completed_progress
-#### `completed_progress()`
+<a id="fb-game-quest::resume"></a>
+### resume
+#### `resume()`
 
 - **Description**:  
-  Checks if the current step progress is completed.
+  Resumes the quest's coroutine execution for the owning character. Returns true if the resume was successful.
 - **Parameters**:  
   - None
 - **Return Value**:  
-  - `boolean`: true if current step progress is completed, false otherwise
+  - `boolean`: true if resumed successfully, false otherwise
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
   local quest = me:quest(1001)
   if quest then
-      if quest:completed_progress() then
-          me:message("Current step progress is complete")
+      local success = quest:resume()
+      if success then
+          me:message("Quest resumed")
       end
   end
   ```
-
----
-
-<a id="fb-game-quest::completed_step"></a>
-### completed_step
-#### `completed_step()`
-
-- **Description**:  
-  Checks if all quest steps are completed.
-- **Parameters**:  
-  - None
-- **Return Value**:  
-  - `boolean`: true if all steps are completed, false otherwise
-- **Example**:  
-  ```lua
-  -- This is a real usage example from game scripts
-  local quest = me:quest(1001)
-  if quest then
-      if quest:completed_step() then
-          me:message("All quest steps are completed")
-      end
-  end
-  ``` 

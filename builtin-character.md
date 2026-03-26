@@ -24,17 +24,22 @@ This document describes functions available to character type objects.
 - [Item Functions](#item-functions)
   - [item](#item-functions-item)
   - [items](#item-functions-items)
+  - [has_items](#item-functions-has_items)
   - [equipments](#item-functions-equipments)
+  - [equipment_off](#item-functions-equipment_off)
   - [dropitem](#item-functions-dropitem)
   - [mkitem](#item-functions-mkitem)
   - [rmitem](#item-functions-rmitem)
+  - [exchange](#item-functions-exchange)
   - [weapon](#item-functions-weapon)
   - [weapon_damage](#item-functions-weapon_damage)
   - [armor_color](#item-functions-armor_color)
+  - [weapon_color](#item-functions-weapon_color)
+  - [shield_color](#item-functions-shield_color)
 - [State and Appearance Functions](#state-and-appearance-functions)
   - [state](#state-and-appearance-functions-state)
   - [assert](#state-and-appearance-functions-assert)
-  - [disguise](#state-and-appearance-functions-disguise)
+  - [mimic](#state-and-appearance-functions-mimic)
   - [super_hide](#state-and-appearance-functions-super_hide)
   - [role](#state-and-appearance-functions-role)
 - [Class and Promotion Functions](#class-and-promotion-functions)
@@ -61,6 +66,7 @@ This document describes functions available to character type objects.
 - [Communication Functions](#communication-functions)
   - [whisper](#communication-functions-whisper)
   - [send_mail](#communication-functions-send_mail)
+  - [send_system_mail](#communication-functions-send_system_mail)
 - [Dialog Functions](#dialog-functions)
   - [dialog](#dialog-functions-dialog)
   - [list](#dialog-functions-list)
@@ -73,9 +79,9 @@ This document describes functions available to character type objects.
   - [gain](#game-system-functions-gain)
   - [detect](#game-system-functions-detect)
   - [world](#game-system-functions-world)
-  - [script](#game-system-functions-script)
   - [ad](#game-system-functions-ad)
   - [web](#game-system-functions-web)
+  - [reward](#game-system-functions-reward)
 - [Mob Functions](#mob-functions)
   - [spawn_mob](#mob-functions-spawn_mob)
   - [spawned_mobs](#mob-functions-spawned_mobs)
@@ -83,13 +89,17 @@ This document describes functions available to character type objects.
   - [teleport](#mob-functions-teleport)
   - [rezen_force](#mob-functions-rezen_force)
 - [Spell Functions](#spell-functions)
+  - [spell](#spell-functions-spell)
   - [mkspell](#spell-functions-mkspell)
   - [rmspell](#spell-functions-rmspell)
+- [Marriage Functions](#marriage-functions)
+  - [marriage](#marriage-functions-marriage)
+  - [marry](#marriage-functions-marry)
+  - [divorce](#marriage-functions-divorce)
 - [Quest Functions](#quest-functions)
   - [quest](#quest-functions-quest)
   - [start_quest](#quest-functions-start_quest)
   - [remove_quest](#quest-functions-remove_quest)
-  - [can_start_quest](#quest-functions-can_start_quest)
 - [Marketplace Functions](#marketplace-functions)
   - [marketplace_list](#marketplace-functions-marketplace_list)
   - [marketplace_cancel](#marketplace-functions-marketplace_cancel)
@@ -736,6 +746,43 @@ Provides functionality to access items from the character's inventory by name or
 
 ---
 
+<a id="item-functions-has_items"></a>
+### has_items
+#### `has_items(name:string, count:number)`
+
+- **Description**:  
+  Checks whether the character has the required items in their inventory. Supports single item check or multiple items via a table.
+- **Parameters**:  
+  - `name:string`: Item name to check
+  - `count:number`: Required count
+- **Return Value**:  
+  - `boolean`: true if the character has all required items, false otherwise
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  if me:has_items("도토리", 5) then
+      me:message("도토리가 5개 이상 있습니다")
+  end
+  ```
+
+#### `has_items(requirements:table)`
+
+- **Description**:  
+  Checks whether the character has multiple required items at once. The table maps item names to required counts.
+- **Parameters**:  
+  - `requirements:table`: Table mapping item name (string) to required count (number)
+- **Return Value**:  
+  - `boolean`: true if all required items are present, false otherwise
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  if me:has_items({["도토리"] = 3, ["목도"] = 1}) then
+      me:message("모든 재료가 있습니다")
+  end
+  ```
+
+---
+
 <a id="item-functions-equipments"></a>
 ### equipments
 #### `equipments()`
@@ -752,6 +799,27 @@ Provides functionality to access items from the character's inventory by name or
   for parts, equipment in pairs(me:equipments()) do
       local model = equipment:model()
       me:message("Equipped: " .. model:name())
+  end
+  ```
+
+---
+
+<a id="item-functions-equipment_off"></a>
+### equipment_off
+#### `equipment_off(parts:EQUIPMENT_PARTS)`
+
+- **Description**:  
+  Removes the equipped item from the specified equipment slot and returns it to the inventory.
+- **Parameters**:  
+  - `parts:EQUIPMENT_PARTS`: Equipment slot to unequip (e.g., EQUIPMENT_PARTS.WEAPON, EQUIPMENT_PARTS.ARMOR)
+- **Return Value**:  
+  - `fb.game.item|nil`: The unequipped item object or nil if no item was equipped in that slot
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local item = me:equipment_off(EQUIPMENT_PARTS.WEAPON)
+  if item then
+      me:message("장비 해제: " .. item:model():name())
   end
   ```
 
@@ -816,6 +884,33 @@ Provides functionality to remove items from the character's inventory using diff
   me:rmitem(4)  -- Remove item from slot 4
   me:rmitem("목도", 2)  -- Remove 2 "목도" items
   me:rmitem(0, 3, ITEM_DELETE_TYPE.REDUCE)  -- Remove 3 items from slot 0 with reduce type
+  ```
+
+---
+
+<a id="item-functions-exchange"></a>
+### exchange
+#### `exchange(cost:table|nil, reward:table|nil)`
+
+- **Description**:  
+  Atomically exchanges items, money, and experience between cost and reward tables. Validates that the character has sufficient resources before applying any changes. Returns true on success, false on failure (e.g., insufficient items or full inventory).
+- **Parameters**:  
+  - `cost:table|nil`: Table with optional fields `item` (name→count map), `money` (number), `exp` (number) to remove
+  - `reward:table|nil`: Table with optional fields `item` (name→count map), `money` (number), `exp` (number) to give
+- **Return Value**:  
+  - `boolean`: true on success, false if insufficient resources or other failure
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local success = me:exchange(
+      { item = { ["도토리"] = 5 }, money = 100 },
+      { item = { ["목도"] = 1 }, exp = 500 }
+  )
+  if success then
+      me:message("교환 성공!")
+  else
+      me:message("재료가 부족합니다.")
+  end
   ```
 
 ---
@@ -922,6 +1017,77 @@ Provides functionality to get or set the character's armor color.
   me:armor_color(10)  -- Set to black color for north team
   ```
 
+---
+
+<a id="item-functions-weapon_color"></a>
+### weapon_color
+Provides functionality to get or set the character's weapon color override.
+
+#### `weapon_color()`
+- **Description**:  
+  Returns the character's current weapon color override value.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number|nil`: Current weapon color or nil if not set
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local wc = me:weapon_color()
+  if wc then
+      me:message("Weapon color: " .. wc)
+  end
+  ```
+
+#### `weapon_color(value:number|nil)`
+- **Description**:  
+  Sets the character's weapon color override. Pass nil to clear.
+- **Parameters**:  
+  - `value:number|nil`: Weapon color value to set, or nil to clear
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  me:weapon_color(5)
+  ```
+
+---
+
+<a id="item-functions-shield_color"></a>
+### shield_color
+Provides functionality to get or set the character's shield color override.
+
+#### `shield_color()`
+- **Description**:  
+  Returns the character's current shield color override value.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number|nil`: Current shield color or nil if not set
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local sc = me:shield_color()
+  if sc then
+      me:message("Shield color: " .. sc)
+  end
+  ```
+
+#### `shield_color(value:number|nil)`
+- **Description**:  
+  Sets the character's shield color override. Pass nil to clear.
+- **Parameters**:  
+  - `value:number|nil`: Shield color value to set, or nil to clear
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  me:shield_color(3)
+  ```
+
+---
 
 ## State and Appearance Functions
 <a id="state-and-appearance-functions-state"></a>
@@ -1013,33 +1179,40 @@ Validates the character's state against allowed states. Supports both table and 
 
 ---
 
-<a id="state-and-appearance-functions-disguise"></a>
-### disguise
-When called on an object (self) without arguments or when not given a non-nil value, returns the disguised model ID if the character is disguised, otherwise returns `nil`. When `value:number` is passed, disguises the character as that model ID.
+<a id="state-and-appearance-functions-mimic"></a>
+### mimic
+Returns or sets the character's mimic (disguise) state as a table of appearance overrides. When called without arguments, returns the current mimic table or nil if not set. When called with a table, applies the mimic.
 
-#### `disguise()`
+#### `mimic()`
 - **Description**:  
-  When called without arguments or when not given a non-nil value, returns the disguised model ID if the character is disguised, otherwise returns `nil`
-- **Parameters**: None
-- **Return Value**: `number` or `nil`
-- **Example**:
+  Returns the current mimic state as a table with optional fields for `disguise`, `hair`, `hair_color`, `gender`, `state`, `weapon`, `weapon_color`, `armor`, `armor_color`, `shield`, `shield_color`. Returns nil if not mimicking.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `table|nil`: Mimic state table or nil if not set
+- **Example**:  
   ```lua
   -- This is a real usage example from game scripts
-  me:disguise(tonumber(value))
+  local m = me:mimic()
+  if m then
+      me:message("Mimicking with hair: " .. tostring(m.hair))
+  end
   ```
 
-#### `disguise(value:number|nil)`
+#### `mimic(value:table|nil)`
 - **Description**:  
-  When `value:number` is passed, disguises the character as that model ID. When `nil` is passed, removes disguise.
-- **Parameters**:
-  - **`value:number`**: Disguise model ID to set
-  - **`value:nil`**: Remove disguise
-- **Return Value**: None
-- **Example**:
+  Sets the character's mimic state. Pass a table with any combination of appearance fields to apply a disguise. Pass nil to clear the mimic.
+- **Parameters**:  
+  - `value:table|nil`: Mimic table with optional fields (`disguise`, `hair`, `hair_color`, `gender`, `state`, `weapon`, `weapon_color`, `armor`, `armor_color`, `shield`, `shield_color`), or nil to clear
+- **Return Value**:  
+  - None
+- **Example**:  
   ```lua
   -- This is a real usage example from game scripts
-  local look = name2mob('다람쥐'):look()
-  me:disguise(look)
+  local look = name2mob("다람쥐"):look()
+  me:mimic({ disguise = look })
+  -- Clear mimic
+  me:mimic(nil)
   ```
 
 ---
@@ -1747,6 +1920,27 @@ Provides functionality to grant achievements to the character.
   me:send_mail("운영자", "중요한 메일", "이것은 메일 내용입니다")  -- Send with custom title and contents
   ```
 
+---
+
+<a id="communication-functions-send_system_mail"></a>
+### send_system_mail
+#### `send_system_mail(title:string, contents:string[, expire_date:string])`
+
+- **Description**:  
+  Sends a system mail to the character with the specified title and contents. Optionally specify an expiration date. The mail is sent asynchronously via the internal mail service.
+- **Parameters**:  
+  - `title:string`: Mail title
+  - `contents:string`: Mail body contents
+  - `[expire_date:string]`: Optional expiration date string
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  me:send_system_mail("이벤트 보상", "이벤트 참가 보상입니다. 아이템을 확인하세요.")
+  ```
+
+---
 
 ## Dialog Functions
 <a id="dialog-functions-dialog"></a>
@@ -1988,6 +2182,91 @@ Provides functionality to get or set the character's detect ability.
   me:detect(true)  -- Enable detect
   ```
 
+---
+
+<a id="game-system-functions-world"></a>
+### world
+#### `world(name:string)`
+
+- **Description**:  
+  Shows the world map to the character and highlights the specified location by name. Returns true if the location was found and displayed, false otherwise.
+- **Parameters**:  
+  - `name:string`: Name of the world location to highlight
+- **Return Value**:  
+  - `boolean`: true if location found and world map shown, false otherwise
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local shown = me:world("국내성")
+  if not shown then
+      me:message("알 수 없는 지역입니다")
+  end
+  ```
+
+---
+
+<a id="game-system-functions-ad"></a>
+### ad
+#### `ad([width:number][, height:number][, url:string][, time:number])`
+
+- **Description**:  
+  Displays an advertisement popup window to the character with a URL.
+- **Parameters**:  
+  - `[width:number]`: Width of the popup in pixels (default: 300)
+  - `[height:number]`: Height of the popup in pixels (default: 120)
+  - `[url:string]`: URL to display in the popup (default: "http://www.google.com")
+  - `[time:number]`: Duration in seconds before auto-close (default: 60)
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  me:ad(400, 200, "http://example.com/event", 30)
+  ```
+
+---
+
+<a id="game-system-functions-web"></a>
+### web
+#### `web([type:number][, url:string][, message:string])`
+
+- **Description**:  
+  Opens a web page for the character with an optional message.
+- **Parameters**:  
+  - `[type:number]`: Web display type (default: 0)
+  - `[url:string]`: URL to open (default: "http://www.google.com")
+  - `[message:string]`: Message text to display (default: "default message")
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  me:web(0, "http://example.com", "이벤트 페이지")
+  ```
+
+---
+
+<a id="game-system-functions-reward"></a>
+### reward
+#### `reward(reward_id:string)`
+
+- **Description**:  
+  Applies a predefined reward to the character by reward ID from the reward configuration table. Returns true on success, false if the reward ID is not found.
+- **Parameters**:  
+  - `reward_id:string`: Reward configuration ID
+- **Return Value**:  
+  - `boolean`: true on success, false if reward ID not found
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  if me:reward("daily_login") then
+      me:message("보상을 받았습니다!")
+  else
+      me:message("보상을 찾을 수 없습니다.")
+  end
+  ```
+
+---
 
 ## Mob Functions
 <a id="mob-functions-spawn_mob"></a>
@@ -2103,6 +2382,29 @@ Provides functionality to get or set the character's detect ability.
 ---
 
 ## Spell Functions
+<a id="spell-functions-spell"></a>
+### spell
+#### `spell(name:string)`
+
+- **Description**:  
+  Finds a spell in the character's known spell list by name and returns the spell object. Returns nil if the character does not know the spell.
+- **Parameters**:  
+  - `name:string`: Name of the spell to find
+- **Return Value**:  
+  - `fb.game.spell|nil`: Spell object if the character knows it, nil otherwise
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local sp = me:spell("비영사천문")
+  if sp then
+      me:message("마법을 알고 있습니다: 지연 " .. sp:delay())
+  else
+      me:message("마법을 모릅니다")
+  end
+  ```
+
+---
+
 <a id="spell-functions-mkspell"></a>
 ### mkspell
 #### `mkspell(name:string)`
@@ -2238,23 +2540,75 @@ Provides functionality to remove spells from the character's spell list.
 
 ---
 
-<a id="quest-functions-can_start_quest"></a>
-### can_start_quest
-#### `can_start_quest(id:integer)`
+## Marriage Functions
+
+<a id="marriage-functions-marriage"></a>
+### marriage
+#### `marriage()`
 
 - **Description**:  
-  Checks if the character can start the specified quest.
+  Returns a table with the character's current marriage state, including whether they are married, spouse ID and name, divorce count, and whether they can remarry.
 - **Parameters**:  
-  - `id:integer`: Quest ID to check
+  - None
 - **Return Value**:  
-  - `boolean`: true if can start quest, false otherwise
+  - `table`: Table with fields `married` (boolean), `spouse_id` (number|nil), `spouse_name` (string), `divorce_count` (number), `can_remarry` (boolean)
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
-  if me:can_start_quest(1001) then
-      me:message("You can start this quest")
+  local m = me:marriage()
+  if m.married then
+      me:message("결혼 중: " .. m.spouse_name)
+  elseif m.can_remarry then
+      me:message("재혼 가능합니다")
+  end
+  ```
+
+---
+
+<a id="marriage-functions-marry"></a>
+### marry
+#### `marry(target:fb.game.character)`
+
+- **Description**:  
+  Initiates a marriage between this character and the target character. Returns an error string on failure, or nil on success.
+- **Parameters**:  
+  - `target:fb.game.character`: Character to marry
+- **Return Value**:  
+  - `string|nil`: Error message string on failure, nil on success
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local target = name2ch("운영자")
+  if target then
+      local err = me:marry(target)
+      if err then
+          me:message("결혼 실패: " .. err)
+      else
+          me:message("결혼 성공!")
+      end
+  end
+  ```
+
+---
+
+<a id="marriage-functions-divorce"></a>
+### divorce
+#### `divorce()`
+
+- **Description**:  
+  Initiates a divorce for the character. Returns an error string on failure, or nil on success.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `string|nil`: Error message string on failure, nil on success
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local err = me:divorce()
+  if err then
+      me:message("이혼 실패: " .. err)
   else
-      me:message("You cannot start this quest")
+      me:message("이혼 완료")
   end
   ```
 

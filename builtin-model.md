@@ -17,11 +17,15 @@ This document describes functions available to various model type objects.
   - [name](#fb-model-object-name)
   - [look](#fb-model-object-look)
   - [color](#fb-model-object-color)
+  - [appearance](#fb-model-object-appearance)
 - [fb.model.mob](#fb-model-mob)
   - [speed](#fb-model-mob-speed)
   - [size](#fb-model-mob-size)
   - [damage](#fb-model-mob-damage)
   - [drop](#fb-model-mob-drop)
+  - [exp](#fb-model-mob-exp)
+  - [script](#fb-model-mob-script)
+  - [on_spell_hit](#fb-model-mob-on_spell_hit)
 - [fb.model.npc](#fb-model-npc)
   - [sell](#fb-model-npc-sell)
   - [sell_price](#fb-model-npc-sell_price)
@@ -47,15 +51,6 @@ This document describes functions available to various model type objects.
   - [type](#fb-model-weapon-type)
 - [fb.model.equipment](#fb-model-equipment)
   - [dress](#fb-model-equipment-dress)
-- [fb.model.achievement](#fb-model-achievement)
-  - [id](#fb-model-achievement-id)
-  - [look](#fb-model-achievement-look)
-  - [color](#fb-model-achievement-color)
-  - [text](#fb-model-achievement-text)
-- [fb.model.quest](#fb-model-quest)
-  - [step](#fb-model-quest-step)
-  - [progress](#fb-model-quest-progress)
-  - [reward](#fb-model-quest-reward)
 ## fb.model.spell
 <a id="fb-model-spell-type"></a>
 ### type
@@ -308,6 +303,26 @@ This document describes functions available to various model type objects.
   me:message("Object color: " .. color_val)
   ```
 
+---
+
+<a id="fb-model-object-appearance"></a>
+### appearance
+#### `appearance()`
+
+- **Description**:  
+  Returns the appearance value of the object model, representing extended visual information.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Appearance value
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local obj_model = me:model()
+  local appearance = obj_model:appearance()
+  me:message("Object appearance: " .. tostring(appearance))
+  ```
+
 ## fb.model.mob
 <a id="fb-model-mob-speed"></a>
 ### speed
@@ -386,6 +401,70 @@ This document describes functions available to various model type objects.
   local drop_table = mob_model:drop()
   for _, drop_item in pairs(drop_table) do
       me:message("Drops: " .. drop_item.name)
+  end
+  ```
+
+---
+
+<a id="fb-model-mob-exp"></a>
+### exp
+#### `exp()`
+
+- **Description**:  
+  Returns the experience points granted when this mob is defeated.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Experience points
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local mob_model = name2mob("다람쥐")
+  local exp = mob_model:exp()
+  me:message("Mob EXP: " .. exp)
+  ```
+
+---
+
+<a id="fb-model-mob-script"></a>
+### script
+#### `script()`
+
+- **Description**:  
+  Returns the script file path associated with this mob model, if any.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `string|nil`: Script file path or nil if no script is assigned
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local mob_model = name2mob("다람쥐")
+  local script_path = mob_model:script()
+  if script_path then
+      me:message("Mob script: " .. script_path)
+  end
+  ```
+
+---
+
+<a id="fb-model-mob-on_spell_hit"></a>
+### on_spell_hit
+#### `on_spell_hit()`
+
+- **Description**:  
+  Returns the on-spell-hit script or handler information for this mob model, defining special behavior when the mob is hit by a spell.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `string|nil`: On-spell-hit handler path or nil if not defined
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local mob_model = name2mob("다람쥐")
+  local handler = mob_model:on_spell_hit()
+  if handler then
+      me:message("Has spell hit handler: " .. handler)
   end
   ```
 
@@ -800,151 +879,3 @@ This document describes functions available to various model type objects.
   end
   ```
 
----
-
-## fb.model.achievement
-<a id="fb-model-achievement-id"></a>
-### id
-#### `id()`
-
-- **Description**:  
-  Returns the unique ID of the achievement.
-- **Parameters**:  
-  - None
-- **Return Value**:  
-  - `number`: Achievement ID
-- **Example**:  
-  ```lua
-  -- This is a real usage example from game scripts
-  local achievement_model = me:achievement('첫번째업적'):model()
-  local achievement_id = achievement_model:id()
-  me:message("Achievement ID: " .. achievement_id)
-  ```
-
----
-
-<a id="fb-model-achievement-look"></a>
-### look
-#### `look()`
-
-- **Description**:  
-  Returns the look/appearance ID of the achievement.
-- **Parameters**:  
-  - None
-- **Return Value**:  
-  - `number`: Look ID
-- **Example**:  
-  ```lua
-  -- This is a real usage example from game scripts
-  local achievement_model = me:achievement('첫번째업적'):model()
-  local look_id = achievement_model:look()
-  me:message("Achievement look: " .. look_id)
-  ```
-
----
-
-<a id="fb-model-achievement-color"></a>
-### color
-#### `color()`
-
-- **Description**:  
-  Returns the color value of the achievement.
-- **Parameters**:  
-  - None
-- **Return Value**:  
-  - `number`: Color value
-- **Example**:  
-  ```lua
-  -- This is a real usage example from game scripts
-  local achievement_model = me:achievement('첫번째업적'):model()
-  local color_val = achievement_model:color()
-  me:message("Achievement color: " .. color_val)
-  ```
-
----
-
-<a id="fb-model-achievement-text"></a>
-### text
-#### `text()`
-
-- **Description**:  
-  Returns the description text of the achievement.
-- **Parameters**:  
-  - None
-- **Return Value**:  
-  - `string`: Achievement description
-- **Example**:  
-  ```lua
-  -- This is a real usage example from game scripts
-  local achievement_model = me:achievement('첫번째업적'):model()
-  local achievement_text = achievement_model:text()
-  me:message("Achievement: " .. achievement_text)
-  ```
-
-## fb.model.quest
-<a id="fb-model-quest-step"></a>
-### step
-#### `step()`
-
-- **Description**:  
-  Returns the total number of steps in the quest.
-- **Parameters**:  
-  - None
-- **Return Value**:  
-  - `integer`: Total number of steps
-- **Example**:  
-  ```lua
-  -- This is a real usage example from game scripts
-  local quest = me:quest(1001)
-  if quest then
-      local model = quest:model()
-      local total_steps = model:step()
-      me:message("Total steps: " .. total_steps)
-  end
-  ```
-
----
-
-<a id="fb-model-quest-progress"></a>
-### progress
-#### `progress()`
-
-- **Description**:  
-  Returns the target progress value for the current step.
-- **Parameters**:  
-  - None
-- **Return Value**:  
-  - `integer`: Target progress value
-- **Example**:  
-  ```lua
-  -- This is a real usage example from game scripts
-  local quest = me:quest(1001)
-  if quest then
-      local model = quest:model()
-      local target_progress = model:progress()
-      me:message("Target progress: " .. target_progress)
-  end
-  ```
-
----
-
-<a id="fb-model-quest-reward"></a>
-### reward
-#### `reward()`
-
-- **Description**:  
-  Returns the reward information for the quest.
-- **Parameters**:  
-  - None
-- **Return Value**:  
-  - `string`: Reward information
-- **Example**:  
-  ```lua
-  -- This is a real usage example from game scripts
-  local quest = me:quest(1001)
-  if quest then
-      local model = quest:model()
-      local reward = model:reward()
-      me:message("Reward: " .. reward)
-  end
-  ``` 

@@ -1,26 +1,30 @@
 ## Built-in Functions Documentation (Achievement)
 
-This document describes functions available to achievement type objects.
+This document describes functions available to achievement type objects (`fb.game.achievement`).
 
-- [model](#model)
+- [id](#id)
 - [text](#text)
+- [icon](#icon)
+- [color](#color)
 
 ---
 
-### model
-#### `model()`
+### id
+#### `id()`
 
 - **Description**:  
-  Returns the model object (`fb.model.achievement`) that the achievement object references.
+  Returns the unique ID of the achievement.
 - **Parameters**:  
   - None
 - **Return Value**:  
-  - `fb.model.achievement`:  Achievement model object
+  - `number`: Achievement ID
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
-  local model = achievement:model()
-  me:message("Achievement: " .. model:name())
+  local ach = me:achievement(1)
+  if ach then
+      me:message("Achievement ID: " .. ach:id())
+  end
   ```
 
 ---
@@ -29,14 +33,56 @@ This document describes functions available to achievement type objects.
 #### `text()`
 
 - **Description**:  
-  Returns the text of the achievement. If there is custom text set on the achievement object, returns that; otherwise returns the model's default text.
+  Returns the text associated with the achievement. If custom text has been set on this achievement instance, returns that; otherwise returns the default text.
 - **Parameters**:  
   - None
 - **Return Value**:  
-  - `string`:  Achievement text (custom text or model text)
+  - `string`: Achievement text
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
-  local text = achievement:text()
-  me:message("Achievement: " .. text)
+  local ach = me:achievement(1)
+  if ach then
+      me:message("Achievement: " .. ach:text())
+  end
+  ```
+
+---
+
+### icon
+#### `icon()`
+
+- **Description**:  
+  Returns the icon ID of the achievement.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Achievement icon ID
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local ach = me:achievement(1)
+  if ach then
+      me:message("Achievement icon: " .. ach:icon())
+  end
+  ```
+
+---
+
+### color
+#### `color()`
+
+- **Description**:  
+  Returns the color value of the achievement.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Achievement color value
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local ach = me:achievement(1)
+  if ach then
+      me:message("Achievement color: " .. ach:color())
+  end
   ```

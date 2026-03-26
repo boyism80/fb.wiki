@@ -24,6 +24,8 @@ This document describes functions available to object type objects (base class f
 - [thread](#thread)
 - [near](#near)
 - [hidden](#hidden)
+- [script](#script)
+- [appearance](#appearance)
 - [__eq (==)](#eq)
 - [__tostring](#tostring)
 - [destroy](#destroy)
@@ -515,6 +517,44 @@ Provides functionality to get or set the object's hidden state.
   ```lua
   -- This is a real usage example from game scripts
   me:hidden(true)  -- Hide the object
+  ```
+
+---
+
+<a id="script"></a>
+### script
+#### `script(file:string, func:string[, ...])`
+
+- **Description**:  
+  Runs a Lua function from a specified script file on the object. Additional arguments after `func` are passed to the called function. Supports yielding for cross-thread execution.
+- **Parameters**:  
+  - `file:string`: Path to the Lua script file (relative to scripts/)
+  - `func:string`: Name of the function to call within the file
+  - `...`: Additional arguments forwarded to the called function
+- **Return Value**:  
+  - Varies based on the called function's return values
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  me:script("npc/낙랑.lua", "on_interact", me)
+  ```
+
+---
+
+<a id="appearance"></a>
+### appearance
+#### `appearance()`
+
+- **Description**:  
+  Returns the appearance data of the object as a Lua value. The structure of the returned data depends on the object type.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - Appearance data pushed to Lua (format depends on object type)
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local app = me:appearance()
   ```
 
 ---

@@ -15,6 +15,7 @@ This document describes functions available to map type objects.
 - [belows](#belows)
 - [tile](#tile)
 - [at](#at)
+- [block](#block)
 - [bulk_update](#bulk_update)
 
 ---
@@ -300,6 +301,46 @@ Provides functionality to get or set tile information at a specified position.
   if character then
       me:message("Character found: " .. character:name())
   end
+  ```
+
+---
+
+<a id="block"></a>
+### block
+Provides functionality to query or set the blocked state of a tile position.
+
+#### `block(x:number, y:number)`
+- **Description**:  
+  Returns whether the tile at the specified position is currently blocked.
+- **Parameters**:  
+  - `x:number`: X coordinate of the tile
+  - `y:number`: Y coordinate of the tile
+- **Return Value**:  
+  - `boolean`: true if the tile is blocked, false otherwise
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local map = me:map()
+  if map:block(10, 20) then
+      me:message("해당 위치는 막혀있습니다")
+  end
+  ```
+
+#### `block(x:number, y:number, option:boolean)`
+- **Description**:  
+  Sets the blocked state of the tile at the specified position. Returns true if the operation succeeded, false otherwise.
+- **Parameters**:  
+  - `x:number`: X coordinate of the tile
+  - `y:number`: Y coordinate of the tile
+  - `option:boolean`: true to block the tile, false to unblock
+- **Return Value**:  
+  - `boolean`: true if the operation succeeded, false otherwise
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local map = me:map()
+  map:block(10, 20, true)   -- block the tile
+  map:block(10, 20, false)  -- unblock the tile
   ```
 
 ---

@@ -51,6 +51,7 @@ This document describes functions available to life type objects (characters, mo
 - [buff_hit](#buff_hit)
 - [hit](#hit)
 - [normal_attack_damage](#normal_attack_damage)
+- [update](#update)
 
 ---
 
@@ -798,6 +799,438 @@ Provides functionality to get or set the life object's STR buff value.
 
 ---
 
+### str
+#### `str()`
+
+- **Description**:  
+  Returns the total strength value (base + buff combined).
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Total strength value
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local total_str = me:str()
+  me:message("Total STR: " .. total_str)
+  ```
+
+---
+
+### base_dex
+Provides functionality to get the base dexterity value.
+
+#### `base_dex()`
+- **Description**:  
+  Returns the base dexterity value (without buffs).
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Base dexterity value
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local base_dex = me:base_dex()
+  me:message("Base DEX: " .. base_dex)
+  ```
+
+---
+
+### buff_dex
+Provides functionality to get or set the DEX buff value.
+
+#### `buff_dex()`
+- **Description**:  
+  Returns the current DEX buff value.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Current DEX buff value
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local buff = me:buff_dex()
+  me:message("DEX buff: " .. buff)
+  ```
+
+#### `buff_dex(value:number)`
+- **Description**:  
+  Sets the DEX buff value.
+- **Parameters**:  
+  - `value:number`: DEX buff to set
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  me:buff_dex(5)
+  ```
+
+---
+
+### dex
+#### `dex()`
+
+- **Description**:  
+  Returns the total dexterity value (base + buff combined).
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Total dexterity value
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local total_dex = me:dex()
+  me:message("Total DEX: " .. total_dex)
+  ```
+
+---
+
+### base_int
+Provides functionality to get the base intelligence value.
+
+#### `base_int()`
+- **Description**:  
+  Returns the base intelligence value (without buffs).
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Base intelligence value
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local base_int = me:base_int()
+  me:message("Base INT: " .. base_int)
+  ```
+
+---
+
+### buff_int
+Provides functionality to get or set the INT buff value.
+
+#### `buff_int()`
+- **Description**:  
+  Returns the current INT buff value.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Current INT buff value
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local buff = me:buff_int()
+  me:message("INT buff: " .. buff)
+  ```
+
+#### `buff_int(value:number)`
+- **Description**:  
+  Sets the INT buff value.
+- **Parameters**:  
+  - `value:number`: INT buff to set
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  me:buff_int(10)
+  ```
+
+---
+
+### int
+#### `int()`
+
+- **Description**:  
+  Returns the total intelligence value (base + buff combined). Note: the Lua function name is `int`.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Total intelligence value
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local total_int = me:int()
+  me:message("Total INT: " .. total_int)
+  ```
+
+---
+
+### base_phydef
+Provides functionality to get the base physical defense value.
+
+#### `base_phydef()`
+- **Description**:  
+  Returns the base physical defense value (without buffs).
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Base physical defense value
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local base_phydef = me:base_phydef()
+  me:message("Base PHYDEF: " .. base_phydef)
+  ```
+
+---
+
+### buff_phydef
+Provides functionality to get or set the physical defense buff value.
+
+#### `buff_phydef()`
+- **Description**:  
+  Returns the current physical defense buff value.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Current physical defense buff value
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local buff = me:buff_phydef()
+  me:message("PHYDEF buff: " .. buff)
+  ```
+
+#### `buff_phydef(value:number)`
+- **Description**:  
+  Sets the physical defense buff value.
+- **Parameters**:  
+  - `value:number`: Physical defense buff to set
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  me:buff_phydef(15)
+  ```
+
+---
+
+### phydef
+#### `phydef()`
+
+- **Description**:  
+  Returns the total physical defense value (base + buff combined).
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Total physical defense value
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local total_phydef = me:phydef()
+  me:message("Total PHYDEF: " .. total_phydef)
+  ```
+
+---
+
+### base_magdef
+Provides functionality to get the base magical defense value.
+
+#### `base_magdef()`
+- **Description**:  
+  Returns the base magical defense value (without buffs).
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Base magical defense value
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local base_magdef = me:base_magdef()
+  me:message("Base MAGDEF: " .. base_magdef)
+  ```
+
+---
+
+### buff_magdef
+Provides functionality to get or set the magical defense buff value.
+
+#### `buff_magdef()`
+- **Description**:  
+  Returns the current magical defense buff value.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Current magical defense buff value
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local buff = me:buff_magdef()
+  me:message("MAGDEF buff: " .. buff)
+  ```
+
+#### `buff_magdef(value:number)`
+- **Description**:  
+  Sets the magical defense buff value.
+- **Parameters**:  
+  - `value:number`: Magical defense buff to set
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  me:buff_magdef(10)
+  ```
+
+---
+
+### magdef
+#### `magdef()`
+
+- **Description**:  
+  Returns the total magical defense value (base + buff combined).
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Total magical defense value
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local total_magdef = me:magdef()
+  me:message("Total MAGDEF: " .. total_magdef)
+  ```
+
+---
+
+### base_dam
+Provides functionality to get the base damage bonus value.
+
+#### `base_dam()`
+- **Description**:  
+  Returns the base damage bonus value (without buffs).
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Base damage bonus value
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local base_dam = me:base_dam()
+  me:message("Base DAM: " .. base_dam)
+  ```
+
+---
+
+### buff_dam
+Provides functionality to get or set the damage bonus buff value.
+
+#### `buff_dam()`
+- **Description**:  
+  Returns the current damage bonus buff value.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Current damage bonus buff value
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local buff = me:buff_dam()
+  me:message("DAM buff: " .. buff)
+  ```
+
+#### `buff_dam(value:number)`
+- **Description**:  
+  Sets the damage bonus buff value.
+- **Parameters**:  
+  - `value:number`: Damage bonus buff to set
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  me:buff_dam(5)
+  ```
+
+---
+
+### dam
+#### `dam()`
+
+- **Description**:  
+  Returns the total damage bonus value (base + buff combined).
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Total damage bonus value
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local total_dam = me:dam()
+  me:message("Total DAM: " .. total_dam)
+  ```
+
+---
+
+### base_hit
+Provides functionality to get the base hit rate value.
+
+#### `base_hit()`
+- **Description**:  
+  Returns the base hit rate value (without buffs).
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Base hit rate value
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local base_hit = me:base_hit()
+  me:message("Base HIT: " .. base_hit)
+  ```
+
+---
+
+### buff_hit
+Provides functionality to get or set the hit rate buff value.
+
+#### `buff_hit()`
+- **Description**:  
+  Returns the current hit rate buff value.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Current hit rate buff value
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local buff = me:buff_hit()
+  me:message("HIT buff: " .. buff)
+  ```
+
+#### `buff_hit(value:number)`
+- **Description**:  
+  Sets the hit rate buff value.
+- **Parameters**:  
+  - `value:number`: Hit rate buff to set
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  me:buff_hit(3)
+  ```
+
+---
+
+### hit
+#### `hit()`
+
+- **Description**:  
+  Returns the total hit rate value (base + buff combined).
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Total hit rate value
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local total_hit = me:hit()
+  me:message("Total HIT: " .. total_hit)
+  ```
+
+---
+
 <a id="normal_attack_damage"></a>
 ### normal_attack_damage
 #### `normal_attack_damage([size:MOB_SIZE])`
@@ -815,4 +1248,23 @@ Provides functionality to get or set the life object's STR buff value.
   local damage_large = me:normal_attack_damage(MOB_SIZE.LARGE)
   me:message("Damage to small: " .. damage_small)
   me:message("Damage to large: " .. damage_large)
+  ```
+
+---
+
+<a id="update"></a>
+### update
+#### `update([level:UPDATE_STATE_LEVEL])`
+
+- **Description**:  
+  Sends a stat update packet to synchronize the life object's current stats with the client. By default updates HP/MP and base stats. The optional level parameter controls which stats are sent.
+- **Parameters**:  
+  - `[level:UPDATE_STATE_LEVEL]`: Update level flags (default: HP_MP | BASED)
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  me:base_str(me:base_str() + 5)
+  me:update()
   ```
