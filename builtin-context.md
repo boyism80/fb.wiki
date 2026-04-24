@@ -7,6 +7,8 @@ This document describes global context functions available in the game environme
   - [seed](#seed)
   - [sleep](#sleep)
   - [now](#now)
+  - [time_forward](#time_forward)
+  - [time_backward](#time_backward)
   - [datetime](#datetime)
   - [gv](#gv)
 - [Lookup Functions by Name](#lookup-functions-by-name)
@@ -127,6 +129,84 @@ This document describes global context functions available in the game environme
   sleep(5000)
   local elapsed = now() - start_time
   me:message("Elapsed: " .. elapsed .. " seconds")
+  ```
+
+#### `now(datetime:string)`
+
+- **Description**:  
+  Sets the virtual current server time to the provided datetime string. This request is sent to the internal server and propagated to all relevant servers in the same world through MQ.
+- **Parameters**:  
+  - `datetime:string`: Target datetime string in `YYYY-MM-DD HH:MM:SS` format
+- **Return Value**:  
+  - `boolean`: Returns `true` on success
+  - `boolean, string`: Returns `false` and an error message on failure
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local success, error_message = now("2026-06-18 12:00:00")
+  if not success then
+      me:message("Failed to set time: " .. (error_message or "unknown error"))
+  end
+  ```
+
+#### `now("reset")`
+
+- **Description**:  
+  Resets the virtual time offset so server time returns to real system time. This request is sent to the internal server and propagated through MQ.
+- **Parameters**:  
+  - `"reset"`: Literal string to request offset reset
+- **Return Value**:  
+  - `boolean`: Returns `true` on success
+  - `boolean, string`: Returns `false` and an error message on failure
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local success, error_message = now("reset")
+  if not success then
+      me:message("Failed to reset time offset: " .. (error_message or "unknown error"))
+  end
+  ```
+
+---
+
+### time_forward
+#### `time_forward(span:string)`
+
+- **Description**:  
+  Moves virtual server time forward by the given timespan. The timespan is parsed in C++, converted to a target datetime, then sent to the internal server for world-wide MQ propagation.
+- **Parameters**:  
+  - `span:string`: Timespan string (examples: `10.12:30:00`, `12:30:00`)
+- **Return Value**:  
+  - `boolean`: Returns `true` on success
+  - `boolean, string`: Returns `false` and an error message on failure
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local success, error_message = time_forward("12:30:00")
+  if not success then
+      me:message("time_forward failed: " .. (error_message or "unknown error"))
+  end
+  ```
+
+---
+
+### time_backward
+#### `time_backward(span:string)`
+
+- **Description**:  
+  Moves virtual server time backward by the given timespan. The timespan is parsed in C++, converted to a target datetime, then sent to the internal server for world-wide MQ propagation.
+- **Parameters**:  
+  - `span:string`: Timespan string (examples: `10.12:30:00`, `12:30:00`)
+- **Return Value**:  
+  - `boolean`: Returns `true` on success
+  - `boolean, string`: Returns `false` and an error message on failure
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local success, error_message = time_backward("1.00:00:00")
+  if not success then
+      me:message("time_backward failed: " .. (error_message or "unknown error"))
+  end
   ```
 
 ---
