@@ -10,7 +10,7 @@ This document describes global context functions available in the game environme
   - [time_forward](#time_forward)
   - [time_backward](#time_backward)
   - [datetime](#datetime)
-  - [gv](#gv)
+  - [property](#property)
 - [Lookup Functions by Name](#lookup-functions-by-name)
   - [name2mob](#name2mob)
   - [name2spell](#name2spell)
@@ -232,41 +232,41 @@ This document describes global context functions available in the game environme
 
 ---
 
-### gv
-Provides access to global server variables shared across all scripts. Values can be strings, numbers, or booleans.
+### property
+Provides access to server properties shared across all scripts. Values can be strings, numbers, or booleans. Properties are stored in memory for the server process lifetime only.
 
-#### `gv(key:string)`
+#### `property(key:string)`
 
 - **Description**:  
-  Gets the value of a global variable by key.
+  Gets the value of a server property by key.
 - **Parameters**:  
-  - `key:string`: Variable key name
+  - `key:string`: Property key name
 - **Return Value**:  
   - `string|number|boolean|nil`: Stored value or nil if key does not exist
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
-  local val = gv("event_active")
+  local val = property("event_active")
   if val then
       me:message("이벤트가 진행 중입니다")
   end
   ```
 
-#### `gv(key:string, value:string|number|boolean|nil)`
+#### `property(key:string, value:string|number|boolean)`
 
 - **Description**:  
-  Sets the value of a global variable by key. Pass nil to clear the variable.
+  Sets the value of a server property by key.
 - **Parameters**:  
-  - `key:string`: Variable key name
-  - `value:string|number|boolean|nil`: Value to store (nil clears the key)
+  - `key:string`: Property key name
+  - `value:string|number|boolean`: Value to store
 - **Return Value**:  
   - None
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
-  gv("event_active", true)
-  gv("event_score", 100)
-  gv("event_name", "봄맞이 이벤트")
+  property("event_active", true)
+  property("event_score", 100)
+  property("event_name", "봄맞이 이벤트")
   ```
 
 ---
