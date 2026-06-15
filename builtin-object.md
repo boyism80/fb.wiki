@@ -325,7 +325,7 @@ Provides functionality to get or set the object's map.
 - **Parameters**:  
   - None
 - **Return Value**:  
-  - `fb.game.map`: Map object
+  - `fb.game.map|nil`: Map object, or nil if the object is not on a map
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
@@ -333,20 +333,49 @@ Provides functionality to get or set the object's map.
   me:message("Current map: " .. current_map:model():name())
   ```
 
-#### `map(map, position)`
+#### `map(map [, position] [, option])`
 - **Description**:  
-  Moves the object to a different map at the specified position.
+  Moves the object to a different map. This call yields until the map change completes and returns whether it succeeded.
 - **Parameters**:  
-  - `map`: Target map object or map name
-  - `position`: Target position (x, y coordinates or table)
+  - `map`: Target map as map id (`number`), map name (`string`), `fb.game.map`, or `fb.model.map`
+  - `[position]`: Optional destination coordinates
+    - `{x, y}` table with numeric indices 1 and 2
+    - `x, y` as two consecutive number arguments
+    - `nil` to skip position explicitly (teleport DSL) before `option`
+    - Omitted to use teleport DSL
+  - `[option]`: Optional table placed immediately after `position` (3rd or 4th argument overall)
+    - `callback:function`: Runs only after a successful map change
+    - `notify:boolean`: Whether to notify nearby objects (default: `true`)
+    - If the first table after `map` is not a `{x, y}` position table, it is treated as `option`
 - **Return Value**:  
-  - None
+  - `boolean`: `true` if the map change succeeded, otherwise `false`
+- **Callback timing**:  
+  - Local warp: runs after the character enters the destination map on the same server
+  - Cross-server warp: runs after transfer HTTP succeeds, before disconnect
+  - If the warp or transfer fails, `callback` is not executed
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
-  local target_map = context:name2map("국내성")
-  me:map(target_map, {100, 100})
+  me:map("국내성", {100, 100})
+  me:map("국내성", 100, 100)
+
+  me:map(map_id, nil, {
+      callback = function()
+          me:exchange(
+              { ['item'] = { ['낙랑의두루마리1'] = 1 } },
+              { ['item'] = { ['낙랑의두루마리2'] = 1 } }
+          )
+      end,
+  })
+
+  me:map(map_id, {
+      callback = function()
+          me:rmitem('낙랑의두루마리1', 1)
+      end,
+  })
   ```
+- **Note**:  
+  Do not rely on code after `:map(...)` for post-warp logic on cross-server transfers. Put inventory or quest changes in `option.callback` instead.
 
 ---
 
