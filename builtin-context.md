@@ -28,7 +28,6 @@ This document describes global context functions available in the game environme
 - [Pursuit/Commerce Functions](#pursuit-commerce-functions)
   - [pursuit_sell](#pursuit_sell)
   - [pursuit_sell_price](#pursuit_sell_price)
-  - [pursuit_sell_name](#pursuit_sell_name)
   - [pursuit_buy](#pursuit_buy)
 - [Server Management](#server-management)
   - [broadcast](#broadcast)
@@ -517,80 +516,71 @@ Provides access to server properties shared across all scripts. Values can be st
 
 ## Pursuit/Commerce Functions
 
+Sell and buy tables are referenced by ID from the NPC model (`fb.model.npc:sell()`, `fb.model.npc:buy()`).  
+The sell table has no group name field. If an NPC offers multiple sell categories, the NPC script should use `lib.npc.shop` with `lib.npc.show_sell_menu(me, npc, categories)` where `categories` is an ordered array of `{ label, sell_id }` pairs.
+
 ### pursuit_sell
-#### `pursuit_sell(pursuit_id:number)`
+#### `pursuit_sell(sell_id:number)`
 
 - **Description**:  
-  Gets the list of items that can be sold for a specific pursuit/profession.
+  Gets the list of items and prices for a sell table row ID.
 - **Parameters**:  
-  - `pursuit_id:number`:  Pursuit/profession ID (nil for all)
+  - `sell_id:number`: Sell table row ID
 - **Return Value**:  
-  - `table`:  Table containing sellable items for the pursuit
+  - `table`: Array of `{item, price}` pairs (`item` is `fb.model.item`, `price` is `number`)
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
-  for _, pair in pairs(pursuit_sell(sell)) do
-      me:message("Can sell: " .. pair.name)
+  local sell_ids = npc:model():sell()
+  if #sell_ids > 0 then
+      for _, pair in pairs(pursuit_sell(sell_ids[1])) do
+          local item, price = table.unpack(pair)
+          me:message(item:name() .. " " .. price)
+      end
   end
   ```
 
 ---
 
 ### pursuit_buy
-#### `pursuit_buy(pursuit_id:number)`
+#### `pursuit_buy(buy_id:number)`
 
 - **Description**:  
-  Gets the list of items that can be bought for a specific pursuit/profession.
+  Gets the list of items and prices for a buy table row ID.
 - **Parameters**:  
-  - `pursuit_id:number`:  Pursuit/profession ID (nil for all)
+  - `buy_id:number`: Buy table row ID
 - **Return Value**:  
-  - `table`:  Table containing buyable items for the pursuit
+  - `table`: Array of `{item, price}` pairs (`item` is `fb.model.item`, `price` is `number`)
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
-  for _, pair in pairs(pursuit_buy(npc:model():buy())) do
-      me:message("Can buy: " .. pair.name)
+  local buy_id = npc:model():buy()
+  if buy_id ~= nil then
+      for _, pair in pairs(pursuit_buy(buy_id)) do
+          local item, price = table.unpack(pair)
+          me:message(item:name() .. " " .. price)
+      end
   end
   ```
 
 ---
 
 ### pursuit_sell_price
-#### `pursuit_sell_price(pursuit_id:number, item_name:string)`
+#### `pursuit_sell_price(sell_id:number, item_name:string)`
 
 - **Description**:  
-  Gets the selling price of a specific item for a pursuit/profession.
+  Gets the selling price of a specific item in a sell table row.
 - **Parameters**:  
-  - `pursuit_id:number`: Pursuit/profession ID
+  - `sell_id:number`: Sell table row ID
   - `item_name:string`: Name of the item
 - **Return Value**:  
   - `number|nil`: Selling price or nil if not found
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
-  local price = pursuit_sell_price(npc:model():sell(), "도토리")
+  local price = pursuit_sell_price(2, "도토리")
   if price then
       me:message("Sell price: " .. price)
-  end
-  ```
-
----
-
-### pursuit_sell_name
-#### `pursuit_sell_name(pursuit_id:number)`
-
-- **Description**:  
-  Gets the group name for a pursuit/profession selling category.
-- **Parameters**:  
-  - `pursuit_id:number`: Pursuit/profession ID
-- **Return Value**:  
-  - `string|nil`: Group name or nil if not found
-- **Example**:  
-  ```lua
-  -- This is a real usage example from game scripts
-  local group_name = pursuit_sell_name(npc:model():sell())
-  if group_name then
-      me:message("Selling group: " .. group_name)
   end
   ```
 

@@ -474,17 +474,20 @@ This document describes functions available to various model type objects.
 #### `sell()`
 
 - **Description**:  
-  Returns the list of items that the NPC sells.
+  Returns the sell table row IDs assigned to this NPC. Each ID refers to a row in the sell data table (a list of items the NPC sells to the player). Use `pursuit_sell(sell_id)` to resolve items and prices. Category labels are not stored in the sell table; NPC scripts handle multi-category menus with `me:list(...)` and pass the selected ID to `lib.npc.show_sell_menu`.
 - **Parameters**:  
   - None
 - **Return Value**:  
-  - `table`: Table of sellable items
+  - `table`: 1-based array of sell table row IDs (`number`)
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
-  local npc_model = name2npc("낙랑")
-  for _, sell_item in pairs(npc_model:sell()) do
-      me:message("NPC sells: " .. sell_item.name)
+  local npc_model = name2npc("예쁜이")
+  for _, sell_id in ipairs(npc_model:sell()) do
+      for _, pair in pairs(pursuit_sell(sell_id)) do
+          local item, price = table.unpack(pair)
+          me:message(item:name() .. " " .. price)
+      end
   end
   ```
 
@@ -495,7 +498,7 @@ This document describes functions available to various model type objects.
 #### `sell_price(item_name:string)`
 
 - **Description**:  
-  Returns the selling price of a specific item.
+  Returns the selling price of a specific item. Searches all sell table rows referenced by this NPC.
 - **Parameters**:  
   - `item_name:string`: Name of the item
 - **Return Value**:  
@@ -503,7 +506,7 @@ This document describes functions available to various model type objects.
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
-  local npc_model = name2npc("낙랑")
+  local npc_model = name2npc("옥이")
   local price = npc_model:sell_price("도토리")
   if price then
       me:message("Sell price: " .. price)
@@ -517,17 +520,21 @@ This document describes functions available to various model type objects.
 #### `buy()`
 
 - **Description**:  
-  Returns the list of items that the NPC buys.
+  Returns the buy table row ID assigned to this NPC, or nil if the NPC does not buy items. Use `pursuit_buy(buy_id)` to resolve items and prices.
 - **Parameters**:  
   - None
 - **Return Value**:  
-  - `table`: Table of buyable items
+  - `number|nil`: Buy table row ID
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
-  local npc_model = name2npc("낙랑")
-  for _, buy_item in pairs(npc_model:buy()) do
-      me:message("NPC buys: " .. buy_item.name)
+  local npc_model = name2npc("옥이")
+  local buy_id = npc_model:buy()
+  if buy_id ~= nil then
+      for _, pair in pairs(pursuit_buy(buy_id)) do
+          local item, price = table.unpack(pair)
+          me:message(item:name() .. " " .. price)
+      end
   end
   ```
 
