@@ -6,14 +6,14 @@ fb combines C++ real-time services with C# HTTP backend services.
 |---------|----------|------|
 | Gateway, Login, Game, Bot | C++20 | Client-facing TCP servers |
 | Internal, Marketplace, Write-back, Log, Admin Tool | C# / .NET 8 | HTTP backend and background workers |
-| `server/fb` | C++ | Shared library (threading, AMQP, HTTP client) |
+| `server/fb` | C++20 | Shared library (threading, AMQP, HTTP client) |
 | `server/http` | C# | Shared library (DB, Redis, MQ, migrations) — not a standalone process |
 
 ## Protocols and infrastructure
 
 | Layer | Technology |
 |-------|------------|
-| Client protocol | TCP + FlatBuffer |
+| Client protocol | TCP + raw binary |
 | Service-to-service API | HTTP + FlatBuffer |
 | Events and write-back | RabbitMQ |
 | Hot data cache | Redis |
