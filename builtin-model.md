@@ -24,8 +24,6 @@ This document describes functions available to various model type objects.
   - [damage](#fb-model-mob-damage)
   - [drop](#fb-model-mob-drop)
   - [exp](#fb-model-mob-exp)
-  - [script](#fb-model-mob-script)
-  - [on_spell_hit](#fb-model-mob-on_spell_hit)
 - [fb.model.npc](#fb-model-npc)
   - [sell](#fb-model-npc-sell)
   - [sell_price](#fb-model-npc-sell_price)
@@ -44,6 +42,7 @@ This document describes functions available to various model type objects.
   - [repair_price](#fb-model-item-repair_price)
   - [rename_price](#fb-model-item-rename_price)
   - [storage_fee](#fb-model-item-storage_fee)
+  - [trade](#fb-model-item-trade)
 - [fb.model.weapon](#fb-model-weapon)
   - [damage_small](#fb-model-weapon-damage_small)
   - [damage_large](#fb-model-weapon-damage_large)
@@ -426,48 +425,6 @@ This document describes functions available to various model type objects.
 
 ---
 
-<a id="fb-model-mob-script"></a>
-### script
-#### `script()`
-
-- **Description**:  
-  Returns the script file path associated with this mob model, if any.
-- **Parameters**:  
-  - None
-- **Return Value**:  
-  - `string|nil`: Script file path or nil if no script is assigned
-- **Example**:  
-  ```lua
-  -- This is a real usage example from game scripts
-  local mob_model = name2mob("다람쥐")
-  local script_path = mob_model:script()
-  if script_path then
-      me:message("Mob script: " .. script_path)
-  end
-  ```
-
----
-
-<a id="fb-model-mob-on_spell_hit"></a>
-### on_spell_hit
-#### `on_spell_hit()`
-
-- **Description**:  
-  Returns the on-spell-hit script or handler information for this mob model, defining special behavior when the mob is hit by a spell.
-- **Parameters**:  
-  - None
-- **Return Value**:  
-  - `string|nil`: On-spell-hit handler path or nil if not defined
-- **Example**:  
-  ```lua
-  -- This is a real usage example from game scripts
-  local mob_model = name2mob("다람쥐")
-  local handler = mob_model:on_spell_hit()
-  if handler then
-      me:message("Has spell hit handler: " .. handler)
-  end
-  ```
-
 ## fb.model.npc
 <a id="fb-model-npc-sell"></a>
 ### sell
@@ -781,6 +738,27 @@ This document describes functions available to various model type objects.
   local item_model = name2item("목검")
   local storage_fee = item_model:storage_fee()
   me:message("Storage fee: " .. storage_fee)
+  ```
+
+---
+
+<a id="fb-model-item-trade"></a>
+### trade
+#### `trade()`
+
+- **Description**:  
+  Returns whether the item model can be traded between players or listed on the marketplace.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `boolean`: `true` if the item is tradeable, `false` otherwise
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local item_model = name2item("도토리")
+  if item_model:trade() then
+      me:message("This item can be traded")
+  end
   ```
 
 ## fb.model.weapon

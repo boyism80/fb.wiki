@@ -232,12 +232,26 @@ Provides functionality to get or set the life object's MP.
 ---
 
 ### spell
-#### `spell(name_or_slot)`
+Provides functionality to get a known spell by slot index, name, or model.
 
+#### `spell(slot:number)`
 - **Description**:  
-  Gets a spell by name or slot index.
+  Returns the spell in the given slot index.
 - **Parameters**:  
-  - `name_or_slot`: Spell name (string) or slot index (number)
+  - `slot:number`: Spell slot index
+- **Return Value**:  
+  - `fb.game.spell|nil`: Spell object or nil if the slot is empty
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local spell = me:spell(1)
+  ```
+
+#### `spell(name:string)`
+- **Description**:  
+  Returns the spell with the given name if the life object knows it.
+- **Parameters**:  
+  - `name:string`: Spell name
 - **Return Value**:  
   - `fb.game.spell|nil`: Spell object or nil if not found
 - **Example**:  
@@ -247,6 +261,20 @@ Provides functionality to get or set the life object's MP.
   if spell then
       me:message("Found spell: " .. spell:model():name())
   end
+  ```
+
+#### `spell(model:fb.model.spell)`
+- **Description**:  
+  Returns the spell matching the given spell model if the life object knows it.
+- **Parameters**:  
+  - `model:fb.model.spell`: Spell model object
+- **Return Value**:  
+  - `fb.game.spell|nil`: Spell object or nil if not found
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local model = name2spell("비영사천문")
+  local spell = me:spell(model)
   ```
 
 ---

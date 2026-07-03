@@ -89,9 +89,19 @@ This document describes functions available to character type objects.
   - [teleport](#mob-functions-teleport)
   - [rezen_force](#mob-functions-rezen_force)
 - [Spell Functions](#spell-functions)
-  - [spell](#spell-functions-spell)
   - [mkspell](#spell-functions-mkspell)
   - [rmspell](#spell-functions-rmspell)
+- [Client Protocol Functions](#client-protocol-functions)
+  - [ui](#client-protocol-functions-ui)
+  - [freeze](#client-protocol-functions-freeze)
+  - [friends_sync](#client-protocol-functions-friends_sync)
+  - [item_throw_confirm](#client-protocol-functions-item_throw_confirm)
+  - [holyday_screen](#client-protocol-functions-holyday_screen)
+  - [unknown_12](#client-protocol-functions-unknown_12)
+  - [unknown_26](#client-protocol-functions-unknown_26)
+  - [unknown_35](#client-protocol-functions-unknown_35)
+  - [unknown_4B](#client-protocol-functions-unknown_4B)
+  - [unknown_4D](#client-protocol-functions-unknown_4D)
 - [Marriage Functions](#marriage-functions)
   - [marriage](#marriage-functions-marriage)
   - [marry](#marriage-functions-marry)
@@ -846,20 +856,38 @@ Provides functionality to access items from the character's inventory by name or
 
 <a id="item-functions-mkitem"></a>
 ### mkitem
-#### `mkitem(name:string, count:number, store:boolean)`
+Provides functionality to create items and add them to the character's inventory.
 
+#### `mkitem(name:string, count:number, store:boolean[, expire_seconds:number])`
 - **Description**:  
-  Creates an item and adds it to the character's inventory.
+  Creates a single item and adds it to the character's inventory. When `expire_seconds` is greater than 0, the item expires after that many seconds from the current server time.
 - **Parameters**:  
   - `name:string`: Name of the item to create
   - `count:number`: Number of items to create (default: 1)
   - `store:boolean`: Whether to store in inventory (default: true)
+  - `[expire_seconds:number]`: Optional lifetime in seconds (default: 0, no expiration)
 - **Return Value**:  
   - `fb.game.item|nil`: Created item object or nil if failed
 - **Example**:  
   ```lua
   -- This is a real usage example from game scripts
   me:mkitem(name, tonumber(count))
+  me:mkitem("도토리", 1, true, 3600)
+  ```
+
+#### `mkitem(items:table, store:boolean[, expire_seconds:number])`
+- **Description**:  
+  Creates multiple items from a name-to-count table and adds them to the character's inventory. Fails if the character cannot hold all items.
+- **Parameters**:  
+  - `items:table`: Table mapping item name (`string`) to count (`number`)
+  - `store:boolean`: Whether to store in inventory (must be true for this overload)
+  - `[expire_seconds:number]`: Optional lifetime in seconds applied to all created items (default: 0)
+- **Return Value**:  
+  - `table|nil`: 1-based array of created item objects, or nil if creation failed
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local created = me:mkitem({ ["도토리"] = 5, ["토끼고기"] = 2 }, true)
   ```
 
 ---
@@ -2382,28 +2410,8 @@ Provides functionality to get or set the character's detect ability.
 ---
 
 ## Spell Functions
-<a id="spell-functions-spell"></a>
-### spell
-#### `spell(name:string)`
 
-- **Description**:  
-  Finds a spell in the character's known spell list by name and returns the spell object. Returns nil if the character does not know the spell.
-- **Parameters**:  
-  - `name:string`: Name of the spell to find
-- **Return Value**:  
-  - `fb.game.spell|nil`: Spell object if the character knows it, nil otherwise
-- **Example**:  
-  ```lua
-  -- This is a real usage example from game scripts
-  local sp = me:spell("비영사천문")
-  if sp then
-      me:message("마법을 알고 있습니다: 지연 " .. sp:delay())
-  else
-      me:message("마법을 모릅니다")
-  end
-  ```
-
----
+Characters inherit `spell` and `spells` from [fb.game.life](builtin-life). This section documents character-specific spell management functions.
 
 <a id="spell-functions-mkspell"></a>
 ### mkspell
@@ -2466,6 +2474,202 @@ Provides functionality to remove spells from the character's spell list.
   me:rmspell(learned_spells[selected+1])
   ```
 
+---
+
+## Client Protocol Functions
+
+These functions send client UI or protocol packets to the connected player. They are intended for scripts that drive client-side windows or legacy protocol behavior.
+
+<a id="client-protocol-functions-ui"></a>
+### ui
+#### `ui(screen:number)`
+
+- **Description**:  
+  Opens a client UI screen for the character.
+- **Parameters**:  
+  - `screen:number`: UI screen ID (`UI_SCREEN.INVENTORY` = 0, `UI_SCREEN.SKILL` = 2, `UI_SCREEN.STATUS` = 4, `UI_SCREEN.BULLETIN` = 6, `UI_SCREEN.DETAIL` = 7, `UI_SCREEN.ACHIEVEMENT` = 8)
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  me:ui(0)
+  ```
+
+---
+
+<a id="client-protocol-functions-freeze"></a>
+### freeze
+#### `freeze(enabled:boolean)`
+
+- **Description**:  
+  Sends a freeze/unfreeze packet to the client, preventing or allowing player input.
+- **Parameters**:  
+  - `enabled:boolean`: `true` to freeze, `false` to unfreeze
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  me:freeze(true)
+  me:freeze(false)
+  ```
+
+---
+
+<a id="client-protocol-functions-friends_sync"></a>
+### friends_sync
+#### `friends_sync(enabled:number)`
+
+- **Description**:  
+  Sends a friends-list sync packet to the client.
+- **Parameters**:  
+  - `enabled:number`: Sync flag sent to the client (default: 0)
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  me:friends_sync(1)
+  ```
+
+---
+
+<a id="client-protocol-functions-item_throw_confirm"></a>
+### item_throw_confirm
+#### `item_throw_confirm(slot:number)`
+
+- **Description**:  
+  Prompts the client to confirm throwing away the item in the given inventory slot.
+- **Parameters**:  
+  - `slot:number`: Inventory slot index (default: 0)
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  me:item_throw_confirm(3)
+  ```
+
+---
+
+<a id="client-protocol-functions-holyday_screen"></a>
+### holyday_screen
+#### `holyday_screen(screen:number, direction:number[, position:table])`
+
+- **Description**:  
+  Sends a holiday/event screen packet to the client with the character's current hair look and optional position data.
+- **Parameters**:  
+  - `screen:number`: Screen identifier (default: 0)
+  - `direction:number`: `DIRECTION` value (default: 0)
+  - `[position:table]`: Optional `{x, y}` table with uint8 coordinates (default: 0, 0)
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  me:holyday_screen(1, DIRECTION.SOUTH, { 10, 20 })
+  ```
+
+---
+
+<a id="client-protocol-functions-unknown_12"></a>
+### unknown_12
+#### `unknown_12(oid:number, party_slot:number, level_encoded:number)`
+
+- **Description**:  
+  Sends legacy client protocol packet `unknown_12`.
+- **Parameters**:  
+  - `oid:number`: Object ID (default: 0)
+  - `party_slot:number`: Party slot (default: 0)
+  - `level_encoded:number`: Encoded level value (default: 1)
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  me:unknown_12(0, 0, 1)
+  ```
+
+---
+
+<a id="client-protocol-functions-unknown_26"></a>
+### unknown_26
+#### `unknown_26(flags:number, pos_x:number, pos_y:number, map_rel_x:number, map_rel_y:number, zone_slot:number)`
+
+- **Description**:  
+  Sends legacy client protocol packet `unknown_26` with position and zone data.
+- **Parameters**:  
+  - `flags:number`: Protocol flags (default: 0)
+  - `pos_x:number`: X position (default: 0)
+  - `pos_y:number`: Y position (default: 0)
+  - `map_rel_x:number`: Map-relative X (default: 0)
+  - `map_rel_y:number`: Map-relative Y (default: 0)
+  - `zone_slot:number`: Zone slot (default: 0)
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  me:unknown_26(0, me:x(), me:y(), 0, 0, 0)
+  ```
+
+---
+
+<a id="client-protocol-functions-unknown_35"></a>
+### unknown_35
+#### `unknown_35()`
+
+- **Description**:  
+  Sends legacy client protocol packet `unknown_35` with no parameters.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  me:unknown_35()
+  ```
+
+---
+
+<a id="client-protocol-functions-unknown_4B"></a>
+### unknown_4B
+#### `unknown_4B(payload:string)`
+
+- **Description**:  
+  Sends legacy client protocol packet `unknown_4B` with a string payload.
+- **Parameters**:  
+  - `payload:string`: Payload string (default: empty string)
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  me:unknown_4B("")
+  ```
+
+---
+
+<a id="client-protocol-functions-unknown_4D"></a>
+### unknown_4D
+#### `unknown_4D(type:number[, s1:string[, s2:string[, s3:string[, s4:string[, s5:string[, s6:string[, s7:string[, s8:string]]]]]]]])`
+
+- **Description**:  
+  Sends legacy client protocol packet `unknown_4D` with a type byte and up to eight string fields.
+- **Parameters**:  
+  - `type:number`: Packet type (default: 0)
+  - `[s1:string]` through `[s8:string]`: Optional string fields (default: `"-"` each)
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  me:unknown_4D(1, "line1", "line2")
+  ```
+
+---
 
 ## Quest Functions
 <a id="quest-functions-quest"></a>
