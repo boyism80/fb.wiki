@@ -7,9 +7,8 @@
 * [Thread Model](Thread-Model)
 
 **Setup**
-* Installation
-  * Windows
-  * Linux
+* [Windows](Installation-Windows)
+* [Linux](Installation-Linux)
 
 **Scripting**
 * [Builtin functions](builtin)

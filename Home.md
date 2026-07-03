@@ -18,6 +18,11 @@ Welcome to the fb wiki.
 * [Map Division](Map-Division)
 * [Thread Model](Thread-Model)
 
+## Setup
+
+* [Windows installation](Installation-Windows)
+* [Linux installation](Installation-Linux)
+
 ## Scripting
 
 * [Builtin functions](builtin)
