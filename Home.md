@@ -9,7 +9,7 @@ Welcome to the fb wiki.
 - **Cross-platform**: Supports Windows and Linux for development and production deployment
 - **Comprehensive testing**: Bot testing framework for load testing and integration testing
 - **Lua scripting**: Flexible game logic through Lua scripts (see [Builtin functions](builtin))
-- **Cloud deployment**: Kubernetes deployment support with Pulumi infrastructure management
+- **Cloud deployment**: Docker Compose (single host) and Kubernetes; optional Pulumi for cluster IaC
 
 ## Server
 
@@ -21,7 +21,12 @@ Welcome to the fb wiki.
 ## Setup
 
 * [Windows installation](Installation-Windows)
+  * [Windows — Runner](Installation-Windows-Runner)
+  * [Windows — Build from source](Installation-Windows-Build)
 * [Linux installation](Installation-Linux)
+  * [Linux — Docker Compose](Installation-Linux-Compose)
+  * [Linux — Kubernetes](Installation-Linux-Kubernetes)
+  * [Linux — Pulumi](Installation-Linux-Pulumi) *(optional)*
 
 ## Scripting
 
