@@ -26,11 +26,33 @@ All application images are built from existing `server/*/Dockerfile` definitions
 | Requirement | Notes |
 |-------------|-------|
 | Linux x64 | Ubuntu 24.04 or similar |
-| **Docker** + **Compose v2** | `docker compose` plugin |
+| **Docker** + **Compose v2** | See [Install Compose](#install-compose-v2) below |
 | **Git** + submodules | Clone per [Linux Installation](Installation-Linux#clone-the-repository) |
 | Disk space | **10 GB+** free for image layers and volumes |
 
 No Kubernetes, Pulumi, or host-native toolchain (GCC, CMake on host) required.
+
+### Install Compose v2
+
+Ubuntu packages **Docker** and **Compose** separately. If `docker compose version` fails:
+
+```bash
+# Option A — plugin (recommended)
+sudo apt-get update && sudo apt-get install -y docker-compose-plugin
+docker compose version
+
+# Option B — standalone binary (no apt plugin)
+mkdir -p ~/bin
+curl -SL "https://github.com/docker/compose/releases/download/v2.32.4/docker-compose-linux-x86_64" \
+  -o ~/bin/docker-compose && chmod +x ~/bin/docker-compose
+export PATH="$HOME/bin:$PATH"
+```
+
+Scripts under `tools/compose-*.sh` call `docker compose`. With the standalone binary, either install the plugin or alias:
+
+```bash
+alias docker='function _d(){ if [ "$1" = "compose" ]; then shift; ~/bin/docker-compose "$@"; else command docker "$@"; fi; }; _d'
+```
 
 ---
 
@@ -46,6 +68,19 @@ docker compose -f infra/compose/docker-compose.yml --profile infra --profile app
 ```
 
 Or: `bash tools/compose-up.sh`
+
+### Faster start with pre-built images
+
+`tools/compose-build.sh` compiles from source (first run can take **hours**). To smoke-test the stack with CI-built images:
+
+```bash
+for svc in data build gateway login game internal write-back log marketplace admin-tool; do
+  docker pull ghcr.io/boyism80/fb/${svc}:latest
+  docker tag ghcr.io/boyism80/fb/${svc}:latest fb/${svc}:local
+done
+bash tools/compose-config.sh
+docker compose -f infra/compose/docker-compose.yml --profile infra --profile app up -d
+```
 
 Optional **profiles**:
 
@@ -83,6 +118,12 @@ docker compose --profile infra --profile app up -d
 | Redis | `6379` |
 | RabbitMQ AMQP | `5672` |
 | RabbitMQ management | `15672` |
+| Internal (HTTP) | `3000` |
+| Gateway (client TCP) | `3001` |
+| Login (client TCP) | `3002` |
+| Game (client TCP) | `3004` |
+| Marketplace (HTTP) | `3010` |
+| Admin Tool (HTTP) | `3020` |
 
 Migrations run via **Internal** on startup (`Database:AutoMigration`), not via MySQL init scripts.
 
@@ -135,6 +176,56 @@ GAME_PORT=3004
 INTERNAL_PORT=3000
 ASPNETCORE_ENVIRONMENT=Development
 ```
+
+---
+
+## Verify deployment
+
+Replace `<host>` with `FB_HOST` from `.env` (LAN IP when clients connect remotely).
+
+```bash
+docker compose -f infra/compose/docker-compose.yml ps
+
+# HTTP health
+curl -sf http://<host>:3000/health    # internal
+curl -sf http://<host>:3010/health    # marketplace
+
+# Client TCP entrypoints
+nc -zv <host> 3001   # gateway
+nc -zv <host> 3002   # login
+nc -zv <host> 3004   # game
+
+# Infra
+docker exec fb-mysql-1 mysqladmin ping -h127.0.0.1 -uroot -padmin
+docker exec fb-redis-1 redis-cli ping
+```
+
+On first start, wait until **Internal** finishes migrations and **Game** logs show map/NPC loading at `100.00%` (typically 30–60 seconds after `up`).
+
+Connect game clients to **Gateway** at `<host>:3001`.
+
+---
+
+## Tear down
+
+```bash
+docker compose -f infra/compose/docker-compose.yml --profile infra --profile app down
+docker compose -f infra/compose/docker-compose.yml down -v   # also remove volumes
+```
+
+Generated configs (`infra/compose/config/*/config.json`) are gitignored; re-run `tools/compose-config.sh` before the next `up`.
+
+---
+
+## Troubleshooting
+
+| Symptom | Likely cause |
+|---------|----------------|
+| `docker: unknown command: docker compose` | Compose v2 plugin not installed — see [Install Compose v2](#install-compose-v2) |
+| `compose-build.sh` very slow | Expected on first run (C++ toolchain image); use [pre-built images](#faster-start-with-pre-built-images) to skip |
+| Client cannot connect | `FB_HOST` still `127.0.0.1` while client is on another machine — set LAN IP in `.env` and re-run `compose-config.sh` |
+| Game CrashLoop | Infra not healthy; check `docker compose ps` and MySQL/Redis/RabbitMQ logs |
+| Port already in use | Host service bound to `3306`, `3001`, etc. — change ports in `.env` |
 
 ---
 

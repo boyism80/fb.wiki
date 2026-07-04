@@ -115,7 +115,19 @@ kubectl -n fb get pods
 | `infra/k8s/overlays/dev/` | kustomize entry point |
 | `infra/k8s/overlays/dev/config/` | Generated configs (written by `tools/k8s-config.sh`) |
 
-The dev overlay mirrors **Pulumi resource shapes** (`infra/pulumi/`): same StatefulSet/Service naming, split RabbitMQ (`rabbitmq-internal`, `rabbitmq-log`), and per-shard MySQL/Redis — with a single world (`dev`) and one shard each (~19 pods). Production scales shards/replicas via Pulumi `develop.json`.
+The dev overlay mirrors **Pulumi resource shapes** (`infra/pulumi/`): same StatefulSet/Service naming, split RabbitMQ (`rabbitmq-internal`, `rabbitmq-log`), and per-shard MySQL/Redis — with a single world (`dev`) and one shard each (~17 pods). Production scales shards/replicas via Pulumi `develop.json`.
+
+### Image strategy
+
+The dev overlay defaults to **`fb/*:local`** with `imagePullPolicy: IfNotPresent`.
+
+| Cluster type | Approach |
+|--------------|----------|
+| **Single-node** (kind, minikube, k3s on one host) | `bash tools/compose-build.sh`, then load images into the cluster runtime (e.g. `kind load docker-image fb/game:local`) |
+| **Multi-node** (containerd, no shared Docker) | Push to a registry the nodes can pull, **or** retag GHCR images in `overlays/dev/kustomization.yaml` `images:` |
+| **Quick smoke test** | Pull public GHCR tags and patch at apply time (see [Verify deployment](#4-verify-deployment)) |
+
+On multi-node clusters, Docker-built `fb/*:local` tags are **not** visible to kubelet (containerd). Importing into containerd (`ctr -n k8s.io images import`) requires root on each node — prefer a registry in production.
 
 Resources created:
 
@@ -176,13 +188,35 @@ Infra NodePorts should not collide with client services.
 
 ## 4. Verify deployment
 
+Replace `<host>` with the node IP clients reach (same value as `FB_HOST` in `fb-host.env`).
+
 ```bash
-kubectl -n fb get pods
+kubectl -n fb get pods -o wide
 kubectl -n fb get svc
-nc -zv <client-host> 30000
+
+# HTTP (NodePort)
+curl -sf http://<host>:30200/health    # internal
+curl -sf http://<host>:30220/health    # marketplace
+
+# Client TCP (NodePort — note ports differ from Compose)
+nc -zv <host> 30000   # gateway
+nc -zv <host> 30010   # login
+nc -zv <host> 30030   # game
 ```
 
-With auto-migration enabled, **Internal** applies SQL from `infra/db/migrations/` on first start.
+**Quick test with GHCR images** (multi-node, no local build):
+
+```bash
+FB_HOST=<host> bash tools/k8s-config.sh
+kubectl kustomize infra/k8s/overlays/dev \
+  | sed -e 's|fb/\([^:]*\):local|ghcr.io/boyism80/fb/\1:latest|g' \
+        -e 's|imagePullPolicy: IfNotPresent|imagePullPolicy: Always|g' \
+  | kubectl apply -f -
+```
+
+On multi-node clusters, ensure infra pods schedule on nodes with `/mnt/fb/` (label `infra=true` on ubuntu-1-style workers), or cordon nodes without storage during testing.
+
+With auto-migration enabled, **Internal** applies SQL from `infra/db/migrations/` on first start. Allow ~60 seconds for MySQL StatefulSets and .NET migrations before expecting all pods `Ready`.
 
 ---
 
@@ -191,10 +225,22 @@ With auto-migration enabled, **Internal** applies SQL from `infra/db/migrations/
 | Symptom | Likely cause |
 |---------|----------------|
 | Pods **Pending** (MySQL/Redis) | Missing `/mnt/fb/` host path, or no schedulable node |
-| `ImagePullBackOff` | Registry auth, wrong tag, or private registry without `imagePullSecrets` |
-| Client cannot connect | Wrong client `host` in config, firewall, or NodePort not on reachable node IP |
+| `ImagePullBackOff` | `fb/*:local` not in node containerd — use registry or `kind load`; see [Image strategy](#image-strategy) |
+| Client cannot connect | Wrong `FB_HOST` in C++ configs, firewall, or NodePort on unreachable node |
 | NodePort conflict | Duplicate port in Service definitions |
-| CrashLoop after deploy | Infra not ready; check boot order and connection strings in ConfigMaps |
+| CrashLoop after deploy | Infra not ready; .NET services restart until MySQL migrations finish |
+| Pods on wrong node | Multi-node cluster without `/mnt/fb` on that node — add `infra=true` label or adjust affinity |
+
+---
+
+## Tear down
+
+```bash
+kubectl delete -k infra/k8s/overlays/dev
+# or: kubectl delete namespace fb
+```
+
+Re-run `tools/k8s-config.sh` before the next apply if `FB_HOST` changed.
 
 ---
 

@@ -88,9 +88,11 @@ Gateway, Login, and Game must advertise an IP or hostname that **game clients ca
 
 | Workflow | How it is set |
 |----------|---------------|
-| Docker Compose | `FB_HOST` in `.env` via `tools/compose-config.sh` |
-| Kubernetes | Service `externalIPs`, LoadBalancer, or NodePort on node IP |
-| Pulumi | Pulumi secret `host` |
+| Docker Compose | `FB_HOST` in `.env` via `tools/compose-config.sh` — clients use gateway port **3001** |
+| Kubernetes (dev overlay) | `FB_HOST` in `infra/k8s/config/fb-host.env` via `tools/k8s-config.sh` — clients use NodePort **30000** |
+| Pulumi | Pulumi secret `host` — ports from `develop.json` (gateway **30000**) |
+
+Compose and Kubernetes dev overlay use **different client port numbers** by design (Compose mirrors Runner defaults; K8s aligns with Pulumi NodePorts).
 
 ---
 
