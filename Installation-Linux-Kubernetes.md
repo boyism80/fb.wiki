@@ -115,7 +115,7 @@ kubectl -n fb get pods
 | `infra/k8s/overlays/dev/` | kustomize entry point |
 | `infra/k8s/overlays/dev/config/` | Generated configs (written by `tools/k8s-config.sh`) |
 
-The dev overlay mirrors **Pulumi resource shapes** (`infra/pulumi/`): same StatefulSet/Service naming, split RabbitMQ (`rabbitmq-internal`, `rabbitmq-log`), and per-shard MySQL/Redis — with a single world (`dev`) and one shard each (~17 pods). Production scales shards/replicas via Pulumi `develop.json`.
+The dev overlay mirrors **Pulumi resource shapes** (`infra/pulumi/`): same StatefulSet/Service naming, split RabbitMQ (`rabbitmq-internal`, `rabbitmq-log`), and per-shard MySQL/Redis — with a single world (`dev`) and minimal shard counts. Production scales shards/replicas via Pulumi `develop.json`.
 
 ### Image strategy
 
