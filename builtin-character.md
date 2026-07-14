@@ -58,6 +58,8 @@ This document describes functions available to character type objects.
   - [clan](#group-and-clan-functions-clan)
   - [create_clan](#group-and-clan-functions-create_clan)
   - [destroy_clan](#group-and-clan-functions-destroy_clan)
+- [Matchmaking Functions](#matchmaking-functions)
+  - [matchmaker](#matchmaking-functions-matchmaker)
 - [Achievement Functions](#achievement-functions)
   - [achievements](#achievement-functions-achievements)
   - [achievement](#achievement-functions-achievement)
@@ -96,6 +98,7 @@ This document describes functions available to character type objects.
   - [freeze](#client-protocol-functions-freeze)
   - [friends_sync](#client-protocol-functions-friends_sync)
   - [item_throw_confirm](#client-protocol-functions-item_throw_confirm)
+  - [timer](#client-protocol-functions-timer)
   - [holyday_screen](#client-protocol-functions-holyday_screen)
   - [unknown_12](#client-protocol-functions-unknown_12)
   - [unknown_26](#client-protocol-functions-unknown_26)
@@ -2553,6 +2556,27 @@ These functions send client UI or protocol packets to the connected player. They
 
 ---
 
+<a id="client-protocol-functions-timer"></a>
+### timer
+#### `timer(value:number, decrease:boolean)`
+
+- **Description**:  
+  Sets a timer for **this character only**. Sends the timer UI packet to the character's client.
+- **Parameters**:  
+  - `value:number`: Timer value in seconds
+  - `decrease:boolean`: If `true`, counts down (`TIMER_TYPE.DECREASE`); if `false`, counts up (`TIMER_TYPE.INCREASE`)
+- **Return Value**:  
+  - None
+- **See Also**:  
+  - Global `timer()` in [Server Context](builtin-context#timer) — applies to all online characters on the game server
+- **Example**:  
+  ```lua
+  me:timer(30, true)   -- 30 second countdown for this character only
+  me:timer(60, false)  -- 60 second count-up timer
+  ```
+
+---
+
 <a id="client-protocol-functions-holyday_screen"></a>
 ### holyday_screen
 #### `holyday_screen(screen:number, direction:number[, position:table])`
@@ -2667,6 +2691,39 @@ These functions send client UI or protocol packets to the connected player. They
   ```lua
   -- This is a real usage example from game scripts
   me:unknown_4D(1, "line1", "line2")
+  ```
+
+---
+
+## Matchmaking Functions
+<a id="matchmaking-functions-matchmaker"></a>
+### matchmaker
+#### `matchmaker()`
+
+- **Description**:  
+  Returns the matchmaker helper object for this character (`fb.game.matchmaker`).  
+  Use it to read ratings, check enrollment state, and call register / unregister / confirm / decline.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `fb.game.matchmaker`: Matchmaker object bound to this character
+- **See Also**:  
+  - [Matchmaker object API](builtin-matchmaker)
+- **Example**:  
+  ```lua
+  local mm = me:matchmaker()
+  local mu = mm:mu(MATCH_TYPE.SOME_QUEUE)
+  local sigma = mm:sigma(MATCH_TYPE.SOME_QUEUE)
+
+  local error = mm:register(MATCH_TYPE.SOME_QUEUE)
+  if error then
+      me:message(error, MESSAGE_TYPE.STATE)
+  end
+
+  error = mm:confirm()
+  if error then
+      me:message(error, MESSAGE_TYPE.STATE)
+  end
   ```
 
 ---

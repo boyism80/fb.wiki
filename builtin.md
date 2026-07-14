@@ -19,5 +19,6 @@ This document describes the built-in functions used in Lua scripts.
 * [clan](builtin-clan)
 * [clan-member](builtin-clan-member)
 * [quest](builtin-quest)
+* [matchmaker](builtin-matchmaker)
 * [lua](builtin-lua)
 * [thread](builtin-thread) 

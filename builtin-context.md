@@ -613,16 +613,17 @@ The sell table has no group name field. If an NPC offers multiple sell categorie
 #### `timer(value:number, decrease:boolean)`
 
 - **Description**:  
-  Sets a timer for all characters in the server.
+  Sets a timer for **all online characters on this game server**.
 - **Parameters**:  
   - `value:number`: Timer value in seconds
-  - `decrease:boolean`: If true, timer counts down; if false, counts up
+  - `decrease:boolean`: If `true`, counts down (`TIMER_TYPE.DECREASE`); if `false`, counts up (`TIMER_TYPE.INCREASE`)
 - **Return Value**:  
   - None
+- **See Also**:  
+  - `character:timer()` in [Character](builtin-character#client-protocol-functions-timer) — sends the timer packet to one character only
 - **Example**:  
   ```lua
-  -- This is a real usage example from game scripts
-  timer(300, true)  -- 5 minute countdown
+  timer(300, true)  -- 5 minute countdown for everyone on this server
   ```
 
 ---

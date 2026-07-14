@@ -335,7 +335,7 @@ Provides functionality to get or set the object's map.
 
 #### `map(map [, position] [, option])`
 - **Description**:  
-  Moves the object to a different map. This call yields until the map change completes and returns whether it succeeded.
+  Moves the object to a different map. This call yields until the map change completes and returns whether it succeeded. To enter a **runtime instance**, pass an `fb.game.map` from `clone()` / `instance(slot)` (name or `model.id` alone always resolves to the source map). Closing instance maps reject new entry.
 - **Parameters**:  
   - `map`: Target map as map id (`number`), map name (`string`), `fb.game.map`, or `fb.model.map`
   - `[position]`: Optional destination coordinates

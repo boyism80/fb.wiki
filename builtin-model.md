@@ -13,6 +13,8 @@ This document describes functions available to various model type objects.
   - [cardinal](#fb-model-map-cardinal)
   - [revive](#fb-model-map-revive)
   - [option](#fb-model-map-option)
+  - [clone](#fb-model-map-clone)
+  - [instance](#fb-model-map-instance)
 - [fb.model.object](#fb-model-object)
   - [name](#fb-model-object-name)
   - [look](#fb-model-object-look)
@@ -241,6 +243,48 @@ This document describes functions available to various model type objects.
   local option = map_model:option()
   local pk_enabled = (option & MAP_OPTION.ENABLE_PK) == MAP_OPTION.ENABLE_PK
   me:message("PK enabled: " .. tostring(pk_enabled))
+  ```
+
+---
+
+<a id="fb-model-map-clone"></a>
+### clone
+#### `clone()`
+
+- **Description**:  
+  Resolves the loaded source map for this model id, allocates the next free instance slot, and creates a new runtime instance. Yields until creation finishes.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `fb.game.map|nil`: New instance map, or nil if the source map is not loaded / clone failed
+- **Example**:  
+  ```lua
+  local model = name2map("낙랑의방")
+  local inst = model:clone()
+  if inst ~= nil then
+      me:map(inst, 6, 6)
+  end
+  ```
+
+---
+
+<a id="fb-model-map-instance"></a>
+### instance
+#### `instance(slot:number)`
+
+- **Description**:  
+  Ensures a runtime instance for the given slot (`slot >= 1`) of this model's source map, creating it if needed. Closing instances are treated as missing and may be recreated. Yields until the ensure finishes.
+- **Parameters**:  
+  - `slot:number`: Instance slot number (`1` or higher)
+- **Return Value**:  
+  - `fb.game.map|nil`: Live instance map, or nil on failure
+- **Example**:  
+  ```lua
+  local model = name2map("낙랑의방")
+  local inst = model:instance(5)
+  if inst ~= nil then
+      me:map(inst, 10, 10)
+  end
   ```
 
 ## fb.model.object

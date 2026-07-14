@@ -10,11 +10,13 @@ Within each **Game** process:
 
 ## Map-to-thread assignment
 
-Maps are bound to logic threads by map ID:
+Maps are bound to logic threads by **runtime** map ID (`map.id`):
 
 ```cpp
 logic_thread = map.id % N   // N = number of logic threads
 ```
+
+For static source maps, `map.id` equals `model.id`. Runtime **instance maps** receive a distinct `map.id`, so they may run on a different logic thread from their source even though clients still use the same `model.id` for map assets.
 
 All objects on the same map run on the same logic thread, avoiding locks between nearby objects.
 

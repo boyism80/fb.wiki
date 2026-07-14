@@ -17,6 +17,10 @@ This document describes functions available to map type objects.
 - [at](#at)
 - [block](#block)
 - [bulk_update](#bulk_update)
+- [instance](#instance)
+- [slot](#slot)
+- [clone](#clone)
+- [destroy](#destroy)
 
 ---
 
@@ -363,4 +367,100 @@ Provides functionality to query or set the blocked state of a tile position.
       table.insert(oids, obj:oid())
   end
   map:bulk_update(oids)
+  ```
+
+---
+
+<a id="instance"></a>
+### instance
+Provides an instance-map check and a fixed-slot ensure API.
+
+#### `instance()`
+- **Description**:  
+  Returns whether this map is a runtime instance (`instance_map`) rather than the static source map.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `boolean`: `true` for an instance map, `false` for a source map
+- **Example**:  
+  ```lua
+  local map = me:map()
+  if map:instance() then
+      me:message("You are on an instance map (slot " .. map:slot() .. ")")
+  end
+  ```
+
+#### `instance(slot:number)`
+- **Description**:  
+  Ensures a runtime instance for the given slot (`slot >= 1`) of this map's source, creating it if needed. When called on an instance map, resolves via the source map first. Closing instances are treated as missing and may be recreated. Yields until the ensure finishes.
+- **Parameters**:  
+  - `slot:number`: Instance slot number (`1` or higher)
+- **Return Value**:  
+  - `fb.game.map|nil`: Live instance map, or nil on failure
+- **Example**:  
+  ```lua
+  local source = name2map("낙랑의방")
+  local inst = source:instance(5)  -- model API; or maps[id]:instance(5)
+  if inst ~= nil then
+      me:map(inst, 6, 6)
+  end
+  ```
+
+---
+
+<a id="slot"></a>
+### slot
+#### `slot()`
+
+- **Description**:  
+  Returns the instance slot of this map.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: `0` on a source map; the slot index on an instance map
+- **Example**:  
+  ```lua
+  local map = me:map()
+  me:message("slot=" .. map:slot())
+  ```
+
+---
+
+<a id="clone"></a>
+### clone
+#### `clone()`
+
+- **Description**:  
+  Allocates the next free slot for this map's source and creates a new instance (tiles, NPCs, rezens, and `ON_MAP_INIT_{model.id}`). When called on an instance map, clones from the source map, not from the instance's current state. Yields until creation finishes.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `fb.game.map|nil`: New instance map, or nil on failure
+- **Example**:  
+  ```lua
+  local map = me:map()
+  local inst = map:clone()
+  if inst ~= nil then
+      me:map(inst)
+  end
+  ```
+
+---
+
+<a id="destroy"></a>
+### destroy
+#### `destroy()`
+
+- **Description**:  
+  Destroys an instance map: marks it closing, evacuates characters to the source map, clears non-character objects and rezens, and unregisters the instance. No-op (returns `false`) on a source map. Yields until destroy finishes. Instance maps also auto-destroy after the last character leaves once the instance has been occupied.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `boolean`: `true` if destroy ran for an instance map, otherwise `false`
+- **Example**:  
+  ```lua
+  local map = me:map()
+  if map:instance() then
+      map:destroy()
+  end
   ```
