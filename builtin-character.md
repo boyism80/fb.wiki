@@ -1974,102 +1974,122 @@ Provides functionality to grant achievements to the character.
 ---
 
 ## Dialog Functions
+
+Optional flags and extended fields are passed in an `options` table (omit it for defaults).  
+If `options.immediate` is `true`, the dialog packet is sent and the call returns immediately with **no return values** (does not wait for the client and does not bind `ch.dialog`). Default is `false` (yield until the player responds).
+
 <a id="dialog-functions-dialog"></a>
 ### dialog
-#### `dialog(obj:fb.game.object|fb.model.object, message:string, [button_prev:boolean], [button_next:boolean])`
+#### `dialog(obj:fb.game.object|fb.model.object|nil, message:string, [options:table])`
 
 - **Description**:  
   Shows a dialog box to the character with the specified message and optional navigation buttons.
 - **Parameters**:  
-  - `obj:fb.game.object|fb.model.object`: Object or model to show dialog from
+  - `obj:fb.game.object|fb.model.object|nil`: Object or model to show dialog from (`nil` allowed)
   - `message:string`: Dialog message to display
-  - `[button_prev:boolean]`: Whether to show previous button (default: false)
-  - `[button_next:boolean]`: Whether to show next button (default: false)
-- **Return Value**: User response (varies based on dialog type)
+  - `[options:table]`: Optional settings (all default `false` if omitted or `{}`)
+    - `prev:boolean`: Show previous button
+    - `next:boolean`: Show next button
+    - `immediate:boolean`: Send and return immediately without waiting
+- **Return Value**: User response (button result), or nothing if `immediate` is `true`
 - **Example**:  
   ```lua
-  -- This is a real usage example from game scripts
-  local response = me:dialog(npc, "Welcome to our shop!", true, true)
+  local response = me:dialog(npc, "Welcome to our shop!", { prev = true, next = true })
   if response then
       me:message("User responded: " .. tostring(response))
   end
+
+  -- Notify without waiting (e.g. while another character's menu is pending)
+  me:dialog(npc, "상대방에게 의사를 묻고 있습니다.", { immediate = true })
   ```
 
 ---
 
 <a id="dialog-functions-list"></a>
 ### list
-#### `list(obj:fb.game.object|fb.model.object, message:string, items:table, [button_prev:boolean], [preset:table])`
+#### `list(obj:fb.game.object|fb.model.object|table, message:string, items:table, [options:table])`
 
 - **Description**:  
-  Shows a list dialog with multiple selectable items and optional character appearance preset.
+  Shows a list dialog with multiple selectable items. The look target may be an object/model or a character appearance table.
 - **Parameters**:  
-  - `obj:fb.game.object|fb.model.object`: Object or model to show dialog from
+  - `obj:fb.game.object|fb.model.object|table`: Object/model, or appearance preset table with keys: `gender`, `state`, `hair`, `hair_color`, `weapon`, `weapon_color`, `armor`, `armor_color`, `shield`, `shield_color`
   - `message:string`: Dialog message to display
   - `items:table`: Array of strings representing list items
-  - `[button_prev:boolean]`: Whether to show previous button (default: false)
-  - `[preset:table]`: Character appearance preset with keys: gender, state, face, hair_color, weapon, weapon_color, armor, armor_color, shield, shield_color
-- **Return Value**: Selected item index (1-based) or nil if cancelled
+  - `[options:table]`: Optional settings
+    - `prev:boolean`: Show previous button (default: `false`)
+    - `immediate:boolean`: Send and return immediately (default: `false`)
+- **Return Value**:  
+  - Wait mode: `index` (1-based selection, or `nil` on quit/prev) and `button` (`DIALOG_RESULT`)
+  - Immediate mode: no return values
 - **Example**:  
   ```lua
-  -- This is a real usage example from game scripts
-  local face = 3  -- Face ID to preview
-  local preset = {
-      ['face'] = face
-  }
-  local index, button = me:list(npc, '다음에 또 수술을 해 줄 수는 있지만, 수술을 계속한다고 결코 좋아지지는 않는다. 이 모습을 선택하겠느냐?', 
-                                {'선택', '이전 모습으로', '다음 모습으로', '수술 포기'}, false, preset)
+  local index, button = me:list(npc, '이 모습을 선택하겠느냐?', {
+      '선택', '이전 모습으로', '다음 모습으로', '수술 포기'
+  }, { prev = false })
   if index == nil then
       return
   end
   me:message("You selected option: " .. index)
+
+  -- Appearance preview as look target
+  local index2, button2 = me:list({ hair = 3, gender = 0 }, '미리보기', { '선택', '취소' })
   ```
 
 ---
 
 <a id="dialog-functions-input"></a>
 ### input
-#### `input(obj:fb.game.object|fb.model.object, message:string, [message_top:string], [message_bot:string], [maxlen:number], [prev:boolean])`
+#### `input(obj:fb.game.object|fb.model.object, message:string, [options:table])`
 
 - **Description**:  
-  Shows an input dialog for text entry with optional additional messages and constraints.
+  Shows an input dialog for text entry.  
+  - Without `top`/`bottom`: plain input (`dialog_input`).  
+  - With **both** `top` and `bottom`: extended input (`dialog_input_ext`) with caption around the field.  
+  - If only one of `top`/`bottom` is set, raises an error.
 - **Parameters**:  
   - `obj:fb.game.object|fb.model.object`: Object or model to show dialog from
   - `message:string`: Main dialog message
-  - `[message_top:string]`: Additional message at top
-  - `[message_bot:string]`: Additional message at bottom
-  - `[maxlen:number]`: Maximum input length (default: 255)
-  - `[prev:boolean]`: Whether to show previous button (default: false)
-- **Return Value**: User input string or nil if cancelled
+  - `[options:table]`: Optional settings
+    - `top:string`: Caption before the input field (requires `bottom`)
+    - `bottom:string`: Caption after the input field (requires `top`)
+    - `maxlen:number`: Maximum input length (default: `255`, extended form only)
+    - `prev:boolean`: Show previous button (default: `false`, extended form only)
+    - `immediate:boolean`: Send and return immediately (default: `false`)
+- **Return Value**: User input string, cancel/prev result (extended form), or nothing if `immediate` is `true`
 - **Example**:  
   ```lua
-  -- This is a real usage example from game scripts
-  local input = me:input(npc, "Enter your name:", "Please provide", "Max 20 characters", 20, false)
-  if input then
-      me:message("You entered: " .. input)
-  else
-      me:message("Input cancelled")
+  local name = me:input(npc, "이름을 입력하세요.")
+  if name then
+      me:message("You entered: " .. name)
   end
+
+  local title = me:input(npc, "문파 칭호 입력", {
+      top = "문파 칭호는",
+      bottom = "입니다.",
+      maxlen = 12,
+      prev = true
+  })
   ```
 
 ---
 
 <a id="dialog-functions-menu"></a>
 ### menu
-#### `menu(obj:fb.game.object|fb.model.object, message:string, options:table)`
+#### `menu(obj:fb.game.object|fb.model.object, message:string, items:table, [options:table])`
 
 - **Description**:  
   Shows a menu dialog with selectable options.
 - **Parameters**:  
   - `obj:fb.game.object|fb.model.object`: Object or model to show dialog from
   - `message:string`: Dialog message to display
-  - `options:table`: Array of strings representing menu options
-- **Return Value**: Selected option index (1-based) or nil if cancelled
+  - `items:table`: Array of strings representing menu options
+  - `[options:table]`: Optional settings
+    - `immediate:boolean`: Send and return immediately (default: `false`)
+- **Return Value**: Selected option index (1-based) or nil if cancelled; nothing if `immediate` is `true`
 - **Example**:  
   ```lua
-  -- This is a real usage example from game scripts
-  local options = {"Start Quest", "Check Progress", "Abandon Quest"}
-  local choice = me:menu(npc, "Quest Management", options)
+  local items = {"Start Quest", "Check Progress", "Abandon Quest"}
+  local choice = me:menu(npc, "Quest Management", items)
   if choice == 1 then
       me:message("Starting new quest...")
   elseif choice == 2 then
@@ -2081,21 +2101,24 @@ Provides functionality to grant achievements to the character.
 
 <a id="dialog-functions-item"></a>
 ### item
-#### `item(obj:fb.game.object|fb.model.object, message:string, items:table)`
+#### `item(obj:fb.game.object|fb.model.object, message:string, items:table, [options:table])`
 
 - **Description**:  
-  Shows an item selection dialog with a list of items and their prices or counts.
+  Shows an item selection dialog with a list of items and their prices or counts.  
+  (Also used as inventory lookup overloads when the second argument is a number, string, or item model — see Item Functions.)
 - **Parameters**:  
   - `obj:fb.game.object|fb.model.object`: Object or model to show dialog from
   - `message:string`: Dialog message to display
-  - `items:table`: Array of item tables, each containing {item_model_or_name, price_or_count}
-- **Return Value**: Selected item name string or nil if cancelled
+  - `items:table`: Array of item tables, each containing `{item_model_or_name, price_or_count}`
+  - `[options:table]`: Optional settings
+    - `immediate:boolean`: Send and return immediately (default: `false`)
+    - `pursuit:number`: Pursuit id sent to the client (default: `0xFFFF`)
+- **Return Value**: Selected item name string or nil if cancelled; nothing if `immediate` is `true`
 - **Example**:  
   ```lua
-  -- This is a real usage example from game scripts
   local shop_items = {
       {"도토리", 100},
-      {name2item("목검"), 500},  -- Can use item model
+      {name2item("목검"), 500},
       {"가죽갑옷", 1000}
   }
   local selected = me:item(npc, "상점에 오신 것을 환영합니다!", shop_items)
@@ -2108,7 +2131,7 @@ Provides functionality to grant achievements to the character.
 
 <a id="dialog-functions-slot"></a>
 ### slot
-#### `slot(obj:fb.game.object|fb.model.object, message:string, slots:table)`
+#### `slot(obj:fb.game.object|fb.model.object, message:string, slots:table, [options:table])`
 
 - **Description**:  
   Shows a slot dialog for selecting inventory slots.
@@ -2116,11 +2139,12 @@ Provides functionality to grant achievements to the character.
   - `obj:fb.game.object|fb.model.object`: Object or model to show dialog from
   - `message:string`: Dialog message to display
   - `slots:table`: Array of slot indices to display
-- **Return Value**: Selected slot index or nil if cancelled
+  - `[options:table]`: Optional settings
+    - `immediate:boolean`: Send and return immediately (default: `false`)
+- **Return Value**: Selected slot index or nil if cancelled; nothing if `immediate` is `true`
 - **Example**:  
   ```lua
-  -- This is a real usage example from game scripts
-  local available_slots = {1, 2, 3, 4, 5}  -- Slots 1-5
+  local available_slots = {1, 2, 3, 4, 5}
   local choice = me:slot(npc, "Select an inventory slot:", available_slots)
   if choice then
       me:message("You selected slot: " .. choice)
