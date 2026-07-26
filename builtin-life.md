@@ -50,6 +50,9 @@ This document describes functions available to life type objects (characters, mo
 - [base_hit](#base_hit)
 - [buff_hit](#buff_hit)
 - [hit](#hit)
+- [base_speed](#base_speed)
+- [buff_speed](#buff_speed)
+- [speed](#speed)
 - [normal_attack_damage](#normal_attack_damage)
 - [update](#update)
 
@@ -1255,6 +1258,82 @@ Provides functionality to get or set the hit rate buff value.
   -- This is a real usage example from game scripts
   local total_hit = me:hit()
   me:message("Total HIT: " .. total_hit)
+  ```
+
+---
+
+### base_speed
+Provides functionality to get the base walk speed (without buffs).
+For characters, the persisted DB value (`user.speed`) is this base. Use character `base_speed(value)` to set it (same pattern as `base_str`).
+
+#### `base_speed()`
+- **Description**:  
+  Returns the base walk speed value (without buffs).
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Base walk speed (0-5 for characters)
+- **Example**:  
+  ```lua
+  local base = me:base_speed()
+  me:message("Base walk speed: " .. base)
+  ```
+
+---
+
+### buff_speed
+Provides functionality to get or set the walk speed buff value.
+Signed so buffs can increase or decrease speed. Effective speed is `clamp(base_speed + buff_speed, 0, 5)`.
+Changing this on a character pushes `update_internal` when the effective value changes.
+C++ access: `obj->stat.buff_speed(...)`.
+
+#### `buff_speed()`
+- **Description**:  
+  Returns the current walk speed buff value.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Current walk speed buff (signed integer)
+- **Example**:  
+  ```lua
+  local buff = me:buff_speed()
+  me:message("Walk speed buff: " .. buff)
+  ```
+
+#### `buff_speed(value:number)`
+- **Description**:  
+  Sets the walk speed buff value.
+- **Parameters**:  
+  - `value:number`: Walk speed buff to set (signed; typically adjusted with `+/-` in on_buff / on_unbuff)
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  -- on_buff
+  me:buff_speed(me:buff_speed() + 1)
+
+  -- on_unbuff
+  me:buff_speed(me:buff_speed() - 1)
+  ```
+
+---
+
+### speed
+#### `speed()`
+
+- **Description**:  
+  Returns the effective walk speed (`base_speed + buff_speed`, clamped to 0-5).
+  For characters this is the value sent as the `walk_speed` trailer of `update_internal`.
+  C++ access: `obj->stat.speed()`.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Effective walk speed (0-5)
+- **Example**:  
+  ```lua
+  local current = me:speed()
+  me:message(string.format("이속 base=%d buff=%d effective=%d",
+      me:base_speed(), me:buff_speed(), current))
   ```
 
 ---

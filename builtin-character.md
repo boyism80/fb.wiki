@@ -21,6 +21,7 @@ This document describes functions available to character type objects.
   - [base_int](#stats-functions-base_int)
   - [base_dam](#stats-functions-base_dam)
   - [base_hit](#stats-functions-base_hit)
+  - [base_speed](#stats-functions-base_speed)
 - [Item Functions](#item-functions)
   - [item](#item-functions-item)
   - [items](#item-functions-items)
@@ -78,6 +79,7 @@ This document describes functions available to character type objects.
   - [slot](#dialog-functions-slot)
 - [Game System Functions](#game-system-functions)
   - [nation](#game-system-functions-nation)
+  - [option](#game-system-functions-option)
   - [gain](#game-system-functions-gain)
   - [detect](#game-system-functions-detect)
   - [world](#game-system-functions-world)
@@ -121,7 +123,6 @@ This document describes functions available to character type objects.
   - [marketplace_get_listings](#marketplace-functions-marketplace_get_listings)
   - [marketplace_pending_listings](#marketplace-functions-marketplace_pending_listings)
 ## Basic Information Functions
-
 <a id="basic-information-functions-uid"></a>
 ### uid
 #### `uid()`
@@ -680,6 +681,44 @@ Provides functionality to get or set the character's base hit rate.
   me:base_hit(80)
   ```
 
+---
+
+<a id="stats-functions-base_speed"></a>
+### base_speed
+Provides functionality to get or set the character's base walk speed.
+Walk speed follows the same `stat` pattern as other attributes: effective value is `clamp(base_speed + buff_speed, 0, 5)`.
+Only **base** is persisted (`user.speed`). Buffs use `buff_speed` / effective `speed` from [builtin-life](builtin-life#speed).
+C++ access is always via `ch->stat.base_speed()` / `ch->stat.speed()` (no `character::speed` bridge).
+
+#### `base_speed()`
+- **Description**:  
+  Returns the character's base walk speed (without buffs).
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Base walk speed (0-5)
+- **Example**:  
+  ```lua
+  local base = me:base_speed()
+  me:message("Base walk speed: " .. base)
+  ```
+
+#### `base_speed(value:number)`
+- **Description**:  
+  Sets the character's base walk speed (`ch->stat.base_speed`), clamped to 0-5, and pushes `update_internal`.
+  Does not clear `buff_speed`; effective speed remains `clamp(base + buff, 0, 5)`.
+  When `OPTION.LOCK_WALK_SPEED` is enabled, the client ignores the walk_speed trailer.
+- **Parameters**:  
+  - `value:number`: Base walk speed to set (0-5)
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  me:base_speed(3)
+  me:message(string.format("기본 이속(base_speed)을 %d로 설정했습니다. (effective=%d)",
+      me:base_speed(), me:speed()))
+  ```
+
 
 ## Item Functions
 <a id="item-functions-item"></a>
@@ -1118,8 +1157,6 @@ Provides functionality to get or set the character's shield color override.
   me:shield_color(3)
   ```
 
----
-
 ## State and Appearance Functions
 <a id="state-and-appearance-functions-state"></a>
 ### state
@@ -1311,8 +1348,6 @@ Provides functionality to get or set the character's role/admin level.
   -- This is a real usage example from game scripts
   me:role(10)  -- Set role level to 10
   ```
-
----
 
 ## Class and Promotion Functions
 <a id="class-and-promotion-functions-class"></a>
@@ -1543,8 +1578,6 @@ Provides functionality to access stored items.
       end
   end
   ```
-
----
 
 ## Group and Clan Functions
 <a id="group-and-clan-functions-group"></a>
@@ -1814,6 +1847,37 @@ end)
   ```
 
 
+## Matchmaking Functions
+<a id="matchmaking-functions-matchmaker"></a>
+### matchmaker
+#### `matchmaker()`
+
+- **Description**:  
+  Returns the matchmaker helper object for this character (`fb.game.matchmaker`).  
+  Use it to read ratings, check enrollment state, and call register / unregister / confirm / decline.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `fb.game.matchmaker`: Matchmaker object bound to this character
+- **See Also**:  
+  - [Matchmaker object API](builtin-matchmaker)
+- **Example**:  
+  ```lua
+  local mm = me:matchmaker()
+  local mu = mm:mu(MATCH_TYPE.SOME_QUEUE)
+  local sigma = mm:sigma(MATCH_TYPE.SOME_QUEUE)
+
+  local error = mm:register(MATCH_TYPE.SOME_QUEUE)
+  if error then
+      me:message(error, MESSAGE_TYPE.STATE)
+  end
+
+  error = mm:confirm()
+  if error then
+      me:message(error, MESSAGE_TYPE.STATE)
+  end
+  ```
+
 ## Achievement Functions
 <a id="achievement-functions-achievements"></a>
 ### achievements
@@ -1971,13 +2035,7 @@ Provides functionality to grant achievements to the character.
   me:send_system_mail("이벤트 보상", "이벤트 참가 보상입니다. 아이템을 확인하세요.")
   ```
 
----
-
 ## Dialog Functions
-
-Optional flags and extended fields are passed in an `options` table (omit it for defaults).  
-If `options.immediate` is `true`, the dialog packet is sent and the call returns immediately with **no return values** (does not wait for the client and does not bind `ch.dialog`). Default is `false` (yield until the player responds).
-
 <a id="dialog-functions-dialog"></a>
 ### dialog
 #### `dialog(obj:fb.game.object|fb.model.object|nil, message:string, [options:table])`
@@ -2186,6 +2244,56 @@ Provides functionality to get or set the character's nation.
 
 ---
 
+<a id="game-system-functions-option"></a>
+### option
+Provides functionality to get or set character client options (`OPTION` enum).
+Setting an option updates the character option state, pushes client option/`update_internal` packets, and notifies listeners (which may persist supported options to DB).
+
+#### `option(key:number)`
+- **Description**:  
+  Returns whether the specified option is enabled.
+- **Parameters**:  
+  - `key:number`: Option key from the `OPTION` enum
+- **Return Value**:  
+  - `boolean`: True if the option is enabled, false otherwise
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local enabled = me:option(OPTION.LOCK_WALK_SPEED)
+  me:message(string.format("이속고정(LOCK_WALK_SPEED): %s", enabled and "ON" or "OFF"))
+  ```
+
+#### `option(key:number, value:boolean)`
+- **Description**:  
+  Sets the specified option and syncs the client.
+- **Parameters**:  
+  - `key:number`: Option key from the `OPTION` enum
+  - `value:boolean`: True to enable, false to disable
+- **Return Value**:  
+  - None
+- **Notes**:  
+  Common keys:
+  - `OPTION.WHISPER`
+  - `OPTION.GROUP`
+  - `OPTION.ROAR`
+  - `OPTION.NEWS`
+  - `OPTION.MAGIC_EFFECT`
+  - `OPTION.WEATHER_EFFECT`
+  - `OPTION.FIXED_MOVE`
+  - `OPTION.TRADE`
+  - `OPTION.FAST_MOVE` — predictive self move ACK vs waiting for server `move_confirm`
+  - `OPTION.PK_PROTECT`
+  - `OPTION.EFFECT_SOUND`
+  - `OPTION.LOCK_WALK_SPEED` — client sticky lock; ignores the effective `walk_speed` trailer (`me:speed()`) while ON (may need reconnect after OFF)
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  me:option(OPTION.LOCK_WALK_SPEED, true)
+  me:option(OPTION.FAST_MOVE, false)
+  ```
+
+---
+
 <a id="game-system-functions-gain"></a>
 ### gain
 #### `gain(...items:fb.game.item)`
@@ -2321,8 +2429,6 @@ Provides functionality to get or set the character's detect ability.
   end
   ```
 
----
-
 ## Mob Functions
 <a id="mob-functions-spawn_mob"></a>
 ### spawn_mob
@@ -2434,12 +2540,7 @@ Provides functionality to get or set the character's detect ability.
   me:rezen_force(true)   -- Resurrect globally
   ```
 
----
-
 ## Spell Functions
-
-Characters inherit `spell` and `spells` from [fb.game.life](builtin-life). This section documents character-specific spell management functions.
-
 <a id="spell-functions-mkspell"></a>
 ### mkspell
 #### `mkspell(name:string)`
@@ -2501,12 +2602,7 @@ Provides functionality to remove spells from the character's spell list.
   me:rmspell(learned_spells[selected+1])
   ```
 
----
-
 ## Client Protocol Functions
-
-These functions send client UI or protocol packets to the connected player. They are intended for scripts that drive client-side windows or legacy protocol behavior.
-
 <a id="client-protocol-functions-ui"></a>
 ### ui
 #### `ui(screen:number)`
@@ -2717,40 +2813,76 @@ These functions send client UI or protocol packets to the connected player. They
   me:unknown_4D(1, "line1", "line2")
   ```
 
----
-
-## Matchmaking Functions
-<a id="matchmaking-functions-matchmaker"></a>
-### matchmaker
-#### `matchmaker()`
+## Marriage Functions
+<a id="marriage-functions-marriage"></a>
+### marriage
+#### `marriage()`
 
 - **Description**:  
-  Returns the matchmaker helper object for this character (`fb.game.matchmaker`).  
-  Use it to read ratings, check enrollment state, and call register / unregister / confirm / decline.
+  Returns a table with the character's current marriage state, including whether they are married, spouse ID and name, divorce count, and whether they can remarry.
 - **Parameters**:  
   - None
 - **Return Value**:  
-  - `fb.game.matchmaker`: Matchmaker object bound to this character
-- **See Also**:  
-  - [Matchmaker object API](builtin-matchmaker)
+  - `table`: Table with fields `married` (boolean), `spouse_id` (number|nil), `spouse_name` (string), `divorce_count` (number), `can_remarry` (boolean)
 - **Example**:  
   ```lua
-  local mm = me:matchmaker()
-  local mu = mm:mu(MATCH_TYPE.SOME_QUEUE)
-  local sigma = mm:sigma(MATCH_TYPE.SOME_QUEUE)
-
-  local error = mm:register(MATCH_TYPE.SOME_QUEUE)
-  if error then
-      me:message(error, MESSAGE_TYPE.STATE)
-  end
-
-  error = mm:confirm()
-  if error then
-      me:message(error, MESSAGE_TYPE.STATE)
+  -- This is a real usage example from game scripts
+  local m = me:marriage()
+  if m.married then
+      me:message("결혼 중: " .. m.spouse_name)
+  elseif m.can_remarry then
+      me:message("재혼 가능합니다")
   end
   ```
 
 ---
+
+<a id="marriage-functions-marry"></a>
+### marry
+#### `marry(target:fb.game.character)`
+
+- **Description**:  
+  Initiates a marriage between this character and the target character. Returns an error string on failure, or nil on success.
+- **Parameters**:  
+  - `target:fb.game.character`: Character to marry
+- **Return Value**:  
+  - `string|nil`: Error message string on failure, nil on success
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local target = name2ch("운영자")
+  if target then
+      local err = me:marry(target)
+      if err then
+          me:message("결혼 실패: " .. err)
+      else
+          me:message("결혼 성공!")
+      end
+  end
+  ```
+
+---
+
+<a id="marriage-functions-divorce"></a>
+### divorce
+#### `divorce()`
+
+- **Description**:  
+  Initiates a divorce for the character. Returns an error string on failure, or nil on success.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `string|nil`: Error message string on failure, nil on success
+- **Example**:  
+  ```lua
+  -- This is a real usage example from game scripts
+  local err = me:divorce()
+  if err then
+      me:message("이혼 실패: " .. err)
+  else
+      me:message("이혼 완료")
+  end
+  ```
 
 ## Quest Functions
 <a id="quest-functions-quest"></a>
@@ -2823,84 +2955,7 @@ These functions send client UI or protocol packets to the connected player. They
   end
   ```
 
----
-
-## Marriage Functions
-
-<a id="marriage-functions-marriage"></a>
-### marriage
-#### `marriage()`
-
-- **Description**:  
-  Returns a table with the character's current marriage state, including whether they are married, spouse ID and name, divorce count, and whether they can remarry.
-- **Parameters**:  
-  - None
-- **Return Value**:  
-  - `table`: Table with fields `married` (boolean), `spouse_id` (number|nil), `spouse_name` (string), `divorce_count` (number), `can_remarry` (boolean)
-- **Example**:  
-  ```lua
-  -- This is a real usage example from game scripts
-  local m = me:marriage()
-  if m.married then
-      me:message("결혼 중: " .. m.spouse_name)
-  elseif m.can_remarry then
-      me:message("재혼 가능합니다")
-  end
-  ```
-
----
-
-<a id="marriage-functions-marry"></a>
-### marry
-#### `marry(target:fb.game.character)`
-
-- **Description**:  
-  Initiates a marriage between this character and the target character. Returns an error string on failure, or nil on success.
-- **Parameters**:  
-  - `target:fb.game.character`: Character to marry
-- **Return Value**:  
-  - `string|nil`: Error message string on failure, nil on success
-- **Example**:  
-  ```lua
-  -- This is a real usage example from game scripts
-  local target = name2ch("운영자")
-  if target then
-      local err = me:marry(target)
-      if err then
-          me:message("결혼 실패: " .. err)
-      else
-          me:message("결혼 성공!")
-      end
-  end
-  ```
-
----
-
-<a id="marriage-functions-divorce"></a>
-### divorce
-#### `divorce()`
-
-- **Description**:  
-  Initiates a divorce for the character. Returns an error string on failure, or nil on success.
-- **Parameters**:  
-  - None
-- **Return Value**:  
-  - `string|nil`: Error message string on failure, nil on success
-- **Example**:  
-  ```lua
-  -- This is a real usage example from game scripts
-  local err = me:divorce()
-  if err then
-      me:message("이혼 실패: " .. err)
-  else
-      me:message("이혼 완료")
-  end
-  ```
-
----
-
 ## Marketplace Functions
-
 <a id="marketplace-functions-marketplace_list"></a>
 ### marketplace_list
 #### `marketplace_list(item_index:number, count:number, price:number, [expire_hours:number])`
