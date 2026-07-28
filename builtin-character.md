@@ -102,11 +102,12 @@ This document describes functions available to character type objects.
   - [item_throw_confirm](#client-protocol-functions-item_throw_confirm)
   - [timer](#client-protocol-functions-timer)
   - [holyday_screen](#client-protocol-functions-holyday_screen)
+  - [popup_message](#client-protocol-functions-popup_message)
+  - [popup_input](#client-protocol-functions-popup_input)
   - [unknown_12](#client-protocol-functions-unknown_12)
-  - [unknown_26](#client-protocol-functions-unknown_26)
-  - [unknown_35](#client-protocol-functions-unknown_35)
-  - [unknown_4B](#client-protocol-functions-unknown_4B)
-  - [unknown_4D](#client-protocol-functions-unknown_4D)
+  - [move_confirm_noscroll](#client-protocol-functions-move_confirm_noscroll)
+  - [c2s_relay](#client-protocol-functions-c2s_relay)
+  - [user_info](#client-protocol-functions-user_info)
 - [Marriage Functions](#marriage-functions)
   - [marriage](#marriage-functions-marriage)
   - [marry](#marriage-functions-marry)
@@ -1627,7 +1628,7 @@ Provides functionality to get the character's group or execute a function with g
 #### **1. Direct Object Access: `me:group()`**
 - **Lock scope**: Valid until the next yield function is called
 - **Safe usage**: Only when no yield functions are used after getting the object
-- **Unsafe after**: Any yield function call (`me:sleep()`, `me:input()`, `me:menu()`, etc.)
+- **Unsafe after**: Any yield function call (`me:sleep()`, `me:input()`, `me:menu()`, `me:popup_input()`, etc.)
 
 ```lua
 -- ✅ SAFE: No yield functions used
@@ -1675,7 +1676,7 @@ end)
 ```
 
 ### **Common yield-causing functions**
-- `me:sleep()`, `me:input()`, `me:menu()`, `me:prompt()`
+- `me:sleep()`, `me:input()`, `me:menu()`, `me:prompt()`, `me:popup_input()`
 - Any function that waits for user input or time delays
 
 ---
@@ -1750,7 +1751,7 @@ Provides functionality to get the character's clan or execute a function with cl
 #### **1. Direct Object Access: `me:clan()`**
 - **Lock scope**: Valid until the next yield function is called
 - **Safe usage**: Only when no yield functions are used after getting the object
-- **Unsafe after**: Any yield function call (`me:sleep()`, `me:input()`, `me:menu()`, etc.)
+- **Unsafe after**: Any yield function call (`me:sleep()`, `me:input()`, `me:menu()`, `me:popup_input()`, etc.)
 
 ```lua
 -- ✅ SAFE: No yield functions used
@@ -1798,7 +1799,7 @@ end)
 ```
 
 ### **Common yield-causing functions**
-- `me:sleep()`, `me:input()`, `me:menu()`, `me:prompt()`
+- `me:sleep()`, `me:input()`, `me:menu()`, `me:prompt()`, `me:popup_input()`
 - Any function that waits for user input or time delays
 
 ---
@@ -2717,100 +2718,146 @@ Provides functionality to remove spells from the character's spell list.
 
 ---
 
+<a id="client-protocol-functions-popup_message"></a>
+### popup_message
+#### `popup_message([text:string[, param0:number[, param1:number[, param2:number[, param3:number]]]]])`
+
+- **Description**:  
+  Shows a long-lived parchment popup on the client (S2C `0x35`, resource 96). Display-only — the client does **not** submit text when the popup closes.  
+  Size is driven by height/width factors: height ≈ `16 * (param1 + 2)`, width ≈ `16 * (param2 + 3)`. When `param3 ~= 0`, the client recenters the text width from string length.
+- **Parameters**:  
+  - `[text:string]`: Message body (default: `"시스템 메시지"`)
+  - `[param0:number]`: Reserved byte (default: `0`; prefer leaving as `0`)
+  - `[param1:number]`: Height factor (default: `2`)
+  - `[param2:number]`: Width factor (default: `8`)
+  - `[param3:number]`: Center-align flag; non-zero enables length-based width (default: `1`)
+- **Return Value**:  
+  - None
+- **Notes**:  
+  - Fire-and-forget (does not yield). For editable input that returns text, use [`popup_input`](#client-protocol-functions-popup_input).  
+  - Distinct from `me:message(...)` (chat/status line).
+- **Example**:  
+  ```lua
+  me:popup_message("점검이 예정되어 있습니다.")
+  me:popup_message("긴 공지 문구", 0, 2, 8, 0)  -- center-align off
+  ```
+
+---
+
+<a id="client-protocol-functions-popup_input"></a>
+### popup_input
+#### `popup_input([text:string[, param0:number[, param1:number[, param2:number[, param3:number[, options:table]]]]]])`
+
+- **Description**:  
+  Shows an **editable** short parchment popup (S2C `0x1B`, resource 95). By default the coroutine **yields** until the player closes the popup; the client then submits the edited text (C2S `0x23`) and Lua resumes with that string — same pattern as [`input`](#dialog-functions-input).  
+  Presenter uses `param2` as height and `param3` as width (`param1` is overwritten on the client).
+- **Parameters**:  
+  - `[text:string]`: Initial text in the field (default: `"짧은 메시지"`)
+  - `[param0:number]`: Echoed back on submit (default: `0`)
+  - `[param1:number]`: Reserved / overwritten on client (default: `0`)
+  - `[param2:number]`: Height factor (default: `2`)
+  - `[param3:number]`: Width factor (default: `8`)
+  - `[options:table]`: Optional settings
+    - `immediate:boolean`: Send and return immediately without waiting (default: `false`)
+- **Return Value**:  
+  - Wait mode: edited text `string` from the client  
+  - Immediate mode: nothing
+- **Notes**:  
+  - Parks on `ch.dialog` like `me:input` / `me:menu`. Do not open an NPC dialog and `popup_input` at the same time.  
+  - Counts as a yield for group/clan lock safety (see warnings under Group/Clan Functions).
+- **Example**:  
+  ```lua
+  local text = me:popup_input("이름을 입력하세요.", 0, 0, 2, 8)
+  if text and #text > 0 then
+      me:message("입력: " .. text)
+  end
+
+  -- Show only (no wait)
+  me:popup_input("확인하세요", 0, 0, 2, 8, { immediate = true })
+  ```
+
+---
+
 <a id="client-protocol-functions-unknown_12"></a>
 ### unknown_12
-#### `unknown_12(oid:number, party_slot:number, level_encoded:number)`
+#### `unknown_12([oid:number[, slot:number[, flag:number]]])`
 
 - **Description**:  
-  Sends legacy client protocol packet `unknown_12`.
+  Sends S2C `0x12`. Overall purpose is still unclear (not a group/party packet). Confirmed CharStats behavior when `oid` is the local player:
+  - `flag < 0xA0`: treats `slot` as an inventory letter index (`1` = `a`, …) and appends the client string template `[무장]` to that inventory item name; local CharStats preview may show that weapon equipped (self-only).
+  - `flag >= 0xA0`: shows the self level-up toast (template 14); slot is unused for that path.
 - **Parameters**:  
-  - `oid:number`: Object ID (default: 0)
-  - `party_slot:number`: Party slot (default: 0)
-  - `level_encoded:number`: Encoded level value (default: 1)
+  - `[oid:number]`: Object ID (default: self `oid`)
+  - `[slot:number]`: Inventory letter index (`1` = `a` …; default: `0`)
+  - `[flag:number]`: Branch gate — `< 0xA0` armed-mark path, `>= 0xA0` level-up toast (default: `1`)
 - **Return Value**:  
   - None
+- **Notes**:  
+  - Do not treat this as a group API. Full gameplay use is not established.
 - **Example**:  
   ```lua
-  -- This is a real usage example from game scripts
-  me:unknown_12(0, 0, 1)
+  me:unknown_12(me:oid(), 1, 1)      -- invent slot a → append [무장]
+  me:unknown_12(me:oid(), 0, 0xA0) -- self level-up toast path
   ```
 
 ---
 
-<a id="client-protocol-functions-unknown_26"></a>
-### unknown_26
-#### `unknown_26(flags:number, pos_x:number, pos_y:number, map_rel_x:number, map_rel_y:number, zone_slot:number)`
+<a id="client-protocol-functions-move_confirm_noscroll"></a>
+### move_confirm_noscroll
+#### `move_confirm_noscroll([direction:number[, x:number[, y:number[, vx:number[, vy:number[, walk_queue_slot:number]]]]]])`
 
 - **Description**:  
-  Sends legacy client protocol packet `unknown_26` with position and zone data.
+  Sends S2C `0x26`. Wire layout matches `move_confirm` (`0x0B`) (direction / position / viewport / walk slot).  
+  **Purpose unknown** — when or why the server should send this instead of `move_confirm` is not established; do not rely on it in gameplay scripts.
 - **Parameters**:  
-  - `flags:number`: Protocol flags (default: 0)
-  - `pos_x:number`: X position (default: 0)
-  - `pos_y:number`: Y position (default: 0)
-  - `map_rel_x:number`: Map-relative X (default: 0)
-  - `map_rel_y:number`: Map-relative Y (default: 0)
-  - `zone_slot:number`: Zone slot (default: 0)
+  - `[direction:number]`: `DIRECTION` (default: current direction)
+  - `[x:number]`, `[y:number]`: Position (default: current position)
+  - `[vx:number]`, `[vy:number]`: Viewport (default: current viewport)
+  - `[walk_queue_slot:number]`: Walk queue slot (default: `0`)
 - **Return Value**:  
   - None
 - **Example**:  
   ```lua
-  -- This is a real usage example from game scripts
-  me:unknown_26(0, me:x(), me:y(), 0, 0, 0)
+  -- Protocol probe only
+  me:move_confirm_noscroll()
   ```
 
 ---
 
-<a id="client-protocol-functions-unknown_35"></a>
-### unknown_35
-#### `unknown_35()`
+<a id="client-protocol-functions-c2s_relay"></a>
+### c2s_relay
+#### `c2s_relay([payload:string])`
 
 - **Description**:  
-  Sends legacy client protocol packet `unknown_35` with no parameters.
+  Sends S2C `0x4B` with a raw binary blob. The client is expected to echo that blob back as a C2S packet (not a display packet).  
+  **Untested** — behavior has not been validated in gameplay; use only for protocol experiments.
 - **Parameters**:  
-  - None
+  - `[payload:string]`: Raw bytes to relay. If omitted, defaults to a harmless C2S `miss` (`0x0C`) + self `oid` payload.
 - **Return Value**:  
   - None
 - **Example**:  
   ```lua
-  -- This is a real usage example from game scripts
-  me:unknown_35()
+  me:c2s_relay()  -- default: miss + self oid
   ```
 
 ---
 
-<a id="client-protocol-functions-unknown_4B"></a>
-### unknown_4B
-#### `unknown_4B(payload:string)`
+<a id="client-protocol-functions-user_info"></a>
+### user_info
+#### `user_info([type:number[, s1:string[, s2:string[, s3:string[, s4:string[, s5:string[, s6:string[, s7:string[, s8:string]]]]]]]]])`
 
 - **Description**:  
-  Sends legacy client protocol packet `unknown_4B` with a string payload.
+  Sends S2C `0x4D` to open the client USERINFO / profile form (`USERINFO.EPF`) with optional prefilled fields.  
+  **Warning**: Calling this crashes the current client build (required client resource/file missing). Do not use in production scripts.
 - **Parameters**:  
-  - `payload:string`: Payload string (default: empty string)
+  - `[type:number]`: Form type (default: `0` empty form; `2` uses combo-label defaults)
+  - `[s1:string]` through `[s8:string]`: Optional string fields (defaults depend on `type`)
 - **Return Value**:  
   - None
 - **Example**:  
   ```lua
-  -- This is a real usage example from game scripts
-  me:unknown_4B("")
-  ```
-
----
-
-<a id="client-protocol-functions-unknown_4D"></a>
-### unknown_4D
-#### `unknown_4D(type:number[, s1:string[, s2:string[, s3:string[, s4:string[, s5:string[, s6:string[, s7:string[, s8:string]]]]]]]])`
-
-- **Description**:  
-  Sends legacy client protocol packet `unknown_4D` with a type byte and up to eight string fields.
-- **Parameters**:  
-  - `type:number`: Packet type (default: 0)
-  - `[s1:string]` through `[s8:string]`: Optional string fields (default: `"-"` each)
-- **Return Value**:  
-  - None
-- **Example**:  
-  ```lua
-  -- This is a real usage example from game scripts
-  me:unknown_4D(1, "line1", "line2")
+  -- Avoid until the client ships USERINFO assets
+  -- me:user_info(0)
   ```
 
 ## Marriage Functions
