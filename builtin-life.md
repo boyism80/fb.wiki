@@ -235,7 +235,8 @@ Provides functionality to get or set the life object's MP.
 ---
 
 ### spell
-Provides functionality to get a known spell by slot index, name, or model.
+Provides functionality to get a known spell by slot index, name, or model.  
+On **character**, the same name also opens a spell-slot dialog when the second argument is an object/model (see [character dialog `spell`](builtin-character#dialog-functions-spell)); lookup overloads still use this life implementation.
 
 #### `spell(slot:number)`
 - **Description**:  

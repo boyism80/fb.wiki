@@ -77,6 +77,10 @@ This document describes functions available to character type objects.
   - [menu](#dialog-functions-menu)
   - [item](#dialog-functions-item)
   - [slot](#dialog-functions-slot)
+  - [pursuit](#dialog-functions-pursuit)
+  - [dual_field](#dialog-functions-dual_field)
+  - [spell](#dialog-functions-spell)
+  - [email](#dialog-functions-email)
 - [Game System Functions](#game-system-functions)
   - [nation](#game-system-functions-nation)
   - [option](#game-system-functions-option)
@@ -2039,13 +2043,15 @@ Provides functionality to grant achievements to the character.
 ## Dialog Functions
 <a id="dialog-functions-dialog"></a>
 ### dialog
-#### `dialog(obj:fb.game.object|fb.model.object|nil, message:string, [options:table])`
+#### `dialog(obj:fb.game.object|fb.model.object|nil, message:string|nil, [options:table])`
 
 - **Description**:  
-  Shows a dialog box to the character with the specified message and optional navigation buttons.
+  Shows a text dialog (S2C `0x30`) with optional navigation buttons.  
+  - `message` string → subtype **0** (text on wire).  
+  - `message` `nil` → subtype **1** (buttons only; no text field).
 - **Parameters**:  
   - `obj:fb.game.object|fb.model.object|nil`: Object or model to show dialog from (`nil` allowed)
-  - `message:string`: Dialog message to display
+  - `message:string|nil`: Dialog message, or `nil` to omit text on the wire
   - `[options:table]`: Optional settings (all default `false` if omitted or `{}`)
     - `prev:boolean`: Show previous button
     - `next:boolean`: Show next button
@@ -2058,6 +2064,9 @@ Provides functionality to grant achievements to the character.
       me:message("User responded: " .. tostring(response))
   end
 
+  -- Buttons only (no message body)
+  local act = me:dialog(npc, nil, { prev = true, next = true })
+
   -- Notify without waiting (e.g. while another character's menu is pending)
   me:dialog(npc, "상대방에게 의사를 묻고 있습니다.", { immediate = true })
   ```
@@ -2066,13 +2075,15 @@ Provides functionality to grant achievements to the character.
 
 <a id="dialog-functions-list"></a>
 ### list
-#### `list(obj:fb.game.object|fb.model.object|table, message:string, items:table, [options:table])`
+#### `list(obj:fb.game.object|fb.model.object|table, message:string|nil, items:table, [options:table])`
 
 - **Description**:  
-  Shows a list dialog with multiple selectable items. The look target may be an object/model or a character appearance table.
+  Shows a list dialog (S2C `0x30`) with multiple selectable items. The look target may be an object/model or a character appearance table.  
+  - `message` string → subtype **2**.  
+  - `message` `nil` → subtype **3** (list only; no header text).
 - **Parameters**:  
   - `obj:fb.game.object|fb.model.object|table`: Object/model, or appearance preset table with keys: `gender`, `state`, `hair`, `hair_color`, `weapon`, `weapon_color`, `armor`, `armor_color`, `shield`, `shield_color`
-  - `message:string`: Dialog message to display
+  - `message:string|nil`: Dialog message, or `nil` to omit text on the wire
   - `items:table`: Array of strings representing list items
   - `[options:table]`: Optional settings
     - `prev:boolean`: Show previous button (default: `false`)
@@ -2090,6 +2101,9 @@ Provides functionality to grant achievements to the character.
   end
   me:message("You selected option: " .. index)
 
+  -- List without header text
+  local i, btn = me:list(npc, nil, {'항목1', '항목2'}, { prev = true })
+
   -- Appearance preview as look target
   local index2, button2 = me:list({ hair = 3, gender = 0 }, '미리보기', { '선택', '취소' })
   ```
@@ -2098,21 +2112,30 @@ Provides functionality to grant achievements to the character.
 
 <a id="dialog-functions-input"></a>
 ### input
-#### `input(obj:fb.game.object|fb.model.object, message:string, [options:table])`
+#### `input(obj:fb.game.object|fb.model.object, message:string|nil, [options:table])`
 
 - **Description**:  
-  Shows an input dialog for text entry.  
-  - Without `top`/`bottom`: plain input (`dialog_input`).  
-  - With **both** `top` and `bottom`: extended input (`dialog_input_ext`) with caption around the field.  
+  Shows an input dialog. Behavior depends on options:  
+  - **Without** `top`/`bottom` (S2C `0x2F`): plain input.  
+    - `ext` omitted/`nil` → subtype **2** (no ext blob).  
+    - `ext` string (including `""`) → subtype **3** (with ext blob).  
+  - **With both** `top` and `bottom` (S2C `0x30` input_ext):  
+    - `message` string + `password=false` → subtype **4**.  
+    - `message` `nil` + `password=false` → subtype **5** (plain, no header).  
+    - `message` string + `password=true` → subtype **7** (masked).  
+    - `message` `nil` + `password=true` → subtype **8** (masked, no header).  
   - If only one of `top`/`bottom` is set, raises an error.
 - **Parameters**:  
   - `obj:fb.game.object|fb.model.object`: Object or model to show dialog from
-  - `message:string`: Main dialog message
+  - `message:string|nil`: Main dialog message (`nil` omits text on `0x30` path)
   - `[options:table]`: Optional settings
+    - `ext:string`: Echo blob for `0x2F` input (`nil`/absent = no-ext subtype)
+    - `pursuit:number`: Pursuit id for `0x2F` input (default: `0xFFFF`)
     - `top:string`: Caption before the input field (requires `bottom`)
     - `bottom:string`: Caption after the input field (requires `top`)
-    - `maxlen:number`: Maximum input length (default: `255`, extended form only)
-    - `prev:boolean`: Show previous button (default: `false`, extended form only)
+    - `maxlen:number`: Maximum input length (default: `255`, `0x30` form only)
+    - `prev:boolean`: Show previous button (default: `false`, `0x30` form only)
+    - `password:boolean`: Mask input as password (`0x30` form only, default: `false`)
     - `immediate:boolean`: Send and return immediately (default: `false`)
 - **Return Value**: User input string, cancel/prev result (extended form), or nothing if `immediate` is `true`
 - **Example**:  
@@ -2122,11 +2145,31 @@ Provides functionality to grant achievements to the character.
       me:message("You entered: " .. name)
   end
 
+  -- 0x2F with empty ext blob (subtype 3)
+  local text = me:input(npc, "입력", { ext = "" })
+
   local title = me:input(npc, "문파 칭호 입력", {
       top = "문파 칭호는",
       bottom = "입니다.",
       maxlen = 12,
       prev = true
+  })
+
+  -- Password (masked) with message
+  local pw = me:input(npc, "비밀번호를 입력하세요.", {
+      top = "비밀번호",
+      bottom = "",
+      maxlen = 12,
+      password = true,
+      prev = true
+  })
+
+  -- Password without header text
+  local pw2 = me:input(npc, nil, {
+      top = "top",
+      bottom = "bottom",
+      maxlen = 12,
+      password = true
   })
   ```
 
@@ -2137,12 +2180,15 @@ Provides functionality to grant achievements to the character.
 #### `menu(obj:fb.game.object|fb.model.object, message:string, items:table, [options:table])`
 
 - **Description**:  
-  Shows a menu dialog with selectable options.
+  Shows a menu dialog (S2C `0x2F`) with selectable options.  
+  - `ext` omitted/`nil` → subtype **0** (no ext blob).  
+  - `ext` string (including `""`) → subtype **1** (with ext blob).
 - **Parameters**:  
   - `obj:fb.game.object|fb.model.object`: Object or model to show dialog from
   - `message:string`: Dialog message to display
   - `items:table`: Array of strings representing menu options
   - `[options:table]`: Optional settings
+    - `ext:string`: Echo blob (`nil`/absent = no-ext subtype)
     - `immediate:boolean`: Send and return immediately (default: `false`)
 - **Return Value**: Selected option index (1-based) or nil if cancelled; nothing if `immediate` is `true`
 - **Example**:  
@@ -2154,6 +2200,9 @@ Provides functionality to grant achievements to the character.
   elseif choice == 2 then
       me:message("Checking quest progress...")
   end
+
+  -- With empty ext (subtype 1)
+  local choice2 = me:menu(npc, "메뉴", items, { ext = "" })
   ```
 
 ---
@@ -2210,6 +2259,100 @@ Provides functionality to grant achievements to the character.
   end
   ```
 
+---
+
+<a id="dialog-functions-pursuit"></a>
+### pursuit
+#### `pursuit(obj:fb.game.object|fb.model.object, message:string, options:table, [opts:table])`
+
+- **Description**:  
+  Shows a pursuit-style option dialog (S2C `0x2F` subtype **6**) with a string list. UI uses TOP navigation (distinct from `list`).
+- **Parameters**:  
+  - `obj:fb.game.object|fb.model.object`: Object or model to show dialog from
+  - `message:string`: Dialog message
+  - `options:table`: Array of option name strings
+  - `[opts:table]`: Optional settings
+    - `pursuit:number`: Pursuit id (default: `0xFFFF`)
+    - `immediate:boolean`: Send and return immediately (default: `false`)
+- **Return Value**: Selected option name string or nil if cancelled; nothing if `immediate` is `true`
+- **Example**:  
+  ```lua
+  local name = me:pursuit(npc, "선택하세요", {"옵션A", "옵션B"})
+  if name then
+      me:message("Selected: " .. name)
+  end
+  ```
+
+---
+
+<a id="dialog-functions-dual_field"></a>
+### dual_field
+#### `dual_field(obj:fb.game.object|fb.model.object, message:string, fields:table, [opts:table])`
+
+- **Description**:  
+  Shows a dual-field (label/value) dialog (S2C `0x2F` subtype **10**). Same pursuit-family UI as `pursuit`/`spell`, with label–value pairs.
+- **Parameters**:  
+  - `obj:fb.game.object|fb.model.object`: Object or model to show dialog from
+  - `message:string`: Dialog message
+  - `fields:table`: Map of `{ [label] = value, ... }` (string keys and values)
+  - `[opts:table]`: Optional settings
+    - `pursuit:number`: Pursuit id (default: `0xFFFF`)
+    - `immediate:boolean`: Send and return immediately (default: `false`)
+- **Return Value**: Client response (same family as pursuit name selection), or nothing if `immediate` is `true`
+- **Example**:  
+  ```lua
+  local result = me:dual_field(npc, "정보", {
+      라벨1 = "값1",
+      라벨2 = "값2",
+  })
+  ```
+
+---
+
+<a id="dialog-functions-spell"></a>
+### spell
+#### `spell(obj:fb.game.object|fb.model.object, message:string, [opts:table])`
+
+- **Description**:  
+  Shows a local spell-slot picker dialog (S2C `0x2F` subtype **8**). Options are filled from the client's local spell slots (not sent on the wire).  
+  Character overrides `life:spell`; lookup overloads (`index` / `name` / `model`) still call [`life:spell`](builtin-life#spell). Same pattern as `item` (lookup vs dialog).
+- **Parameters**:  
+  - `obj:fb.game.object|fb.model.object`: Object or model to show dialog from
+  - `message:string`: Dialog message
+  - `[opts:table]`: Optional settings
+    - `pursuit:number`: Pursuit id (default: `0xFFFF`)
+    - `immediate:boolean`: Send and return immediately (default: `false`)
+- **Return Value**: Selected slot index or nil if cancelled; nothing if `immediate` is `true`
+- **Example**:  
+  ```lua
+  -- Dialog
+  local slot = me:spell(npc, "스킬을 선택하세요.")
+
+  -- Lookup (delegates to life:spell)
+  local sp = me:spell("금강퇴")
+  if sp then
+      sp:delay(0)
+  end
+  ```
+
+---
+
+<a id="dialog-functions-email"></a>
+### email
+#### `email(obj:fb.game.object|fb.model.object, message:string, [opts:table])`
+
+- **Description**:  
+  Shows the email-style dialog UI (S2C `0x30` subtype **9**). Wire fields `str1`/`str2` exist but the client ignores them; the builtin sends empty strings.
+- **Parameters**:  
+  - `obj:fb.game.object|fb.model.object`: Object or model to show dialog from
+  - `message:string`: Dialog message
+  - `[opts:table]`: Optional settings
+    - `immediate:boolean`: Send and return immediately (default: `false`)
+- **Return Value**: User input / button result, or nothing if `immediate` is `true`
+- **Example**:  
+  ```lua
+  local s = me:email(npc, "이메일 계정을 입력하세요.")
+  ```
 
 ## Game System Functions
 <a id="game-system-functions-nation"></a>
