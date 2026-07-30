@@ -206,7 +206,8 @@ Provides functionality to get or set the object's facing direction.
 #### `chat(message:string[, type:CHAT_TYPE][, decorate:boolean])`
 
 - **Description**:  
-  Makes the object display a chat message.
+  Makes the object display a chat message.  
+  On **life**, when [`delirious`](builtin-life#delirious) is enabled, the message is scrambled before display.
 - **Parameters**:  
   - `message:string`: Message to display
   - `[type:CHAT_TYPE]`: Chat type (default: CHAT_TYPE.NORMAL)

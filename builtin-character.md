@@ -78,7 +78,6 @@ This document describes functions available to character type objects.
   - [item](#dialog-functions-item)
   - [slot](#dialog-functions-slot)
   - [pursuit](#dialog-functions-pursuit)
-  - [dual_field](#dialog-functions-dual_field)
   - [spell](#dialog-functions-spell)
   - [email](#dialog-functions-email)
 - [Game System Functions](#game-system-functions)
@@ -2041,6 +2040,35 @@ Provides functionality to grant achievements to the character.
   ```
 
 ## Dialog Functions
+
+Button / result conventions:
+
+| Family | Wire | Buttons | Lua result |
+|--------|------|---------|------------|
+| `0x30` text/list/input_ext | `dialog` / `list` / `input` (top+bottom) | PREV / NEXT (enable via opts); QUIT | `DIALOG_RESULT` (`PREV`/`NEXT`/`QUIT`); `list` also returns 1-based `index` |
+| `0x2F` menu/input/item/slot/pursuit/spell | `menu` / `input` / `item` / `slot` / `pursuit` / `spell` | Select / **TOP** / QUIT (TOP always shown; no S2C enable flag) | Select → value; TOP → `(nil, DIALOG_RESULT.TOP)` via C2S `0x43`. True QUIT closes UI with **no** server packet |
+
+`DIALOG_RESULT.TOP` (`3`) is a server/Lua enum for the TOP button, not a value the client puts in a dialog reply field.
+
+**Script handling (required order):**
+
+1. After any dialog builtin, check **`DIALOG_RESULT.QUIT` first** → full conversation exit (`return`). Do not treat QUIT as “back to parent”.
+2. Then **`TOP`** (`0x2F`) or **`PREV`** (`0x30`) → go to parent menu (`goto`) or exit at root.
+3. After QUIT / TOP / PREV, a selection value is never `nil` — do **not** write `or selected == nil`.
+
+```lua
+local selected, button = me:pursuit(npc, '메뉴', { 'A', 'B' })
+if button == DIALOG_RESULT.QUIT then
+    return
+end
+if button == DIALOG_RESULT.TOP then
+    goto PARENT_MENU  -- or return at root
+end
+-- selected is valid here
+```
+
+---
+
 <a id="dialog-functions-dialog"></a>
 ### dialog
 #### `dialog(obj:fb.game.object|fb.model.object|nil, message:string|nil, [options:table])`
@@ -2053,15 +2081,20 @@ Provides functionality to grant achievements to the character.
   - `obj:fb.game.object|fb.model.object|nil`: Object or model to show dialog from (`nil` allowed)
   - `message:string|nil`: Dialog message, or `nil` to omit text on the wire
   - `[options:table]`: Optional settings (all default `false` if omitted or `{}`)
-    - `prev:boolean`: Show previous button
-    - `next:boolean`: Show next button
+    - `prev:boolean`: Enable previous button
+    - `next:boolean`: Enable next button
     - `immediate:boolean`: Send and return immediately without waiting
-- **Return Value**: User response (button result), or nothing if `immediate` is `true`
+- **Return Value**: `DIALOG_RESULT` (`PREV` / `NEXT` / `QUIT`), or nothing if `immediate` is `true`
 - **Example**:  
   ```lua
   local response = me:dialog(npc, "Welcome to our shop!", { prev = true, next = true })
-  if response then
-      me:message("User responded: " .. tostring(response))
+  if response == DIALOG_RESULT.QUIT then
+      return
+  end
+  if response == DIALOG_RESULT.NEXT then
+      me:message("User pressed NEXT")
+  elseif response == DIALOG_RESULT.PREV then
+      me:message("User pressed PREV")
   end
 
   -- Buttons only (no message body)
@@ -2086,23 +2119,29 @@ Provides functionality to grant achievements to the character.
   - `message:string|nil`: Dialog message, or `nil` to omit text on the wire
   - `items:table`: Array of strings representing list items
   - `[options:table]`: Optional settings
-    - `prev:boolean`: Show previous button (default: `false`)
+    - `prev:boolean`: Enable previous button (default: `false`)
     - `immediate:boolean`: Send and return immediately (default: `false`)
 - **Return Value**:  
-  - Wait mode: `index` (1-based selection, or `nil` on quit/prev) and `button` (`DIALOG_RESULT`)
+  - Wait mode: `index` (1-based selection when `button == DIALOG_RESULT.NEXT`, else `nil`) and `button` (`DIALOG_RESULT.PREV` / `NEXT` / `QUIT`)
   - Immediate mode: no return values
 - **Example**:  
   ```lua
   local index, button = me:list(npc, '이 모습을 선택하겠느냐?', {
       '선택', '이전 모습으로', '다음 모습으로', '수술 포기'
   }, { prev = false })
-  if index == nil then
+  if button == DIALOG_RESULT.QUIT then
       return
   end
   me:message("You selected option: " .. index)
 
-  -- List without header text
+  -- List without header text; PREV enabled
   local i, btn = me:list(npc, nil, {'항목1', '항목2'}, { prev = true })
+  if btn == DIALOG_RESULT.QUIT then
+      return
+  end
+  if btn == DIALOG_RESULT.PREV then
+      return
+  end
 
   -- Appearance preview as look target
   local index2, button2 = me:list({ hair = 3, gender = 0 }, '미리보기', { '선택', '취소' })
@@ -2116,10 +2155,10 @@ Provides functionality to grant achievements to the character.
 
 - **Description**:  
   Shows an input dialog. Behavior depends on options:  
-  - **Without** `top`/`bottom` (S2C `0x2F`): plain input.  
+  - **Without** `top`/`bottom` (S2C `0x2F`): plain input (TOP/Select/QUIT family).  
     - `ext` omitted/`nil` → subtype **2** (no ext blob).  
     - `ext` string (including `""`) → subtype **3** (with ext blob).  
-  - **With both** `top` and `bottom` (S2C `0x30` input_ext):  
+  - **With both** `top` and `bottom` (S2C `0x30` input_ext): PREV enable via `prev`.  
     - `message` string + `password=false` → subtype **4**.  
     - `message` `nil` + `password=false` → subtype **5** (plain, no header).  
     - `message` string + `password=true` → subtype **7** (masked).  
@@ -2134,10 +2173,10 @@ Provides functionality to grant achievements to the character.
     - `top:string`: Caption before the input field (requires `bottom`)
     - `bottom:string`: Caption after the input field (requires `top`)
     - `maxlen:number`: Maximum input length (default: `255`, `0x30` form only)
-    - `prev:boolean`: Show previous button (default: `false`, `0x30` form only)
+    - `prev:boolean`: Enable previous button (default: `false`, `0x30` form only)
     - `password:boolean`: Mask input as password (`0x30` form only, default: `false`)
     - `immediate:boolean`: Send and return immediately (default: `false`)
-- **Return Value**: User input string, cancel/prev result (extended form), or nothing if `immediate` is `true`
+- **Return Value**: User input string; on `0x2F` TOP → `(nil, DIALOG_RESULT.TOP)`; on `0x30` cancel/prev may return action/`DIALOG_RESULT`; nothing if `immediate` is `true`
 - **Example**:  
   ```lua
   local name = me:input(npc, "이름을 입력하세요.")
@@ -2182,7 +2221,8 @@ Provides functionality to grant achievements to the character.
 - **Description**:  
   Shows a menu dialog (S2C `0x2F`) with selectable options.  
   - `ext` omitted/`nil` → subtype **0** (no ext blob).  
-  - `ext` string (including `""`) → subtype **1** (with ext blob).
+  - `ext` string (including `""`) → subtype **1** (with ext blob).  
+  TOP is always shown (no enable flag).
 - **Parameters**:  
   - `obj:fb.game.object|fb.model.object`: Object or model to show dialog from
   - `message:string`: Dialog message to display
@@ -2190,11 +2230,17 @@ Provides functionality to grant achievements to the character.
   - `[options:table]`: Optional settings
     - `ext:string`: Echo blob (`nil`/absent = no-ext subtype)
     - `immediate:boolean`: Send and return immediately (default: `false`)
-- **Return Value**: Selected option index (1-based) or nil if cancelled; nothing if `immediate` is `true`
+- **Return Value**: Selected option index (1-based); TOP → `(nil, DIALOG_RESULT.TOP)`; nothing if `immediate` is `true`
 - **Example**:  
   ```lua
   local items = {"Start Quest", "Check Progress", "Abandon Quest"}
-  local choice = me:menu(npc, "Quest Management", items)
+  local choice, button = me:menu(npc, "Quest Management", items)
+  if button == DIALOG_RESULT.QUIT then
+      return
+  end
+  if button == DIALOG_RESULT.TOP then
+      return
+  end
   if choice == 1 then
       me:message("Starting new quest...")
   elseif choice == 2 then
@@ -2212,7 +2258,7 @@ Provides functionality to grant achievements to the character.
 #### `item(obj:fb.game.object|fb.model.object, message:string, items:table, [options:table])`
 
 - **Description**:  
-  Shows an item selection dialog with a list of items and their prices or counts.  
+  Shows an item selection dialog with a list of items and their prices or counts (`0x2F` subtype **4**, TOP family).  
   (Also used as inventory lookup overloads when the second argument is a number, string, or item model — see Item Functions.)
 - **Parameters**:  
   - `obj:fb.game.object|fb.model.object`: Object or model to show dialog from
@@ -2221,7 +2267,7 @@ Provides functionality to grant achievements to the character.
   - `[options:table]`: Optional settings
     - `immediate:boolean`: Send and return immediately (default: `false`)
     - `pursuit:number`: Pursuit id sent to the client (default: `0xFFFF`)
-- **Return Value**: Selected item name string or nil if cancelled; nothing if `immediate` is `true`
+- **Return Value**: Selected item name string; TOP → `(nil, DIALOG_RESULT.TOP)`; nothing if `immediate` is `true`
 - **Example**:  
   ```lua
   local shop_items = {
@@ -2229,10 +2275,14 @@ Provides functionality to grant achievements to the character.
       {name2item("목검"), 500},
       {"가죽갑옷", 1000}
   }
-  local selected = me:item(npc, "상점에 오신 것을 환영합니다!", shop_items)
-  if selected then
-      me:message("Selected item: " .. selected)
+  local selected, button = me:item(npc, "상점에 오신 것을 환영합니다!", shop_items)
+  if button == DIALOG_RESULT.QUIT then
+      return
   end
+  if button == DIALOG_RESULT.TOP then
+      return
+  end
+  me:message("Selected item: " .. selected)
   ```
 
 ---
@@ -2242,21 +2292,25 @@ Provides functionality to grant achievements to the character.
 #### `slot(obj:fb.game.object|fb.model.object, message:string, slots:table, [options:table])`
 
 - **Description**:  
-  Shows a slot dialog for selecting inventory slots.
+  Shows a slot dialog for selecting inventory slots (`0x2F` subtype **5**, TOP family).
 - **Parameters**:  
   - `obj:fb.game.object|fb.model.object`: Object or model to show dialog from
   - `message:string`: Dialog message to display
   - `slots:table`: Array of slot indices to display
   - `[options:table]`: Optional settings
     - `immediate:boolean`: Send and return immediately (default: `false`)
-- **Return Value**: Selected slot index or nil if cancelled; nothing if `immediate` is `true`
+- **Return Value**: Selected slot index; TOP → `(nil, DIALOG_RESULT.TOP)`; nothing if `immediate` is `true`
 - **Example**:  
   ```lua
   local available_slots = {1, 2, 3, 4, 5}
-  local choice = me:slot(npc, "Select an inventory slot:", available_slots)
-  if choice then
-      me:message("You selected slot: " .. choice)
+  local choice, button = me:slot(npc, "Select an inventory slot:", available_slots)
+  if button == DIALOG_RESULT.QUIT then
+      return
   end
+  if button == DIALOG_RESULT.TOP then
+      return
+  end
+  me:message("You selected slot: " .. choice)
   ```
 
 ---
@@ -2266,44 +2320,42 @@ Provides functionality to grant achievements to the character.
 #### `pursuit(obj:fb.game.object|fb.model.object, message:string, options:table, [opts:table])`
 
 - **Description**:  
-  Shows a pursuit-style option dialog (S2C `0x2F` subtype **6**) with a string list. UI uses TOP navigation (distinct from `list`).
+  Shows a pursuit-family dialog (`0x2F`). Argument shape selects the subtype:  
+  - **Array of strings** → subtype **6** (option list).  
+  - **Array of `{label, value}` pairs** → subtype **10** (dual-field UI; order preserved). Do **not** use a `{ [label] = value }` map (hash order is undefined).  
+  TOP is always shown (no enable flag). Prefer this over `list` for systemic NPC menus that need TOP back-navigation.
 - **Parameters**:  
   - `obj:fb.game.object|fb.model.object`: Object or model to show dialog from
   - `message:string`: Dialog message
-  - `options:table`: Array of option name strings
+  - `options:table`: Either `{"opt1", "opt2", ...}` or `{ {"HP", "100"}, {"MP", "50"}, ... }`
   - `[opts:table]`: Optional settings
     - `pursuit:number`: Pursuit id (default: `0xFFFF`)
     - `immediate:boolean`: Send and return immediately (default: `false`)
-- **Return Value**: Selected option name string or nil if cancelled; nothing if `immediate` is `true`
+- **Return Value**:  
+  - Subtype 6: selected option **name** string  
+  - Subtype 10: selected **label** string  
+  - TOP: `(nil, DIALOG_RESULT.TOP)`  
+  - Nothing if `immediate` is `true`
 - **Example**:  
   ```lua
-  local name = me:pursuit(npc, "선택하세요", {"옵션A", "옵션B"})
-  if name then
-      me:message("Selected: " .. name)
+  local OPT = { search = '검색', register = '등록', cancel = '취소' }
+  local name, button = me:pursuit(npc, "선택하세요", {
+      OPT.search, OPT.register, OPT.cancel,
+  })
+  if button == DIALOG_RESULT.QUIT then
+      return
   end
-  ```
+  if button == DIALOG_RESULT.TOP then
+      return
+  end
+  if name == OPT.search then
+      me:message("search")
+  end
 
----
-
-<a id="dialog-functions-dual_field"></a>
-### dual_field
-#### `dual_field(obj:fb.game.object|fb.model.object, message:string, fields:table, [opts:table])`
-
-- **Description**:  
-  Shows a dual-field (label/value) dialog (S2C `0x2F` subtype **10**). Same pursuit-family UI as `pursuit`/`spell`, with label–value pairs.
-- **Parameters**:  
-  - `obj:fb.game.object|fb.model.object`: Object or model to show dialog from
-  - `message:string`: Dialog message
-  - `fields:table`: Map of `{ [label] = value, ... }` (string keys and values)
-  - `[opts:table]`: Optional settings
-    - `pursuit:number`: Pursuit id (default: `0xFFFF`)
-    - `immediate:boolean`: Send and return immediately (default: `false`)
-- **Return Value**: Client response (same family as pursuit name selection), or nothing if `immediate` is `true`
-- **Example**:  
-  ```lua
-  local result = me:dual_field(npc, "정보", {
-      라벨1 = "값1",
-      라벨2 = "값2",
+  -- Dual-field (ordered pairs → subtype 10)
+  local label, btn = me:pursuit(npc, "정보", {
+      { "HP", "100" },
+      { "MP", "50" },
   })
   ```
 
@@ -2314,7 +2366,7 @@ Provides functionality to grant achievements to the character.
 #### `spell(obj:fb.game.object|fb.model.object, message:string, [opts:table])`
 
 - **Description**:  
-  Shows a local spell-slot picker dialog (S2C `0x2F` subtype **8**). Options are filled from the client's local spell slots (not sent on the wire).  
+  Shows a local spell-slot picker dialog (S2C `0x2F` subtype **8**, TOP family). Options are filled from the client's local spell slots (not sent on the wire).  
   Character overrides `life:spell`; lookup overloads (`index` / `name` / `model`) still call [`life:spell`](builtin-life#spell). Same pattern as `item` (lookup vs dialog).
 - **Parameters**:  
   - `obj:fb.game.object|fb.model.object`: Object or model to show dialog from
@@ -2322,11 +2374,18 @@ Provides functionality to grant achievements to the character.
   - `[opts:table]`: Optional settings
     - `pursuit:number`: Pursuit id (default: `0xFFFF`)
     - `immediate:boolean`: Send and return immediately (default: `false`)
-- **Return Value**: Selected slot index or nil if cancelled; nothing if `immediate` is `true`
+- **Return Value**: Selected slot index; TOP → `(nil, DIALOG_RESULT.TOP)`; nothing if `immediate` is `true`
 - **Example**:  
   ```lua
-  -- Dialog
-  local slot = me:spell(npc, "스킬을 선택하세요.")
+  -- Dialog (e.g. magic erase)
+  local slot, button = me:spell(npc, "스킬을 선택하세요.")
+  if button == DIALOG_RESULT.QUIT then
+      return
+  end
+  if button == DIALOG_RESULT.TOP then
+      return
+  end
+  me:rmspell(slot)
 
   -- Lookup (delegates to life:spell)
   local sp = me:spell("금강퇴")

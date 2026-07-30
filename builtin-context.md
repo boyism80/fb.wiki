@@ -817,19 +817,30 @@ The sell table has no group name field. If an NPC offers multiple sell categorie
 ---
 
 ### assert_korean
-#### `assert_korean(text:string)`
+#### `assert_korean(text:string[, completed:boolean])`
 
 - **Description**:  
-  Checks if the given text contains Korean characters.
+  Checks whether `text` is entirely Hangul in **CP949/EUC-KR bytes** (empty → `false`).  
+  Call `CP949(...)` first when the string may be UTF-8 (e.g. on Linux).  
+  - `completed=true` (default): **완성형** Hangul syllables only (KS X 1001 **and** CP949 extended). Rejects jamo (`ㅋ`, `ㅏ`, …).  
+  - `completed=false`: Hangul syllables (including CP949 extended) **or** Hangul jamo.  
+  Note: KS X 1001-only checking is **not** this API — that is used internally by delirious chat scramble (`is_ksx1001_hangul`).
 - **Parameters**:  
-  - `text:string`: Text to check
+  - `text:string`: CP949 bytes to validate
+  - `[completed:boolean]`: Syllable-only (완성형) mode (default: `true`)
 - **Return Value**:  
-  - `boolean`: True if text contains Korean, false otherwise
+  - `boolean`: `true` if every character pair passes the rules above
 - **Example**:  
   ```lua
-  -- This is a real usage example from game scripts
-  if assert_korean(input_text) then
-      me:message("한글이 포함되어 있습니다")
+  local cp949 = CP949(input_text)
+  if assert_korean(cp949) == false then
+      me:message("완성형 한글만 사용할 수 있습니다")
+      return
+  end
+
+  -- Allow jamo as well
+  if assert_korean(cp949, false) then
+      me:message("한글(자모 포함)입니다")
   end
   ```
 

@@ -21,6 +21,7 @@ This document describes functions available to life type objects (characters, mo
 - [damage_derate](#damage_derate)
 - [skill_damage_rate](#skill_damage_rate)
 - [paralysis](#paralysis)
+- [delirious](#delirious)
 - [invincible](#invincible)
 - [cover](#cover)
 - [base_hp](#base_hp)
@@ -531,6 +532,41 @@ Provides functionality to get or set the life object's paralysis state.
   -- This is a real usage example from game scripts
   me:paralysis(true)  -- Paralyze
   me:paralysis(false)  -- Remove paralysis
+  ```
+
+---
+
+### delirious
+Provides functionality to get or set the life object's delirious (poison chat scramble) state.  
+When enabled, `chat` rewrites the message via CP949 scrambling (keep / byte-swap / `*` / `?`).  
+Byte-swap runs only when **both** byte orders are KS X 1001 Hangul syllables (`is_ksx1001_hangul`), so Hangul does not turn into Hanja.
+
+#### `delirious()`
+- **Description**:  
+  Returns whether the life object is delirious.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `boolean`: True if delirious, false otherwise
+- **Example**:  
+  ```lua
+  if me:delirious() then
+      me:message("You are delirious!")
+  end
+  ```
+
+#### `delirious(value:boolean)`
+- **Description**:  
+  Sets the life object's delirious state (typically from poison buff scripts).
+- **Parameters**:  
+  - `value:boolean`: True to enable chat scramble, false to disable
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  -- e.g. spell 3059 on_buff / on_unbuff
+  me:delirious(true)
+  me:delirious(false)
   ```
 
 ---

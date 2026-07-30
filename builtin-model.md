@@ -475,7 +475,7 @@ This document describes functions available to various model type objects.
 #### `sell()`
 
 - **Description**:  
-  Returns the sell table row IDs assigned to this NPC. Each ID refers to a row in the sell data table (a list of items the NPC sells to the player). Use `pursuit_sell(sell_id)` to resolve items and prices. Category labels are not stored in the sell table; NPC scripts handle multi-category menus with `me:list(...)` and pass the selected ID to `lib.npc.show_sell_menu`.
+  Returns the sell table row IDs assigned to this NPC. Each ID refers to a row in the sell data table (a list of items the NPC sells to the player). Use `pursuit_sell(sell_id)` to resolve items and prices. Category labels are not stored in the sell table; NPC scripts handle multi-category menus with `me:pursuit(...)` and pass the selected ID to `lib.npc.show_sell_menu`.
 - **Parameters**:  
   - None
 - **Return Value**:  
