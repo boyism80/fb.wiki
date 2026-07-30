@@ -539,7 +539,7 @@ Provides functionality to get or set the life object's paralysis state.
 ### delirious
 Provides functionality to get or set the life object's delirious (poison chat scramble) state.  
 When enabled, `chat` rewrites the message via CP949 scrambling (keep / byte-swap / `*` / `?`).  
-Byte-swap runs only when **both** byte orders are KS X 1001 Hangul syllables (`is_ksx1001_hangul`), so Hangul does not turn into Hanja.
+Byte-swap runs only when the pair is a KS X 1001 cell (`A1`–`FE`) **and** the swapped cell decodes to a Hangul syllable (완성형), so results do not become Hanja. Jamo such as `ㅋ` may swap into a syllable (e.g. `빱`).
 
 #### `delirious()`
 - **Description**:  

@@ -823,8 +823,7 @@ The sell table has no group name field. If an NPC offers multiple sell categorie
   Checks whether `text` is entirely Hangul in **CP949/EUC-KR bytes** (empty → `false`).  
   Call `CP949(...)` first when the string may be UTF-8 (e.g. on Linux).  
   - `completed=true` (default): **완성형** Hangul syllables only (KS X 1001 **and** CP949 extended). Rejects jamo (`ㅋ`, `ㅏ`, …).  
-  - `completed=false`: Hangul syllables (including CP949 extended) **or** Hangul jamo.  
-  Note: KS X 1001-only checking is **not** this API — that is used internally by delirious chat scramble (`is_ksx1001_hangul`).
+  - `completed=false`: Hangul syllables (including CP949 extended) **or** Hangul jamo.
 - **Parameters**:  
   - `text:string`: CP949 bytes to validate
   - `[completed:boolean]`: Syllable-only (완성형) mode (default: `true`)
