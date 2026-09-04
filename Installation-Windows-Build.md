@@ -151,6 +151,17 @@ dotnet publish server/admin-tool/admin-tool.csproj -c Release -o build/dist/admi
 
 Set `ASPNETCORE_ENVIRONMENT=Development` when using `appsettings.Development.json`.
 
+### Admin-tool table publish (optional)
+
+Do **not** put NAS credentials in committed `appsettings*.json`. Use a gitignored local file:
+
+```powershell
+copy server\admin-tool\appsettings.Local.json.example server\admin-tool\appsettings.Local.json
+# Edit UploadBaseUrl, DownloadBaseUrl, Username, Password
+```
+
+Or set environment variables `TablePublish__*` / `ScriptPublish__*` (UploadBaseUrl, DownloadBaseUrl, Username, Password). If any value is missing, the matching **패치** page reports that the feature is unavailable.
+
 ---
 
 ## 8. Prepare runtime layout
@@ -224,6 +235,7 @@ Alternatively, Runner **Build** automates steps 6–8 (CMake, dotnet publish, ma
 | CMake version error | Install CMake **3.28 or later** |
 | `dotnet` not found | Install .NET SDK **8.0 or later** |
 | MySQL connection failed | Server running, credentials match `appsettings.Development.json`, port open |
+| Admin **패치** pages unavailable | Create `appsettings.Local.json` from the `.example` file (or set `TablePublish__*` / `ScriptPublish__*` env vars) |
 | `game.exe` not found in `build/dist` | Complete C++ build or use Runner **Patch** |
 | Korean text garbled in scripts | Source files are UTF-8; ensure editor and console use UTF-8 |
 

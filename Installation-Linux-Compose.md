@@ -61,6 +61,7 @@ alias docker='function _d(){ if [ "$1" = "compose" ]; then shift; ~/bin/docker-c
 ```bash
 cp infra/compose/.env.example infra/compose/.env
 # Set FB_HOST to your LAN IP if clients connect remotely
+# Optional: set TABLE_PUBLISH_* for admin-tool runtime table patch (see below)
 
 bash tools/compose-config.sh
 bash tools/compose-build.sh
@@ -68,6 +69,28 @@ docker compose -f infra/compose/docker-compose.yml --profile infra --profile app
 ```
 
 Or: `bash tools/compose-up.sh`
+
+### Admin-tool table publish secrets (optional)
+
+The admin-tool **패치** menu (테이블 / 스크립트) uploads files to HTTP storage and broadcasts a reload. Without these values the matching page shows that the feature is unavailable and does not send requests.
+
+Add to `infra/compose/.env` (never commit real secrets):
+
+```bash
+TABLE_PUBLISH_UPLOAD_BASE_URL=http://cshyeon.com:8080/upload/fb/json
+TABLE_PUBLISH_DOWNLOAD_BASE_URL=http://cshyeon.com:8080/fb/json
+TABLE_PUBLISH_USERNAME=<same as GitHub NAS_ID>
+TABLE_PUBLISH_PASSWORD=<same as GitHub NAS_PW>
+SCRIPT_PUBLISH_UPLOAD_BASE_URL=http://cshyeon.com:8080/upload/fb/scripts
+SCRIPT_PUBLISH_DOWNLOAD_BASE_URL=http://cshyeon.com:8080/fb/scripts
+# Optional; defaults to TABLE_PUBLISH_* / same NAS credentials if omitted:
+# SCRIPT_PUBLISH_USERNAME=
+# SCRIPT_PUBLISH_PASSWORD=
+```
+
+`docker-compose.yml` maps these to `TablePublish__*` / `ScriptPublish__*` environment variables for the `admin-tool` service.
+
+---
 
 ### Faster start with pre-built images
 
@@ -225,6 +248,7 @@ Generated configs (`infra/compose/config/*/config.json`) are gitignored; re-run 
 | `compose-build.sh` very slow | Expected on first run (C++ toolchain image); use [pre-built images](#faster-start-with-pre-built-images) to skip |
 | Client cannot connect | `FB_HOST` still `127.0.0.1` while client is on another machine — set LAN IP in `.env` and re-run `compose-config.sh` |
 | Game CrashLoop | Infra not healthy; check `docker compose ps` and MySQL/Redis/RabbitMQ logs |
+| Admin **패치** pages unavailable | `TABLE_PUBLISH_*` / `SCRIPT_PUBLISH_*` empty in `.env` — set upload/download URLs and NAS credentials, then recreate admin-tool |
 | Port already in use | Host service bound to `3306`, `3001`, etc. — change ports in `.env` |
 
 ---

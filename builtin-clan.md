@@ -3,6 +3,7 @@
 This document describes functions available to clan type objects.
 
 - [name](#name)
+- [id](#id)
 - [members](#members)
 - [nears](#nears)
 - [title](#title)
@@ -11,6 +12,15 @@ This document describes functions available to clan type objects.
 - [kick](#kick)
 - [change_role](#change_role)
 - [message](#message)
+- [money](#money)
+- [allied_clan_id](#allied_clan_id)
+- [enemy_clan_ids](#enemy_clan_ids)
+- [is_allied](#is_allied)
+- [is_hostile](#is_hostile)
+- [request_ally](#request_ally)
+- [break_ally](#break_ally)
+- [declare_enemy](#declare_enemy)
+- [end_enemy](#end_enemy)
 
 ---
 
@@ -250,4 +260,193 @@ This document describes functions available to clan type objects.
           me:dialog(npc, error)
       end
   end
+  ```
+
+---
+
+### id
+#### `id()`
+
+- **Description**:  
+  Returns the clan's unique numeric id.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Clan id
+- **Example**:  
+  ```lua
+  local clan_id = me:clan():id()
+  ```
+
+---
+
+### money
+Provides clan treasury access.
+
+#### `money()`
+- **Description**:  
+  Returns the current clan treasury amount.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Treasury money
+- **Example**:  
+  ```lua
+  local n = me:clan():money()
+  ```
+
+#### `money(delta:number)`
+- **Description**:  
+  Adds `delta` to the clan treasury (negative to withdraw). Yields until the clan service finishes.
+- **Parameters**:  
+  - `delta:number`: Amount to add (may be negative)
+- **Return Value**:  
+  - `number|nil`: New treasury amount on success
+  - `string|nil`: Error message on failure
+- **Example**:  
+  ```lua
+  local money, err = me:clan():money(1000)
+  if err ~= nil then
+      me:message(err)
+  end
+  ```
+
+---
+
+### allied_clan_id
+#### `allied_clan_id()`
+
+- **Description**:  
+  Returns the allied clan id, if any.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number|nil`: Allied clan id, or `nil`
+- **Example**:  
+  ```lua
+  local ally = me:clan():allied_clan_id()
+  ```
+
+---
+
+### enemy_clan_ids
+#### `enemy_clan_ids()`
+
+- **Description**:  
+  Returns enemy clan ids.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `table`: 1-based array of clan ids
+- **Example**:  
+  ```lua
+  for _, id in ipairs(me:clan():enemy_clan_ids()) do
+      me:message("enemy " .. id)
+  end
+  ```
+
+---
+
+### is_allied
+#### `is_allied(other:number|fb.game.clan)`
+
+- **Description**:  
+  Returns whether this clan is allied with `other`.
+- **Parameters**:  
+  - `other:number|fb.game.clan`: Other clan id or clan object
+- **Return Value**:  
+  - `boolean`: `true` if allied
+- **Example**:  
+  ```lua
+  if me:clan():is_allied(other:clan()) then
+      me:message("동맹 클랜입니다")
+  end
+  ```
+
+---
+
+### is_hostile
+#### `is_hostile(other:number|fb.game.clan)`
+
+- **Description**:  
+  Returns whether this clan is hostile toward `other`.
+- **Parameters**:  
+  - `other:number|fb.game.clan`: Other clan id or clan object
+- **Return Value**:  
+  - `boolean`: `true` if hostile
+- **Example**:  
+  ```lua
+  if me:clan():is_hostile(other:clan()) then
+      me:message("적대 클랜입니다")
+  end
+  ```
+
+---
+
+### request_ally
+#### `request_ally(requester:fb.game.character, target:number|fb.game.clan)`
+
+- **Description**:  
+  Requests an alliance with another clan. Yields until the clan service finishes.
+- **Parameters**:  
+  - `requester:fb.game.character`: Character making the request (must have privilege)
+  - `target:number|fb.game.clan`: Target clan id or clan object
+- **Return Value**:  
+  - `string|nil`: Error message on failure, `nil` on success
+- **Example**:  
+  ```lua
+  local err = me:clan():request_ally(me, other:clan())
+  if err ~= nil then
+      me:dialog(npc, err)
+  end
+  ```
+
+---
+
+### break_ally
+#### `break_ally(requester:fb.game.character)`
+
+- **Description**:  
+  Breaks the current alliance. Yields until the clan service finishes.
+- **Parameters**:  
+  - `requester:fb.game.character`: Character breaking the alliance
+- **Return Value**:  
+  - `string|nil`: Error message on failure, `nil` on success
+- **Example**:  
+  ```lua
+  local err = me:clan():break_ally(me)
+  ```
+
+---
+
+### declare_enemy
+#### `declare_enemy(requester:fb.game.character, target:number|fb.game.clan)`
+
+- **Description**:  
+  Declares another clan as an enemy. Yields until the clan service finishes.
+- **Parameters**:  
+  - `requester:fb.game.character`: Character declaring hostility
+  - `target:number|fb.game.clan`: Target clan id or clan object
+- **Return Value**:  
+  - `string|nil`: Error message on failure, `nil` on success
+- **Example**:  
+  ```lua
+  local err = me:clan():declare_enemy(me, other:clan())
+  ```
+
+---
+
+### end_enemy
+#### `end_enemy(requester:fb.game.character, target:number|fb.game.clan)`
+
+- **Description**:  
+  Ends hostility with another clan. Yields until the clan service finishes.
+- **Parameters**:  
+  - `requester:fb.game.character`: Character ending hostility
+  - `target:number|fb.game.clan`: Target clan id or clan object
+- **Return Value**:  
+  - `string|nil`: Error message on failure, `nil` on success
+- **Example**:  
+  ```lua
+  local err = me:clan():end_enemy(me, other:clan())
   ```

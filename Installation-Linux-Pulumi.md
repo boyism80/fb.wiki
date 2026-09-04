@@ -104,7 +104,38 @@ pulumi config set --secret host "<YOUR_EXTERNAL_IP_OR_HOSTNAME>"
 | DNS name | FQDN clients resolve |
 | NAT / wrong auto-detect | Set `host` manually |
 
-CI passes the secret as `REMOTE_IP` in the deploy job.
+CI passes the secret as `REMOTE_IP` in the deploy job via Pulumi Actions `config-map` (GitHub secrets are **not** readable by Pulumi itself).
+
+### 1b. Admin-tool table / script publish secrets (optional)
+
+Same injection model as `host`: **Pulumi cannot call the GitHub Secrets API**. CI maps GitHub secrets into process env for `pulumi up`; local deploys use `pulumi config set --secret`.
+
+| Pulumi secret / env | Typical GitHub secret | Purpose |
+|---------------------|----------------------|---------|
+| `tablePublishUploadBaseUrl` / `TABLE_PUBLISH_UPLOAD_BASE_URL` | `TABLE_PUBLISH_UPLOAD_BASE_URL` | HTTP PUT base (e.g. `http://host:8080/upload/fb/json`) |
+| `tablePublishDownloadBaseUrl` / `TABLE_PUBLISH_DOWNLOAD_BASE_URL` | `TABLE_PUBLISH_DOWNLOAD_BASE_URL` | Public GET base (e.g. `http://host:8080/fb/json`) |
+| `tablePublishUsername` / `TABLE_PUBLISH_USERNAME` or `NAS_ID` | `NAS_ID` | Basic auth user |
+| `tablePublishPassword` / `TABLE_PUBLISH_PASSWORD` or `NAS_PW` | `NAS_PW` | Basic auth password |
+| `scriptPublishUploadBaseUrl` / `SCRIPT_PUBLISH_UPLOAD_BASE_URL` | `SCRIPT_PUBLISH_UPLOAD_BASE_URL` | Script PUT base (e.g. `.../upload/fb/scripts`) |
+| `scriptPublishDownloadBaseUrl` / `SCRIPT_PUBLISH_DOWNLOAD_BASE_URL` | `SCRIPT_PUBLISH_DOWNLOAD_BASE_URL` | Script GET base (e.g. `.../fb/scripts`) |
+| `scriptPublishUsername` / `SCRIPT_PUBLISH_USERNAME` or `NAS_ID` | `NAS_ID` | Script Basic auth user (may reuse NAS) |
+| `scriptPublishPassword` / `SCRIPT_PUBLISH_PASSWORD` or `NAS_PW` | `NAS_PW` | Script Basic auth password |
+
+Local example:
+
+```bash
+cd infra/pulumi
+pulumi config set --secret tablePublishUploadBaseUrl "http://cshyeon.com:8080/upload/fb/json"
+pulumi config set --secret tablePublishDownloadBaseUrl "http://cshyeon.com:8080/fb/json"
+pulumi config set --secret tablePublishUsername "<NAS_ID>"
+pulumi config set --secret tablePublishPassword "<NAS_PW>"
+pulumi config set --secret scriptPublishUploadBaseUrl "http://cshyeon.com:8080/upload/fb/scripts"
+pulumi config set --secret scriptPublishDownloadBaseUrl "http://cshyeon.com:8080/fb/scripts"
+pulumi config set --secret scriptPublishUsername "<NAS_ID>"
+pulumi config set --secret scriptPublishPassword "<NAS_PW>"
+```
+
+Values land in Kubernetes Secrets `admin-tool-table-publish` / `admin-tool-script-publish` and are mounted as `TablePublish__*` / `ScriptPublish__*` env vars. If any field is empty, the matching admin-tool **패치** page is disabled.
 
 ### 2. `infra/pulumi/develop.json`
 
@@ -168,6 +199,13 @@ Required GitHub secrets:
 |--------|---------|
 | `PULUMI_ACCESS_TOKEN` | Pulumi Cloud API |
 | `REMOTE_IP` | Client-facing `host` value |
+| `NAS_ID` / `NAS_PW` | Admin-tool table/script publish Basic auth (also used for Windows artifact upload) |
+| `TABLE_PUBLISH_UPLOAD_BASE_URL` | Admin-tool JSON upload base URL |
+| `TABLE_PUBLISH_DOWNLOAD_BASE_URL` | Host download base URL for table reload |
+| `SCRIPT_PUBLISH_UPLOAD_BASE_URL` | Admin-tool Lua upload base URL |
+| `SCRIPT_PUBLISH_DOWNLOAD_BASE_URL` | Host download base URL for script reload |
+
+The deploy job sets `TABLE_PUBLISH_*` / `SCRIPT_PUBLISH_*` / `NAS_*` as environment variables for `pulumi up` (same idea as mapping `REMOTE_IP` → `host`).
 
 Self-hosted runners need Docker, kubeconfig, and GHCR access.
 

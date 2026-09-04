@@ -4,7 +4,8 @@ This document describes functions available to character type objects.
 
 - [Basic Information Functions](#basic-information-functions)
   - [uid](#basic-information-functions-uid)
-  - [look](#basic-information-functions-look)
+  - [hair](#basic-information-functions-hair)
+  - [face](#basic-information-functions-face)
   - [color](#basic-information-functions-color)
   - [gender](#basic-information-functions-gender)
   - [money](#basic-information-functions-money)
@@ -42,6 +43,7 @@ This document describes functions available to character type objects.
   - [assert](#state-and-appearance-functions-assert)
   - [mimic](#state-and-appearance-functions-mimic)
   - [super_hide](#state-and-appearance-functions-super_hide)
+  - [divine_beast](#state-and-appearance-functions-divine_beast)
   - [role](#state-and-appearance-functions-role)
 - [Class and Promotion Functions](#class-and-promotion-functions)
   - [class](#class-and-promotion-functions-class)
@@ -86,13 +88,19 @@ This document describes functions available to character type objects.
   - [gain](#game-system-functions-gain)
   - [detect](#game-system-functions-detect)
   - [world](#game-system-functions-world)
+  - [world_map](#game-system-functions-world_map)
   - [ad](#game-system-functions-ad)
   - [web](#game-system-functions-web)
   - [reward](#game-system-functions-reward)
+  - [save](#game-system-functions-save)
+  - [save_return_point](#game-system-functions-save_return_point)
+  - [return_point](#game-system-functions-return_point)
+  - [transfer_home](#game-system-functions-transfer_home)
+  - [transfer_to](#game-system-functions-transfer_to)
+  - [collection](#game-system-functions-collection)
 - [Mob Functions](#mob-functions)
   - [spawn_mob](#mob-functions-spawn_mob)
   - [spawned_mobs](#mob-functions-spawned_mobs)
-  - [creature](#mob-functions-creature)
   - [teleport](#mob-functions-teleport)
   - [rezen_force](#mob-functions-rezen_force)
 - [Spell Functions](#spell-functions)
@@ -107,7 +115,11 @@ This document describes functions available to character type objects.
   - [holyday_screen](#client-protocol-functions-holyday_screen)
   - [popup_message](#client-protocol-functions-popup_message)
   - [popup_input](#client-protocol-functions-popup_input)
-  - [unknown_12](#client-protocol-functions-unknown_12)
+  - [notice](#client-protocol-functions-notice)
+  - [browser](#client-protocol-functions-browser)
+  - [group_portrait](#client-protocol-functions-group_portrait)
+  - [web_map_markers](#client-protocol-functions-web_map_markers)
+  - [web_map](#client-protocol-functions-web_map)
   - [move_confirm_noscroll](#client-protocol-functions-move_confirm_noscroll)
   - [c2s_relay](#client-protocol-functions-c2s_relay)
   - [user_info](#client-protocol-functions-user_info)
@@ -146,34 +158,64 @@ This document describes functions available to character type objects.
 
 ---
 
-<a id="basic-information-functions-look"></a>
-### look
-Provides functionality to get or set the character's appearance ID.
+<a id="basic-information-functions-hair"></a>
+### hair
+Provides functionality to get or set the character's hair look id.
 
-#### `look()`
+#### `hair()`
 - **Description**:  
-  Returns the character's current appearance ID.
+  Returns the character's current hair look id.
 - **Parameters**:  
   - None
 - **Return Value**:  
-  - `number`:  Current appearance ID
+  - `number`: Hair look id
 - **Example**:  
   ```lua
-  -- This is a real usage example from game scripts
-  me:look(tonumber(value))
+  local hair = me:hair()
   ```
 
-#### `look(value:number)`
+#### `hair(value:number)`
 - **Description**:  
-  Sets the character's appearance to the specified ID.
+  Sets the character's hair look id.
 - **Parameters**:  
-  - `value:number`:  Appearance ID to set
+  - `value:number`: Hair look id to set
 - **Return Value**:  
   - None
 - **Example**:  
   ```lua
-  -- This is a real usage example from game scripts
-  me:look(me:look() + 1)
+  me:hair(me:hair() + 1)
+  ```
+
+---
+
+<a id="basic-information-functions-face"></a>
+### face
+Provides functionality to get or set the character's face id.
+
+- **Client**: 6.51. Stored on the server for all versions; the face field is only sent on 6.51 appearance packets.
+
+#### `face()`
+- **Description**:  
+  Returns the character's current face id.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Face id
+- **Example**:  
+  ```lua
+  local face = me:face()
+  ```
+
+#### `face(value:number)`
+- **Description**:  
+  Sets the character's face id.
+- **Parameters**:  
+  - `value:number`: Face id to set
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  me:face(1)
   ```
 
 ---
@@ -1322,6 +1364,36 @@ Provides functionality to get or set the character's super hide state.
 
 ---
 
+<a id="state-and-appearance-functions-divine_beast"></a>
+### divine_beast
+Provides functionality to get or set the character's four-symbol beast.
+
+#### `divine_beast()`
+- **Description**:  
+  Returns the character's current `DIVINE_BEAST`.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: `DIVINE_BEAST` enum value
+- **Example**:  
+  ```lua
+  local beast = me:divine_beast()
+  ```
+
+#### `divine_beast(value:DIVINE_BEAST)`
+- **Description**:  
+  Sets the character's four-symbol beast.
+- **Parameters**:  
+  - `value:DIVINE_BEAST`: Beast to assign
+- **Return Value**:  
+  - `boolean`: `true` if the value was applied
+- **Example**:  
+  ```lua
+  me:divine_beast(DIVINE_BEAST.AZURE_DRAGON)
+  ```
+
+---
+
 <a id="state-and-appearance-functions-role"></a>
 ### role
 Provides functionality to get or set the character's role/admin level.
@@ -2040,35 +2112,6 @@ Provides functionality to grant achievements to the character.
   ```
 
 ## Dialog Functions
-
-Button / result conventions:
-
-| Family | Wire | Buttons | Lua result |
-|--------|------|---------|------------|
-| `0x30` text/list/input_ext | `dialog` / `list` / `input` (top+bottom) | PREV / NEXT (enable via opts); QUIT | `DIALOG_RESULT` (`PREV`/`NEXT`/`QUIT`); `list` also returns 1-based `index` |
-| `0x2F` menu/input/item/slot/pursuit/spell | `menu` / `input` / `item` / `slot` / `pursuit` / `spell` | Select / **TOP** / QUIT (TOP always shown; no S2C enable flag) | Select → value; TOP → `(nil, DIALOG_RESULT.TOP)` via C2S `0x43`. True QUIT closes UI with **no** server packet |
-
-`DIALOG_RESULT.TOP` (`3`) is a server/Lua enum for the TOP button, not a value the client puts in a dialog reply field.
-
-**Script handling (required order):**
-
-1. After any dialog builtin, check **`DIALOG_RESULT.QUIT` first** → full conversation exit (`return`). Do not treat QUIT as “back to parent”.
-2. Then **`TOP`** (`0x2F`) or **`PREV`** (`0x30`) → go to parent menu (`goto`) or exit at root.
-3. After QUIT / TOP / PREV, a selection value is never `nil` — do **not** write `or selected == nil`.
-
-```lua
-local selected, button = me:pursuit(npc, '메뉴', { 'A', 'B' })
-if button == DIALOG_RESULT.QUIT then
-    return
-end
-if button == DIALOG_RESULT.TOP then
-    goto PARENT_MENU  -- or return at root
-end
--- selected is valid here
-```
-
----
-
 <a id="dialog-functions-dialog"></a>
 ### dialog
 #### `dialog(obj:fb.game.object|fb.model.object|nil, message:string|nil, [options:table])`
@@ -2552,18 +2595,34 @@ Provides functionality to get or set the character's detect ability.
 
 <a id="game-system-functions-world"></a>
 ### world
-#### `world(name:string)`
+#### `world()`
 
 - **Description**:  
-  Shows the world map to the character and highlights the specified location by name. Returns true if the location was found and displayed, false otherwise.
+  Returns the character's home-world id.
 - **Parameters**:  
-  - `name:string`: Name of the world location to highlight
+  - None
 - **Return Value**:  
-  - `boolean`: true if location found and world map shown, false otherwise
+  - `number`: World id
 - **Example**:  
   ```lua
-  -- This is a real usage example from game scripts
-  local shown = me:world("국내성")
+  local world_id = me:world()
+  ```
+
+---
+
+<a id="game-system-functions-world_map"></a>
+### world_map
+#### `world_map(name:string)`
+
+- **Description**:  
+  Shows the world map and highlights the named location. Yields until the packet is sent.
+- **Parameters**:  
+  - `name:string`: World location name
+- **Return Value**:  
+  - `boolean`: `true` if the location was found and shown
+- **Example**:  
+  ```lua
+  local shown = me:world_map("국내성")
   if not shown then
       me:message("알 수 없는 지역입니다")
   end
@@ -2632,6 +2691,121 @@ Provides functionality to get or set the character's detect ability.
   end
   ```
 
+---
+
+<a id="game-system-functions-save"></a>
+### save
+#### `save()`
+
+- **Description**:  
+  Saves this character immediately. Yields until the save finishes.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  me:save()
+  ```
+
+---
+
+<a id="game-system-functions-save_return_point"></a>
+### save_return_point
+#### `save_return_point()`
+
+- **Description**:  
+  Stores the character's current map and position as the return point used by `transfer_home`.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  me:save_return_point()
+  ```
+
+---
+
+<a id="game-system-functions-return_point"></a>
+### return_point
+#### `return_point()`
+
+- **Description**:  
+  Returns the saved return point.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `table|nil`: `{ map, x, y }` or `nil` if none is saved
+- **Example**:  
+  ```lua
+  local rp = me:return_point()
+  if rp ~= nil then
+      me:message(string.format("return map=%d (%d,%d)", rp.map, rp.x, rp.y))
+  end
+  ```
+
+---
+
+<a id="game-system-functions-transfer_home"></a>
+### transfer_home
+#### `transfer_home()`
+
+- **Description**:  
+  Transfers the character back to the saved return point (or home world). Yields until the transfer finishes.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `boolean`: `true` if the transfer started successfully
+- **Example**:  
+  ```lua
+  me:transfer_home()
+  ```
+
+---
+
+<a id="game-system-functions-transfer_to"></a>
+### transfer_to
+#### `transfer_to(ip:string, port:number, host_id:number, dest:table)`
+
+- **Description**:  
+  Transfers the character to another game server. `dest` must contain either match fields or a map id. Yields until save and transfer finish. The transfer uses `ip` and `port`; `host_id` is the third positional argument (from `match_transfer().id`) so that `dest` is the fourth.
+- **Parameters**:  
+  - `ip:string`: Destination game server IP
+  - `port:number`: Destination game server port
+  - `host_id:number`: Destination host id from `match_transfer`
+  - `dest:table`: Destination. Match: `{ match_id = string, match_type = number }`. Map: `{ map = number, position = {x, y} }` (`position` optional)
+- **Return Value**:  
+  - `boolean`: `true` if the transfer started
+- **Example**:  
+  ```lua
+  local dest = match_transfer(match_id)
+  me:transfer_to(dest.ip, dest.port, dest.id, {
+      match_id = match_id,
+      match_type = match_type
+  })
+  ```
+
+---
+
+<a id="game-system-functions-collection"></a>
+### collection
+#### `collection(group_id:number, slot:number[, on:boolean])`
+
+- **Description**:  
+  Unlocks or locks a collection slot for this character. Yields until the update finishes.
+- **Client**: 6.51. No-op on other clients.
+- **Parameters**:  
+  - `group_id:number`: Collection group id
+  - `slot:number`: Slot index in the group
+  - `[on:boolean]`: `true` to unlock (default), `false` to lock
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  me:collection(1, 3, true)
+  ```
+
 ## Mob Functions
 <a id="mob-functions-spawn_mob"></a>
 ### spawn_mob
@@ -2677,25 +2851,6 @@ Provides functionality to get or set the character's detect ability.
   for i, mob in pairs(mobs) do
       me:message("Spawned mob " .. i .. ": " .. mob:model():name())
   end
-  ```
-
----
-
-<a id="mob-functions-creature"></a>
-### creature
-#### `creature()`
-
-- **Description**:  
-  Returns the character's creature type or ID.
-- **Parameters**:  
-  - None
-- **Return Value**:  
-  - `number`: Character's creature type/ID
-- **Example**:  
-  ```lua
-  -- This is a real usage example from game scripts
-  local creature_type = me:creature()
-  me:message("Creature type: " .. creature_type)
   ```
 
 ---
@@ -2881,21 +3036,23 @@ Provides functionality to remove spells from the character's spell list.
 
 <a id="client-protocol-functions-timer"></a>
 ### timer
-#### `timer(value:number, decrease:boolean)`
+#### `timer(seconds:number, type:TIMER_TYPE)`
 
 - **Description**:  
-  Sets a timer for **this character only**. Sends the timer UI packet to the character's client.
+  Sets or clears the client timer UI for **this character only**.
 - **Parameters**:  
-  - `value:number`: Timer value in seconds
-  - `decrease:boolean`: If `true`, counts down (`TIMER_TYPE.DECREASE`); if `false`, counts up (`TIMER_TYPE.INCREASE`)
+  - `seconds:number`: Timer value in seconds. Unused when `type` is `TIMER_TYPE.OFF`.
+  - `type:TIMER_TYPE`: `INCREASE` (count up), `DECREASE` (count down), or `OFF` (remove the timer widget)
 - **Return Value**:  
   - None
 - **See Also**:  
   - Global `timer()` in [Server Context](builtin-context#timer) — applies to all online characters on the game server
+  - `map:timer()` in [Map](builtin-map#timer) — applies to characters on one map
 - **Example**:  
   ```lua
-  me:timer(30, true)   -- 30 second countdown for this character only
-  me:timer(60, false)  -- 60 second count-up timer
+  me:timer(30, TIMER_TYPE.DECREASE)
+  me:timer(60, TIMER_TYPE.INCREASE)
+  me:timer(0, TIMER_TYPE.OFF)
   ```
 
 ---
@@ -2980,26 +3137,96 @@ Provides functionality to remove spells from the character's spell list.
 
 ---
 
-<a id="client-protocol-functions-unknown_12"></a>
-### unknown_12
-#### `unknown_12([oid:number[, slot:number[, flag:number]]])`
+<a id="client-protocol-functions-notice"></a>
+### notice
+#### `notice([flag:number[, text:string]])`
 
 - **Description**:  
-  Sends S2C `0x12`. Overall purpose is still unclear (not a group/party packet). Confirmed CharStats behavior when `oid` is the local player:
-  - `flag < 0xA0`: treats `slot` as an inventory letter index (`1` = `a`, …) and appends the client string template `[무장]` to that inventory item name; local CharStats preview may show that weapon equipped (self-only).
-  - `flag >= 0xA0`: shows the self level-up toast (template 14); slot is unused for that path.
+  Sends a notice packet to this character.
+- **Client**: 6.51. No-op on other clients.
 - **Parameters**:  
-  - `[oid:number]`: Object ID (default: self `oid`)
-  - `[slot:number]`: Inventory letter index (`1` = `a` …; default: `0`)
-  - `[flag:number]`: Branch gate — `< 0xA0` armed-mark path, `>= 0xA0` level-up toast (default: `1`)
+  - `[flag:number]`: Notice flag (default: `1`)
+  - `[text:string]`: Notice text (default: `"test"`)
 - **Return Value**:  
   - None
-- **Notes**:  
-  - Do not treat this as a group API. Full gameplay use is not established.
 - **Example**:  
   ```lua
-  me:unknown_12(me:oid(), 1, 1)      -- invent slot a → append [무장]
-  me:unknown_12(me:oid(), 0, 0xA0) -- self level-up toast path
+  me:notice(1, "공지입니다")
+  ```
+
+---
+
+<a id="client-protocol-functions-browser"></a>
+### browser
+#### `browser([type:number[, url:string[, key:string[, cookie:string]]]])`
+
+- **Description**:  
+  Opens the in-game browser.
+- **Client**: 6.51. No-op on other clients.
+- **Parameters**:  
+  - `[type:number]`: Browser type (default: `0`)
+  - `[url:string]`: URL to open (default: empty)
+  - `[key:string]`: Optional key (default: empty)
+  - `[cookie:string]`: Optional cookie (default: empty)
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  me:browser(0, "https://example.com")
+  ```
+
+---
+
+<a id="client-protocol-functions-group_portrait"></a>
+### group_portrait
+#### `group_portrait()`
+
+- **Description**:  
+  Sends a group portrait update to this character.
+- **Client**: 6.51. No-op on other clients.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  me:group_portrait()
+  ```
+
+---
+
+<a id="client-protocol-functions-web_map_markers"></a>
+### web_map_markers
+#### `web_map_markers([x:number, y:number, name:string]...)`
+
+- **Description**:  
+  Sends web-map markers. Arguments are groups of `x, y, name`. `0` coordinates and empty names fall back to this character's position and name.
+- **Client**: 6.51. No-op on other clients.
+- **Parameters**:  
+  - Marker triples: `x`, `y`, `name` (repeatable)
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  me:web_map_markers(10, 20, "모험가")
+  ```
+
+---
+
+<a id="client-protocol-functions-web_map"></a>
+### web_map
+#### `web_map()`
+
+- **Description**:  
+  Opens the web map with markers for other visible characters on this map.
+- **Client**: 6.51. No-op on other clients.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  me:web_map()
   ```
 
 ---
@@ -3350,3 +3577,4 @@ Provides functionality to remove spells from the character's spell list.
       me:message("Sold: " .. sale.item_name .. " for " .. sale.total_price)
   end
   ```
+

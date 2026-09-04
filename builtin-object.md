@@ -9,6 +9,7 @@ This document describes functions available to object type objects (base class f
 - [position](#position)
 - [front_position](#front_position)
 - [direction](#direction)
+- [move](#move)
 - [chat](#chat)
 - [buff](#buff)
 - [isbuff](#isbuff)
@@ -26,8 +27,8 @@ This document describes functions available to object type objects (base class f
 - [hidden](#hidden)
 - [script](#script)
 - [appearance](#appearance)
-- [__eq (==)](#eq)
-- [__tostring](#tostring)
+- [__eq (==)](#__eq-)
+- [__tostring](#__tostring)
 - [destroy](#destroy)
 
 ---
@@ -198,6 +199,22 @@ Provides functionality to get or set the object's facing direction.
   ```lua
   -- This is a real usage example from game scripts
   me:direction(2)  -- Face south
+  ```
+
+---
+
+### move
+#### `move(direction:DIRECTION)`
+
+- **Description**:  
+  Moves the object one tile in `direction`. Item objects always fail. Yields until the move attempt finishes.
+- **Parameters**:  
+  - `direction:DIRECTION`: Move direction
+- **Return Value**:  
+  - `boolean`: `true` if the move succeeded
+- **Example**:  
+  ```lua
+  local ok = me:move(DIRECTION.BOTTOM)
   ```
 
 ---
@@ -551,7 +568,6 @@ Provides functionality to get or set the object's hidden state.
 
 ---
 
-<a id="script"></a>
 ### script
 #### `script(file:string, func:string[, ...])`
 
@@ -571,7 +587,6 @@ Provides functionality to get or set the object's hidden state.
 
 ---
 
-<a id="appearance"></a>
 ### appearance
 #### `appearance()`
 
@@ -589,7 +604,6 @@ Provides functionality to get or set the object's hidden state.
 
 ---
 
-<a id="eq"></a>
 ### __eq (==)
 #### Metamethod for equality comparison
 
@@ -614,7 +628,6 @@ Provides functionality to get or set the object's hidden state.
 
 ---
 
-<a id="tostring"></a>
 ### __tostring
 #### `__tostring()`
 
@@ -632,7 +645,6 @@ Provides functionality to get or set the object's hidden state.
 
 ---
 
-<a id="destroy"></a>
 ### destroy
 #### `destroy()`
 

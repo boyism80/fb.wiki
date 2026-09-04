@@ -21,6 +21,11 @@ This document describes functions available to map type objects.
 - [slot](#slot)
 - [clone](#clone)
 - [destroy](#destroy)
+- [set_timer](#set_timer)
+- [cancel_timer](#cancel_timer)
+- [timer](#timer)
+- [spawn_mob](#spawn_mob)
+- [mkitem](#mkitem)
 
 ---
 
@@ -309,7 +314,6 @@ Provides functionality to get or set tile information at a specified position.
 
 ---
 
-<a id="block"></a>
 ### block
 Provides functionality to query or set the blocked state of a tile position.
 
@@ -349,7 +353,6 @@ Provides functionality to query or set the blocked state of a tile position.
 
 ---
 
-<a id="bulk_update"></a>
 ### bulk_update
 #### `bulk_update(oids:table)`
 
@@ -371,7 +374,6 @@ Provides functionality to query or set the blocked state of a tile position.
 
 ---
 
-<a id="instance"></a>
 ### instance
 Provides an instance-map check and a fixed-slot ensure API.
 
@@ -408,7 +410,6 @@ Provides an instance-map check and a fixed-slot ensure API.
 
 ---
 
-<a id="slot"></a>
 ### slot
 #### `slot()`
 
@@ -426,7 +427,6 @@ Provides an instance-map check and a fixed-slot ensure API.
 
 ---
 
-<a id="clone"></a>
 ### clone
 #### `clone()`
 
@@ -447,7 +447,6 @@ Provides an instance-map check and a fixed-slot ensure API.
 
 ---
 
-<a id="destroy"></a>
 ### destroy
 #### `destroy()`
 
@@ -463,4 +462,93 @@ Provides an instance-map check and a fixed-slot ensure API.
   if map:instance() then
       map:destroy()
   end
+  ```
+
+---
+
+### set_timer
+#### `set_timer(interval_ms:number, path:string, func:string[, option:table])`
+
+- **Description**:  
+  Starts a Lua script timer on this map's thread. Re-setting the same `name` replaces the previous timer. Distinct from the client UI timer (`map:timer`). Yields until the timer is registered.
+- **Parameters**:  
+  - `interval_ms:number`: Interval in milliseconds
+  - `path:string`: Script path (for example `'scripts/lib/foo.lua'`)
+  - `func:string`: Exported function name to call
+  - `[option:table]`: `{ name = string, repeat = boolean, once = boolean }`. `once = true` runs once. Default `repeat` is `true`.
+- **Return Value**:  
+  - `number|nil`: Timer id, or `nil` on failure
+- **Example**:  
+  ```lua
+  local id = map:set_timer(1000, 'scripts/lib/foo.lua', 'on_tick', { name = 'foo' })
+  ```
+
+---
+
+### cancel_timer
+#### `cancel_timer(name:string|number)`
+
+- **Description**:  
+  Cancels a script timer on this map by name or by id returned from `set_timer`. Yields until cancel completes.
+- **Parameters**:  
+  - `name:string|number`: Timer name or id
+- **Return Value**:  
+  - `boolean`: `true` if a timer was cancelled
+- **Example**:  
+  ```lua
+  map:cancel_timer('foo')
+  ```
+
+---
+
+### timer
+#### `timer(seconds:number, type:TIMER_TYPE)`
+
+- **Description**:  
+  Sets or clears the client timer UI for **all characters currently on this map**.
+- **Parameters**:  
+  - `seconds:number`: Timer value in seconds. Unused when `type` is `TIMER_TYPE.OFF`.
+  - `type:TIMER_TYPE`: `INCREASE`, `DECREASE`, or `OFF`
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  me:map():timer(60, TIMER_TYPE.DECREASE)
+  me:map():timer(0, TIMER_TYPE.OFF)
+  ```
+
+---
+
+### spawn_mob
+#### `spawn_mob(mob:string|number|fb.model.mob, position:table|number, [y:number][, direction:DIRECTION][, notify:boolean])`
+
+- **Description**:  
+  Spawns a mob on this map. Position may be `{x, y}` or two numbers. Yields until the spawn finishes.
+- **Parameters**:  
+  - `mob:string|number|fb.model.mob`: Mob name, model id, or model
+  - Position as `{x, y}` or `x, y`
+  - `[direction:DIRECTION]`: Facing direction (default: `DIRECTION.BOTTOM`)
+  - `[notify:boolean]`: Whether nearby clients are notified (default: `true`)
+- **Return Value**:  
+  - `fb.game.mob|nil`: Spawned mob, or `nil` on failure
+- **Example**:  
+  ```lua
+  local mob = map:spawn_mob('다람쥐', {10, 12})
+  ```
+
+---
+
+### mkitem
+#### `mkitem(name:string, position:table|number, [y:number])`
+
+- **Description**:  
+  Creates an item on this map at the given tile. Position may be `{x, y}` or two numbers. Yields until the item is placed.
+- **Parameters**:  
+  - `name:string`: Item name
+  - Position as `{x, y}` or `x, y`
+- **Return Value**:  
+  - `fb.game.item|nil`: Created item, or `nil` on failure
+- **Example**:  
+  ```lua
+  local item = map:mkitem('도토리', 10, 12)
   ```

@@ -31,7 +31,7 @@ For architecture overview, see [Architecture](Architecture) and [Technology Stac
 | **Docker required** | Yes (build + run) | Yes (build; cluster pulls images) | Yes |
 | **Best for** | One machine, fast iteration | Production clusters | Repeatable CI/CD, multi-world as code |
 | **Multi-world** | Profiles / multiple compose files | Manual manifests or Pulumi | Built-in via `develop.json` |
-| **Config** | `.env` + generated compose configs | Manifests / Helm / Pulumi | `develop.json` + Pulumi `host` secret |
+| **Config** | `.env` + generated compose configs | Manifests / Helm / Pulumi | `develop.json` + Pulumi `host` / table-publish secrets |
 | **Status in repo** | Supported (`infra/compose/`) | Supported (`infra/k8s/`) | Supported (`infra/pulumi/`) |
 
 For interactive development on Windows (Runner or native build), see [Windows Installation](Installation-Windows).
