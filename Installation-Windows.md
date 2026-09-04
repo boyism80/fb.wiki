@@ -11,8 +11,8 @@ A full local stack includes:
 | Layer | Components |
 |-------|------------|
 | **Infrastructure** | MySQL 8.0 or later, Redis, RabbitMQ |
-| **C++ services** | Gateway, Login, Game, Bot |
-| **.NET services** | Internal, Write-back, Log, Marketplace, Admin Tool |
+| **C++ services** | Gateway, Login, Game (home + cross), Bot |
+| **.NET services** | Internal, Write-back, Log, Marketplace, Matchmaking, Admin Tool |
 | **Runtime assets** | Map files, Lua scripts, generated JSON/model data |
 
 ## Choose a workflow
@@ -79,6 +79,8 @@ Default development ports (C++ config examples):
 | Gateway (TCP) | `3001` |
 | Login (TCP) | `3002` |
 | Game (TCP) | `3004` (see `server/game/config/config.dev.json`) |
+| Game cross (TCP) | `3100` (see `server/game/config/config.cross.dev.json`) |
+| Matchmaking (HTTP) | `3340` |
 
 Ensure Windows Firewall allows inbound connections on the ports clients and services use.
 

@@ -12,7 +12,7 @@ For a single host without Kubernetes, use [Docker Compose](Installation-Linux-Co
 
 | Step | What happens |
 |------|--------------|
-| **Build** | Docker images from `server/*/Dockerfile` |
+| **Build** | Docker images from `server/*/Dockerfile` and `infra/crash-watch/Dockerfile` |
 | **Publish** | Push to a registry the cluster can reach (e.g. GHCR) |
 | **Deploy** | Apply manifests — Deployments, StatefulSets, Services, ConfigMaps, Secrets |
 | **Configure** | Client IP/hostname, ports, world layout |
@@ -29,7 +29,7 @@ Checked-in manifests: [`infra/k8s/`](https://github.com/boyism80/fb/tree/develop
 |-------------|-------|
 | Kubernetes 1.28+ | k3s, kubeadm, managed EKS/GKE/AKS, … |
 | **kubectl** | Configured kubecontext |
-| **NodePort range** | Client TCP services (gateway, login, game) |
+| **NodePort range** | Client TCP (gateway, login, game home + cross) and HTTP (internal, marketplace, matchmaking, admin-tool) |
 | **Storage** | Host path `/mnt/fb/` on infra nodes (same layout as Pulumi) |
 
 Recommended node layout (adjust to your environment):
@@ -72,6 +72,12 @@ docker buildx build --push -t ghcr.io/<owner>/fb/login:latest \
 docker buildx build --push -t ghcr.io/<owner>/fb/game:latest \
   --build-arg BUILD_TYPE=$BUILD_TYPE -f server/game/Dockerfile .
 
+docker buildx build --push -t ghcr.io/<owner>/fb/matchmaking:latest \
+  --build-arg BUILD_TYPE=$BUILD_TYPE -f server/matchmaking/Dockerfile .
+
+docker buildx build --push -t ghcr.io/<owner>/fb/crash-watch:latest \
+  -f infra/crash-watch/Dockerfile infra/crash-watch
+
 # .NET services (same Dockerfile, different SERVICE arg)
 for svc in internal write-back log marketplace admin-tool; do
   docker buildx build --push -t ghcr.io/<owner>/fb/${svc}:latest \
@@ -110,7 +116,7 @@ kubectl -n fb get pods
 |------|----------|
 | `infra/k8s/base/` | Namespace `fb` |
 | `infra/k8s/infra/` | mysql, redis, rabbitmq (StatefulSets) |
-| `infra/k8s/apps/` | gateway, login, game (StatefulSets) + .NET (Deployments) |
+| `infra/k8s/apps/` | gateway, login, game, game-cross (StatefulSets) + .NET + crash-watch (Deployments) |
 | `infra/k8s/config/` | Source templates and `appsettings.k8s.json` |
 | `infra/k8s/overlays/dev/` | kustomize entry point |
 | `infra/k8s/overlays/dev/config/` | Generated configs (written by `tools/k8s-config.sh`) |
@@ -123,7 +129,7 @@ The dev overlay defaults to **`fb/*:local`** with `imagePullPolicy: IfNotPresent
 
 | Cluster type | Approach |
 |--------------|----------|
-| **Single-node** (kind, minikube, k3s on one host) | `bash tools/compose-build.sh`, then load images into the cluster runtime (e.g. `kind load docker-image fb/game:local`) |
+| **Single-node** (kind, minikube, k3s on one host) | `bash tools/compose-build.sh`, then load images into the cluster runtime (`kind load docker-image fb/game:local`, `fb/matchmaking:local`, `fb/crash-watch:local`, …) |
 | **Multi-node** (containerd, no shared Docker) | Push to a registry the nodes can pull, **or** retag GHCR images in `overlays/dev/kustomization.yaml` `images:` |
 | **Quick smoke test** | Pull public GHCR tags and patch at apply time (see [Verify deployment](#4-verify-deployment)) |
 
@@ -134,25 +140,34 @@ Resources created:
 | Resource | Services |
 |----------|----------|
 | **Namespace** | `fb` |
-| **StatefulSet + Service** | MySQL (unified + per-world global/data/log), Redis (unified + per-world), RabbitMQ (internal + log), Gateway, Login, Game |
-| **Deployment** | Internal, Write-back, Log, Marketplace, Admin Tool |
-| **NodePort / ClusterIP** | Gateway, Login, Game (client TCP); infra NodePorts optional |
+| **StatefulSet + Service** | MySQL (unified + per-world global/data/log), Redis (unified + per-world), RabbitMQ (internal + log), Gateway, Login, Game (home + cross) |
+| **Deployment** | Internal, Write-back, Log, Marketplace, Matchmaking, Admin Tool, crash-watch |
+| **NodePort / ClusterIP** | Gateway, Login, Game, Game-cross (client TCP); infra NodePorts optional |
 | **ConfigMap / Secret** | `mysql-secret`, per-shard configs, C++ `config.json`, `appsettings.k8s.json` |
 
 ### Boot order
 
 1. Namespace
 2. MySQL, Redis, RabbitMQ
-3. Internal, Write-back, Admin Tool, Log, Marketplace
-4. Gateway, Login, Game
+3. Internal, Write-back, Admin Tool, Log, Marketplace, Matchmaking, crash-watch
+4. Gateway, Login, Game (home `game-dev-0` + cross `game-cross-200/201/202`)
 
 Wait for infrastructure StatefulSets to become ready before application pods start.
 
 ### Client-facing address
 
-Gateway, Login, and Game must advertise an IP or hostname that **game clients can reach** — not in-cluster DNS names like `gateway.fb.svc.cluster.local`.
+Gateway, Login, and Game (home and cross) must advertise an IP or hostname that **game clients can reach** — not in-cluster DNS names like `gateway.fb.svc.cluster.local`.
 
 `tools/k8s-config.sh` reads `infra/k8s/config/fb-host.env`, renders C++ configs from templates, and syncs all configs into `overlays/dev/config/` for kustomize. Clients connect via NodePort on the node IP (gateway `30000`).
+
+### Crash watch
+
+`crash-watch` watches **gateway**, **login**, and **game** pods (home and cross share `app: game`) and posts Discord when a container exits non-zero. Leave the webhook empty to log only.
+
+```bash
+kubectl -n fb patch secret discord-webhook --type merge \
+  -p '{"stringData":{"url":"https://discord.com/api/webhooks/..."}}'
+```
 
 ---
 
@@ -173,9 +188,11 @@ Gateway, Login, and Game must advertise an IP or hostname that **game clients ca
 | Gateway | `30000` |
 | Login (`login-dev`) | `30010` |
 | Game (`game-dev-0`) | `30030` |
+| Game cross (`game-cross-200` … `202`) | `30320`, `30321`, `30322` |
 | Internal (HTTP) | `30200` |
 | Admin tool | `30210` |
 | Marketplace | `30220` |
+| Matchmaking | `30240` |
 | MySQL unified | `31000` |
 | Redis unified | `31010` |
 | RabbitMQ internal (AMQP) | `31020` |
@@ -201,7 +218,9 @@ curl -sf http://<host>:30220/health    # marketplace
 # Client TCP (NodePort — note ports differ from Compose)
 nc -zv <host> 30000   # gateway
 nc -zv <host> 30010   # login
-nc -zv <host> 30030   # game
+nc -zv <host> 30030   # game (home)
+nc -zv <host> 30320   # game (cross)
+curl -sf http://<host>:30240/health    # matchmaking
 ```
 
 **Quick test with GHCR images** (multi-node, no local build):
@@ -252,6 +271,7 @@ Re-run `tools/k8s-config.sh` before the next apply if `FB_HOST` changed.
 | `.github/workflows/build.yml` | CI image build reference |
 | `infra/db/migrations/` | SQL applied by Internal on startup |
 | `infra/k8s/` | Kustomize manifests and configs |
+| `infra/crash-watch/` | Crash notifier image (pods + Discord) |
 | `tools/k8s-config.sh` | Render C++ configs and sync `overlays/dev/config/` |
 
 ---

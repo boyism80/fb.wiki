@@ -64,9 +64,11 @@ Install and start **MySQL**, **Redis**, and **RabbitMQ**, then update connection
 - `server/write-back/appsettings.Development.json`
 - `server/log/appsettings.Development.json`
 - `server/marketplace/appsettings.Development.json`
+- `server/matchmaking/appsettings.Development.json`
 - `server/gateway/config/config.dev.json`
 - `server/login/config/config.dev.json`
 - `server/game/config/config.dev.json`
+- `server/game/config/config.cross.dev.json` (optional cross Game)
 
 Or configure these through [Runner](Installation-Windows-Runner) and let it generate `build/dist/config/` at runtime.
 
@@ -146,6 +148,7 @@ dotnet publish server/internal/internal.csproj -c Release -o build/dist/internal
 dotnet publish server/write-back/write-back.csproj -c Release -o build/dist/write-back
 dotnet publish server/log/log.csproj -c Release -o build/dist/log
 dotnet publish server/marketplace/marketplace.csproj -c Release -o build/dist/marketplace
+dotnet publish server/matchmaking/matchmaking.csproj -c Release -o build/dist/matchmaking
 dotnet publish server/admin-tool/admin-tool.csproj -c Release -o build/dist/admin-tool
 ```
 
@@ -182,7 +185,7 @@ Copy-Item -Recurse server\game\scripts build\dist\scripts
 Copy-Item -Recurse server\game\json build\dist\json
 ```
 
-Configs: copy or symlink `server/*/config/config.dev.json`, or use [Runner](Installation-Windows-Runner) to generate `build\dist\config\` at runtime.
+Configs: copy or symlink `server/*/config/config.dev.json` (and `server/game/config/config.cross.dev.json` for a cross Game), or use [Runner](Installation-Windows-Runner) to generate `build\dist\config\` at runtime.
 
 ---
 
@@ -195,8 +198,10 @@ Configs: copy or symlink `server/*/config/config.dev.json`, or use [Runner](Inst
 3. **Log** — structured log pipeline (RabbitMQ consumer)
 4. **Write-back** — persists Redis cache to MySQL
 5. **Marketplace** — in-game marketplace API
-6. **Admin Tool** — web-based administration UI
-7. **Gateway → Login → Game** — client-facing TCP services
+6. **Matchmaking** — shared match queue
+7. **Admin Tool** — web-based administration UI
+8. **Gateway → Login → Game (home)** — client-facing TCP services
+9. **Game (cross)** — optional; `game.exe -c` with a `role: "cross"` config (see `config.cross.dev.json`)
 
 Example (Internal):
 

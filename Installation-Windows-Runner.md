@@ -19,7 +19,7 @@ Runner is a WPF launcher that manages the local development workflow:
 Both **Patch** and **Build** produce the same runtime layout under `build/dist/`:
 
 - `gateway.exe`, `login.exe`, `game.exe`
-- `internal/`, `write-back/`, `log/`, `marketplace/`, `admin-tool/`
+- `internal/`, `write-back/`, `log/`, `marketplace/`, `matchmaking/`, `admin-tool/`
 - `maps/`, `json/`, `scripts/`
 
 ---
@@ -97,12 +97,17 @@ Configure ports and names for each service group:
 |---------|----------|
 | **Gateway** | TCP port (default `3001`) |
 | **Login** | One or more login servers (name, description, port) |
-| **Game** | One or more game servers (name, port, thread counts) |
+| **Game** | One or more game servers (id, port, **role** `home` / `cross`, thread counts) |
+| **Matchmaking** | HTTP port (default `3340`) |
 | **Internal** | HTTP port (default `3000`) |
 | **Marketplace** | HTTP port |
 | **Admin Tool** | HTTP port |
 
 Settings are saved to `tools/runner/settings.json`.
+
+On the **Game** section, use **교차 서버 추가** to add a cross Game (`role: cross`, id from `200`, port from `3100`). Home games use `role: home` (the default if `Role` is missing from an older `settings.json`). Cross is optional for a world-only stack; Matchmaking transfers need at least one running cross Game.
+
+Runner does **not** start crash-watch (that process is for Docker / Kubernetes).
 
 ---
 
@@ -170,7 +175,7 @@ Best when you changed C++ or .NET code and want binaries built on your machine.
 4. Runner runs:
    - `cmake -S . -B build` (if no CMake cache)
    - `cmake --build build --config Debug`
-   - `dotnet publish` for Internal, Write-back, Log, Marketplace, Admin Tool
+   - `dotnet publish` for Internal, Write-back, Log, Marketplace, Matchmaking, Admin Tool
    - Copy maps, scripts, and JSON into `build/dist/`
 
 First run can take **30 minutes to 2+ hours** (Boost and other native libs take longest on first `update-modules.bat`).
@@ -203,9 +208,9 @@ Run **데이터** after editing Excel tables in `resources/table/`.
 Runner:
 
 - Pings MySQL, Redis, and RabbitMQ TCP ports
-- Writes JSON configs to `build/dist/config/` (login, gateway, game, and .NET `appsettings`)
-- Starts .NET services (Internal, Log, Write-back, Marketplace, Admin Tool)
-- Starts C++ services (Gateway, Login, Game)
+- Writes JSON configs to `build/dist/config/` (login, gateway, game home/cross, and .NET `appsettings`)
+- Starts .NET services (Internal, Log, Write-back, Marketplace, Matchmaking, Admin Tool)
+- Starts C++ services (Gateway, Login, Game — one process per Game row, including cross)
 
 The server tree on the right shows process groups and status. Click **종료** to stop all processes.
 
@@ -215,8 +220,10 @@ The server tree on the right shows process groups and status. Click **종료** t
 2. Log — structured log pipeline (RabbitMQ consumer)
 3. Write-back — persists Redis cache to MySQL
 4. Marketplace — in-game marketplace API
-5. Admin Tool — web-based administration UI
-6. Gateway → Login → Game — client-facing TCP services
+5. Matchmaking — shared match queue (HTTP)
+6. Admin Tool — web-based administration UI
+7. Gateway → Login → Game (home) — client-facing TCP services
+8. Game (cross) — optional; required for match/instance transfer onto a cross host
 
 ---
 

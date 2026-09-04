@@ -4,10 +4,11 @@ fb combines C++ real-time services with C# HTTP backend services.
 
 | Service | Language | Role |
 |---------|----------|------|
-| Gateway, Login, Game, Bot | C++20 | Client-facing TCP servers |
-| Internal, Marketplace, Write-back, Log, Admin Tool | C# / .NET 8 or later | HTTP backend and background workers |
+| Gateway, Login, Game, Bot | C++20 | Client-facing TCP servers (Game runs as **home** or **cross**) |
+| Internal, Marketplace, Matchmaking, Write-back, Log, Admin Tool | C# / .NET 8 or later | HTTP backend and background workers |
 | `server/fb` | C++20 | Shared library (threading, AMQP, HTTP client) |
 | `server/http` | C# | Shared library (DB, Redis, MQ, migrations) — not a standalone process |
+| crash-watch | Python | Compose / Kubernetes crash notifier (Discord optional) |
 
 ## Protocols and infrastructure
 
@@ -18,7 +19,7 @@ fb combines C++ real-time services with C# HTTP backend services.
 | Events and write-back | RabbitMQ |
 | Hot data cache | Redis |
 | Persistent storage | MySQL (unified + per-world, sharded) |
-| Deployment | Kubernetes (`infra/k8s/`), Pulumi (`infra/pulumi/`) |
+| Deployment | Docker Compose (`infra/compose/`), Kubernetes (`infra/k8s/`), optional Pulumi (`infra/pulumi/`) |
 
 ## Related pages
 

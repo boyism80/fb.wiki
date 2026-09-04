@@ -17,7 +17,7 @@ Manifests live in [`infra/compose/`](https://github.com/boyism80/fb/tree/develop
 | Single world (or few profiles) | Many worlds with isolated StatefulSets |
 | Developer onboarding | CI deploy to shared cluster |
 
-All application images are built from existing `server/*/Dockerfile` definitions — same Docker build pipeline as Kubernetes.
+Application images use the same `server/*/Dockerfile` definitions as Kubernetes. **crash-watch** is built from `infra/crash-watch/Dockerfile`.
 
 ---
 
@@ -97,7 +97,7 @@ SCRIPT_PUBLISH_DOWNLOAD_BASE_URL=http://cshyeon.com:8080/fb/scripts
 `tools/compose-build.sh` compiles from source (first run can take **hours**). To smoke-test the stack with CI-built images:
 
 ```bash
-for svc in data build gateway login game internal write-back log marketplace admin-tool; do
+for svc in data build gateway login game internal write-back log marketplace matchmaking admin-tool crash-watch; do
   docker pull ghcr.io/boyism80/fb/${svc}:latest
   docker tag ghcr.io/boyism80/fb/${svc}:latest fb/${svc}:local
 done
@@ -110,8 +110,7 @@ Optional **profiles**:
 | Profile | Services |
 |---------|----------|
 | `infra` | mysql, redis, rabbitmq |
-| `app` | internal, write-back, log, marketplace, admin-tool, gateway, login, game |
-| `world-2` | Additional login/game pair (optional) |
+| `app` | internal, write-back, log, marketplace, matchmaking, admin-tool, gateway, login, game, game-cross, crash-watch |
 
 Example:
 
@@ -145,7 +144,9 @@ docker compose --profile infra --profile app up -d
 | Gateway (client TCP) | `3001` |
 | Login (client TCP) | `3002` |
 | Game (client TCP) | `3004` |
+| Game cross (TCP) | `3100` |
 | Marketplace (HTTP) | `3010` |
+| Matchmaking (HTTP) | `3340` |
 | Admin Tool (HTTP) | `3020` |
 
 Migrations run via **Internal** on startup (`Database:AutoMigration`), not via MySQL init scripts.
@@ -161,15 +162,19 @@ Build from repo Dockerfiles:
 | **log** | `server/http/Dockerfile` (`SERVICE=log`) | rabbitmq |
 | **marketplace** | `server/http/Dockerfile` (`SERVICE=marketplace`) | mysql, internal |
 | **admin-tool** | `server/http/Dockerfile` (`SERVICE=admin-tool`) | internal |
+| **matchmaking** | `server/matchmaking/Dockerfile` | rabbitmq |
 | **gateway** | `server/gateway/Dockerfile` | internal, rabbitmq |
 | **login** | `server/login/Dockerfile` | mysql, redis, internal |
-| **game** | `server/game/Dockerfile` | mysql, redis, rabbitmq, login |
+| **game** | `server/game/Dockerfile` | mysql, redis, rabbitmq, login, marketplace, matchmaking |
+| **game-cross** | `server/game/Dockerfile` (`role: cross`, port 3100) | same as game |
+| **crash-watch** | `infra/crash-watch/Dockerfile` | gateway, login, game, game-cross; Docker socket |
 
 **Build order** (matches CI):
 
 1. `fb/data:local` — `server/fb/data/Dockerfile`
 2. `fb/build:local` — `server/fb/Dockerfile`
-3. C++ then .NET service images
+3. `fb/crash-watch:local` — `infra/crash-watch/Dockerfile`
+4. C++ then .NET service images (`tools/compose-build.sh`)
 
 ### Networking
 
@@ -180,24 +185,27 @@ Single Compose network (e.g. `fb-dev`). Services resolve each other by service n
 - LAN: host machine IP
 - Same machine: `127.0.0.1` with published ports
 
-Gateway / Login / Game configs must expose `FB_HOST`, not Docker internal DNS names.
+Gateway / Login / Game / Game-cross configs must expose `FB_HOST`, not Docker internal DNS names.
+
+**`DISCORD_WEBHOOK_URL`** — optional Incoming Webhook URL for **crash-watch**. Empty disables Discord; the container still watches Docker deaths for `gateway`, `login`, `game`, and `game-cross` (needs `/var/run/docker.sock`).
 
 ### Configuration
 
-Recommended approach: **`tools/compose-config.sh`** generates `infra/compose/config/` from `.env` before `compose up` (Runner-like).
+Recommended approach: **`tools/compose-config.sh`** renders C++ configs from templates into `infra/compose/config/` (gitignored): `gateway`, `login`, `game`, `game-cross`.
 
-Example `.env`:
+Example `.env` (see `infra/compose/.env.example`):
 
 ```env
 FB_HOST=192.168.1.100
 MYSQL_ROOT_PASSWORD=admin
-RABBITMQ_USER=fb
-RABBITMQ_PASSWORD=admin
 GATEWAY_PORT=3001
 LOGIN_PORT=3002
 GAME_PORT=3004
+GAME_CROSS_PORT=3100
 INTERNAL_PORT=3000
-ASPNETCORE_ENVIRONMENT=Development
+MATCHMAKING_PORT=3340
+# Optional; empty disables Discord
+DISCORD_WEBHOOK_URL=
 ```
 
 ---
@@ -216,7 +224,9 @@ curl -sf http://<host>:3010/health    # marketplace
 # Client TCP entrypoints
 nc -zv <host> 3001   # gateway
 nc -zv <host> 3002   # login
-nc -zv <host> 3004   # game
+nc -zv <host> 3004   # game (home)
+nc -zv <host> 3100   # game (cross)
+curl -sf http://<host>:3340/health    # matchmaking
 
 # Infra
 docker exec fb-mysql-1 mysqladmin ping -h127.0.0.1 -uroot -padmin
@@ -248,6 +258,7 @@ Generated configs (`infra/compose/config/*/config.json`) are gitignored; re-run 
 | `compose-build.sh` very slow | Expected on first run (C++ toolchain image); use [pre-built images](#faster-start-with-pre-built-images) to skip |
 | Client cannot connect | `FB_HOST` still `127.0.0.1` while client is on another machine — set LAN IP in `.env` and re-run `compose-config.sh` |
 | Game CrashLoop | Infra not healthy; check `docker compose ps` and MySQL/Redis/RabbitMQ logs |
+| No Discord crash alerts | `DISCORD_WEBHOOK_URL` empty in `.env`; crash-watch still logs to stdout |
 | Admin **패치** pages unavailable | `TABLE_PUBLISH_*` / `SCRIPT_PUBLISH_*` empty in `.env` — set upload/download URLs and NAS credentials, then recreate admin-tool |
 | Port already in use | Host service bound to `3306`, `3001`, etc. — change ports in `.env` |
 
@@ -264,6 +275,7 @@ infra/compose/
 tools/compose-config.sh
 tools/compose-build.sh
 tools/compose-up.sh
+infra/crash-watch/Dockerfile
 ```
 
 ---

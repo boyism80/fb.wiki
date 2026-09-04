@@ -4,7 +4,7 @@
 
 Maps are organized in three levels:
 
-1. **Game process** — one process per logical map group (diagram: *Continent*). In data, maps are grouped by a `host` field; each Game container loads maps that share its host ID.
+1. **Game process** — one process per logical map group (diagram: *Continent*). In data, maps are grouped by a `host` field. A **home** Game container (`role: "home"`) loads maps that share its host ID. A **cross** Game container (`role: "cross"`) loads all maps so match/instance play can run off the home world.
 2. **Continent** — a set of related maps managed by the same Game process (map count varies).
 3. **Map** — each map is divided into a **sector grid** for spatial queries.
 
@@ -16,7 +16,7 @@ When an object moves, it may change sector. Nearby-sector queries (`nears`) limi
 
 ## Routing between Game processes
 
-Players are routed to the Game process for their map's `host`. Moving to a map on a different host triggers a transfer to another Game container.
+Players are routed to the Game process for their map's `host`. Moving to a map on a different host triggers a transfer to another Game container. Matchmaking transfers send players to a live **cross** Game host instead of the map's home host.
 
 ## Runtime instance maps
 

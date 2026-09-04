@@ -137,6 +137,21 @@ pulumi config set --secret scriptPublishPassword "<NAS_PW>"
 
 Values land in Kubernetes Secrets `admin-tool-table-publish` / `admin-tool-script-publish` and are mounted as `TablePublish__*` / `ScriptPublish__*` env vars. If any field is empty, the matching admin-tool **패치** page is disabled.
 
+### 1c. Crash-watch Discord webhook (optional)
+
+| Pulumi secret / env | Typical GitHub secret | Purpose |
+|---------------------|----------------------|---------|
+| `discordWebhookUrl` / `DISCORD_WEBHOOK_URL` | `DISCORD_WEBHOOK_URL` | Incoming Webhook URL; empty disables Discord |
+
+Local example:
+
+```bash
+cd infra/pulumi
+pulumi config set --secret discordWebhookUrl "https://discord.com/api/webhooks/..."
+```
+
+CI injects `DISCORD_WEBHOOK_URL` as an environment variable for `pulumi up` (same pattern as table-publish secrets).
+
 ### 2. `infra/pulumi/develop.json`
 
 Main static config: worlds, ports, replicas, client metadata.
@@ -145,10 +160,11 @@ Main static config: worlds, ports, replicas, client metadata.
 |---------|----------------|
 | `worlds.<name>.deploy` | `true` to deploy, `false` to skip |
 | `worlds.<name>.login.port` | Login NodePort |
-| `worlds.<name>.game.containers` | Game shards and NodePorts |
+| `worlds.<name>.game.containers` | Home Game shards and NodePorts |
+| `cross.game.containers` | Shared cross Game hosts (ids 200–202, NodePorts `30320`–`30322`) |
 | `worlds.<name>.mysql` / `redis` | Per-world DB/cache ports |
 | `gateway.port` | Gateway NodePort (default `30000`) |
-| `internal.port`, `marketplace.port`, `admin-tool.port` | HTTP NodePorts |
+| `internal.port`, `marketplace.port`, `matchmaking.port`, `admin-tool.port` | HTTP NodePorts |
 | `unified-infra` | Shared MySQL, Redis, RabbitMQ |
 | `database.autoMigration` | EF migrations on startup |
 | `admin-tool.security.elevationSecret` | Change for non-dev |
@@ -204,8 +220,9 @@ Required GitHub secrets:
 | `TABLE_PUBLISH_DOWNLOAD_BASE_URL` | Host download base URL for table reload |
 | `SCRIPT_PUBLISH_UPLOAD_BASE_URL` | Admin-tool Lua upload base URL |
 | `SCRIPT_PUBLISH_DOWNLOAD_BASE_URL` | Host download base URL for script reload |
+| `DISCORD_WEBHOOK_URL` | crash-watch Discord Incoming Webhook (optional) |
 
-The deploy job sets `TABLE_PUBLISH_*` / `SCRIPT_PUBLISH_*` / `NAS_*` as environment variables for `pulumi up` (same idea as mapping `REMOTE_IP` → `host`).
+The deploy job sets `TABLE_PUBLISH_*` / `SCRIPT_PUBLISH_*` / `NAS_*` / `DISCORD_WEBHOOK_URL` as environment variables for `pulumi up` (same idea as mapping `REMOTE_IP` → `host`).
 
 Self-hosted runners need Docker, kubeconfig, and GHCR access.
 
@@ -222,7 +239,7 @@ bash tools/build.sh Release
 What the script does:
 
 1. `tools/prune-build-cache.sh` — prune old BuildKit cache
-2. Build and **push** images: `data` → `build` → gateway, login, game, bot, internal, write-back, admin-tool, log, marketplace
+2. Build and **push** images: `data` → `build` → gateway, login, game, bot, internal, write-back, admin-tool, log, marketplace, matchmaking, crash-watch
 3. `pulumi config set --secret host "$EXTERNAL_IP"`
 4. `pulumi down -y && pulumi up -y` — **destroys then recreates** the stack
 
@@ -264,10 +281,12 @@ With stock `develop.json` and `world-1` + `world-2` deployed:
 | **Gateway** | `30000` | Client entry |
 | **Login (world-1)** | `30010` | World "연" |
 | **Login (world-2)** | `30011` | World "무휼" |
-| **Game (world-1)** | `30030`–`30038` | Per container in `game.containers` |
+| **Game (world-1 home)** | `30030`–`30055` | Per container in `worlds.world-1.game.containers` |
+| **Game (cross)** | `30320`–`30322` | Shared `cross.game.containers` (ids 200–202) |
 | **Internal** (HTTP) | `30200` | Ops / API |
 | **Admin tool** | `30210` | |
 | **Marketplace** | `30220` | |
+| **Matchmaking** | `30240` | |
 
 Game and Login addresses sent to clients use Pulumi `host`, not in-cluster DNS.
 
@@ -279,9 +298,10 @@ Game and Login addresses sent to clients use Pulumi `host`, not in-cluster DNS.
 
 1. Namespace `fb`
 2. MySQL, Redis, RabbitMQ (parallel)
-3. Internal, Write-back, Admin Tool, Log, Marketplace
-4. Gateway, Login, Game
-5. Bot (commented out in `index.js`)
+3. Internal, Write-back, Admin Tool, Log, Marketplace, Matchmaking (after infra)
+4. Gateway, Login, Game (home shards + cross hosts; after HTTP services)
+5. crash-watch (after infra; watches C++ pods once they exist)
+6. Bot (commented out in `index.js`)
 
 Worlds with `"deploy": false` are stripped before resources are created.
 
@@ -323,7 +343,9 @@ With `database.autoMigration: true`, Internal applies migrations from `infra/db/
 | `infra/pulumi/develop.json` | Worlds, ports, replicas |
 | `infra/pulumi/index.js` | Deploy graph and `host` injection |
 | `infra/pulumi/*.js` | Per-service Kubernetes manifests |
+| `infra/pulumi/crash-watch.js` | crash-watch Deployment + Discord secret |
 | `.github/workflows/build.yml` | CI build + deploy |
+| `infra/crash-watch/Dockerfile` | Crash notifier image |
 | `server/*/Dockerfile` | Service image definitions |
 
 ---

@@ -11,8 +11,9 @@ For architecture overview, see [Architecture](Architecture) and [Technology Stac
 | Layer | Components |
 |-------|------------|
 | **Infrastructure** | MySQL 8.0+, Redis, RabbitMQ |
-| **C++ services** | Gateway, Login, Game, Bot |
-| **.NET services** | Internal, Write-back, Log, Marketplace, Admin Tool |
+| **C++ services** | Gateway, Login, Game (home + cross), Bot |
+| **.NET services** | Internal, Write-back, Log, Marketplace, Matchmaking, Admin Tool |
+| **Ops** | crash-watch (Compose / Kubernetes; Discord optional) |
 | **Runtime assets** | Maps, Lua scripts, generated JSON (bundled in images) |
 
 ## Choose a workflow
@@ -55,7 +56,8 @@ Image build order (same as CI and `tools/build.sh`):
 1. `server/fb/data/Dockerfile` → game JSON from Excel tables
 2. `server/fb/Dockerfile` → C++ toolchain base (`fb/build`)
 3. C++ services: gateway, login, game, bot
-4. .NET services: internal, write-back, log, marketplace, admin-tool
+4. .NET services: internal, write-back, log, marketplace, matchmaking, admin-tool
+5. `infra/crash-watch/Dockerfile` → crash-watch (K8s/Compose crash notifier)
 
 ### Clone the repository
 
@@ -84,7 +86,7 @@ With `database.autoMigration` enabled, **Internal** applies SQL migrations on fi
 
 ### Client-facing address
 
-Gateway, Login, and Game must advertise an IP or hostname that **game clients can reach** — not in-cluster DNS names.
+Gateway, Login, and Game (home and cross) must advertise an IP or hostname that **game clients can reach** — not in-cluster DNS names.
 
 | Workflow | How it is set |
 |----------|---------------|

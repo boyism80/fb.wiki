@@ -19,6 +19,8 @@ Backend services use **HTTP + FlatBuffer**; events and write-back use **RabbitMQ
 - **Gateway**: Single entry point for clients and bots. Routes players to the chosen world's Login servers.
 - **Internal**: Central HTTP service for accounts, characters, clans, parties, mail, bans, sessions, and cache. Publishes world-scoped notifications via RabbitMQ (Internal). Uses unified and per-world databases.
 - **Marketplace**: Shared in-game marketplace for all worlds. Uses unified MySQL.
+- **Matchmaking**: Shared queue; when a match is ready, Internal picks a live **cross** Game host and transfers players there.
+- **Game (cross)**: World-independent Game processes (`role: "cross"`). They load all maps and host match/instance play. Heartbeat key is `fb:heart-beat:cross:Game:{id}` (not per-world).
 - **Admin Tool**: Blazor Server web UI for operators.
 
 **Unified infrastructure** (shared, not shown as a separate box in the diagram): unified MySQL, unified Redis, and two RabbitMQ clusters — **Internal** (service events, write-back) and **Log** (structured logs).
@@ -40,7 +42,7 @@ Each world (World 1 … World N) has three layers, as shown in the diagram:
 ### Public
 
 - **Login**: Account tasks (character creation, password changes). Communicates with Internal over HTTP; transfers clients to Game over TCP.
-- **Game**: Game logic and sessions. **Multiple containers (0 … n)** per world, each identified by a host ID. A container loads only maps assigned to its host.
+- **Game (home)**: Game logic and sessions. **Multiple containers (0 … n)** per world, each identified by a host ID. A home container loads only maps assigned to its host (`role: "home"`, default).
 
 ## Related pages
 
