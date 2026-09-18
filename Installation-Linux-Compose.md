@@ -187,7 +187,7 @@ Single Compose network (e.g. `fb-dev`). Services resolve each other by service n
 
 Gateway / Login / Game / Game-cross configs must expose `FB_HOST`, not Docker internal DNS names.
 
-**`DISCORD_WEBHOOK_URL`** — optional Incoming Webhook URL for **crash-watch**. Empty disables Discord; the container still watches Docker deaths for `gateway`, `login`, `game`, and `game-cross` (needs `/var/run/docker.sock`).
+**`DISCORD_BOT_TOKEN`** / **`DISCORD_CHANNEL_ID`** — optional Discord bot credentials for **crash-watch**. Empty disables Discord; the container still watches Docker deaths for `gateway`, `login`, `game`, and `game-cross` (needs `/var/run/docker.sock`).
 
 ### Configuration
 
@@ -205,7 +205,8 @@ GAME_CROSS_PORT=3100
 INTERNAL_PORT=3000
 MATCHMAKING_PORT=3340
 # Optional; empty disables Discord
-DISCORD_WEBHOOK_URL=
+DISCORD_BOT_TOKEN=
+DISCORD_CHANNEL_ID=
 ```
 
 ---
@@ -258,7 +259,7 @@ Generated configs (`infra/compose/config/*/config.json`) are gitignored; re-run 
 | `compose-build.sh` very slow | Expected on first run (C++ toolchain image); use [pre-built images](#faster-start-with-pre-built-images) to skip |
 | Client cannot connect | `FB_HOST` still `127.0.0.1` while client is on another machine — set LAN IP in `.env` and re-run `compose-config.sh` |
 | Game CrashLoop | Infra not healthy; check `docker compose ps` and MySQL/Redis/RabbitMQ logs |
-| No Discord crash alerts | `DISCORD_WEBHOOK_URL` empty in `.env`; crash-watch still logs to stdout |
+| No Discord crash alerts | `DISCORD_BOT_TOKEN` / `DISCORD_CHANNEL_ID` empty in `.env`; crash-watch still logs to stdout |
 | Admin **패치** pages unavailable | `TABLE_PUBLISH_*` / `SCRIPT_PUBLISH_*` empty in `.env` — set upload/download URLs and NAS credentials, then recreate admin-tool |
 | Port already in use | Host service bound to `3306`, `3001`, etc. — change ports in `.env` |
 

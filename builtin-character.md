@@ -6,7 +6,10 @@ This document describes functions available to character type objects.
   - [uid](#basic-information-functions-uid)
   - [hair](#basic-information-functions-hair)
   - [face](#basic-information-functions-face)
+  - [ridable_id](#basic-information-functions-ridable_id)
   - [color](#basic-information-functions-color)
+  - [client_version](#basic-information-functions-client_version)
+  - [ui_mode](#basic-information-functions-ui_mode)
   - [gender](#basic-information-functions-gender)
   - [money](#basic-information-functions-money)
   - [birthday](#basic-information-functions-birthday)
@@ -80,6 +83,7 @@ This document describes functions available to character type objects.
   - [item](#dialog-functions-item)
   - [slot](#dialog-functions-slot)
   - [pursuit](#dialog-functions-pursuit)
+  - [buy](#dialog-functions-buy)
   - [spell](#dialog-functions-spell)
   - [email](#dialog-functions-email)
 - [Game System Functions](#game-system-functions)
@@ -98,6 +102,7 @@ This document describes functions available to character type objects.
   - [transfer_home](#game-system-functions-transfer_home)
   - [transfer_to](#game-system-functions-transfer_to)
   - [collection](#game-system-functions-collection)
+  - [collection_unlock_all](#game-system-functions-collection_unlock_all)
 - [Mob Functions](#mob-functions)
   - [spawn_mob](#mob-functions-spawn_mob)
   - [spawned_mobs](#mob-functions-spawned_mobs)
@@ -220,6 +225,36 @@ Provides functionality to get or set the character's face id.
 
 ---
 
+<a id="basic-information-functions-ridable_id"></a>
+### ridable_id
+Provides functionality to get or set the character's mount (ridable) look id.
+
+#### `ridable_id()`
+- **Description**:  
+  Returns the current mount look id.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Mount look id
+- **Example**:  
+  ```lua
+  local ridable = me:ridable_id()
+  ```
+
+#### `ridable_id(value:number)`
+- **Description**:  
+  Sets the mount look id.
+- **Parameters**:  
+  - `value:number`: Mount look id to set
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  me:ridable_id(1)
+  ```
+
+---
+
 <a id="basic-information-functions-color"></a>
 ### color
 Provides functionality to get or set the character's color.
@@ -248,6 +283,44 @@ Provides functionality to get or set the character's color.
   ```lua
   -- This is a real usage example from game scripts
   me:color(tonumber(value))
+  ```
+
+---
+
+<a id="basic-information-functions-client_version"></a>
+### client_version
+#### `client_version()`
+
+- **Description**:  
+  Returns the connected client's packed protocol version (for example `550`, `565`, `651`).
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Client version
+- **Example**:  
+  ```lua
+  if me:client_version() >= 651 then
+      me:message("6.51 client")
+  end
+  ```
+
+---
+
+<a id="basic-information-functions-ui_mode"></a>
+### ui_mode
+#### `ui_mode()`
+
+- **Description**:  
+  Returns the 6.51 UI mode flag from the client (`g_ui_mode_new`). `0` is the legacy UI; a non-zero value is the new UI. Independent of `client_version()`.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: UI mode byte
+- **Example**:  
+  ```lua
+  if me:ui_mode() ~= 0 then
+      me:message("new UI")
+  end
   ```
 
 ---
@@ -2404,6 +2477,41 @@ Provides functionality to grant achievements to the character.
 
 ---
 
+<a id="dialog-functions-buy"></a>
+### buy
+#### `buy(obj:fb.game.object|fb.model.object, message:string, items:table[, options:table])`
+
+- **Description**:  
+  Shows a buy dialog (`0x2F` buy layout). Replaces the old dual-field dialog for shop lists. Each row is an item model plus price/count. On 6.51 NEW UI the client also returns a quantity.
+- **Parameters**:  
+  - `obj:fb.game.object|fb.model.object`: Portrait source
+  - `message:string`: Dialog message
+  - `items:table`: 1-based array of row tables:
+    - `model:fb.model.item`: Item model
+    - `price:number`: Display price
+    - `count:number`: Stack count sent on the wire (`0` allowed)
+    - `[percent:number]`: Optional percent badge; omit for none (`0xFF` on the wire)
+  - `[options:table]`:
+    - `pursuit:number`: Pursuit id (default: `0xFFFF`)
+    - `immediate:boolean`: Send and return immediately (default: `false`)
+- **Return Value**:  
+  - `number`: 1-based selected row index
+  - `number` (6.51 NEW UI): Client quantity
+  - TOP → `(nil, DIALOG_RESULT.TOP)`
+  - Nothing if `immediate` is `true`
+- **Example**:  
+  ```lua
+  local selected, count = me:buy(npc, "무엇을 사시겠습니까?", {
+      { model = name2item("도토리"), price = 100, count = 0 },
+      { model = name2item("목검"), price = 500, count = 1, percent = 80 },
+  })
+  if selected == nil then
+      return
+  end
+  ```
+
+---
+
 <a id="dialog-functions-spell"></a>
 ### spell
 #### `spell(obj:fb.game.object|fb.model.object, message:string, [opts:table])`
@@ -2804,6 +2912,24 @@ Provides functionality to get or set the character's detect ability.
 - **Example**:  
   ```lua
   me:collection(1, 3, true)
+  ```
+
+---
+
+<a id="game-system-functions-collection_unlock_all"></a>
+### collection_unlock_all
+#### `collection_unlock_all()`
+
+- **Description**:  
+  Unlocks every collection slot for this character. Yields until the update finishes.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: How many slots were newly unlocked
+- **Example**:  
+  ```lua
+  local added = me:collection_unlock_all()
+  me:message("unlocked: " .. added)
   ```
 
 ## Mob Functions

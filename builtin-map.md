@@ -3,6 +3,7 @@
 This document describes functions available to map type objects.
 
 - [model](#model)
+- [id](#id)
 - [width](#width)
 - [height](#height)
 - [area](#area)
@@ -43,6 +44,24 @@ This document describes functions available to map type objects.
   -- This is a real usage example from game scripts
   local map_model = current_map:model()
   me:message("Map: " .. map_model:name())
+  ```
+
+---
+
+### id
+#### `id()`
+
+- **Description**:  
+  Returns the runtime map id. For a normal map this is the model id; for an instance map it is the allocated runtime id (not the source model id).
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Runtime map id
+- **Example**:  
+  ```lua
+  local map = me:map()
+  local runtime_id = map:id()
+  local model_id = map:model().id
   ```
 
 ---

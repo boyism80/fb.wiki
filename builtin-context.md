@@ -43,6 +43,7 @@ This document describes global context functions available in the game environme
   - [maps](#server-management-maps)
   - [mknpc](#server-management-mknpc)
   - [shutdown](#server-management-shutdown)
+  - [crash](#server-management-crash)
   - [exp_multiplier](#server-management-exp_multiplier)
   - [drop_rate_multiplier](#server-management-drop_rate_multiplier)
   - [reload_table](#server-management-reload_table)
@@ -853,6 +854,23 @@ Provides access to server properties shared across all scripts. Values can be st
   broadcast("서버가 5분 후 종료됩니다")
   sleep(300000)
   shutdown()
+  ```
+
+---
+
+<a id="server-management-crash"></a>
+### crash
+#### `crash()`
+
+- **Description**:  
+  Aborts the current game process immediately (`std::abort`). Used to verify crash-watch / Discord alerts. There is no Lua-level role check; the in-game `/크래시` command is restricted to `ROLE.OWNER`.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - None (the process does not return)
+- **Example**:  
+  ```lua
+  crash()
   ```
 
 ---

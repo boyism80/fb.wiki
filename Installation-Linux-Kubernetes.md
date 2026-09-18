@@ -162,11 +162,11 @@ Gateway, Login, and Game (home and cross) must advertise an IP or hostname that 
 
 ### Crash watch
 
-`crash-watch` watches **gateway**, **login**, and **game** pods (home and cross share `app: game`) and posts Discord when a container exits non-zero. Leave the webhook empty to log only.
+`crash-watch` watches **gateway**, **login**, and **game** pods (home and cross share `app: game`) and posts Discord when a container exits non-zero. Leave the bot token empty to log only.
 
 ```bash
-kubectl -n fb patch secret discord-webhook --type merge \
-  -p '{"stringData":{"url":"https://discord.com/api/webhooks/..."}}'
+kubectl -n fb patch secret discord-bot --type merge \
+  -p '{"stringData":{"token":"<bot-token>","channel-id":"<channel-id>"}}'
 ```
 
 ---

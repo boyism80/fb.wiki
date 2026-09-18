@@ -6,11 +6,14 @@ This document describes functions available to match session objects (`fb.game.m
 - [type](#type)
 - [state](#state)
 - [wait](#wait)
+- [duration](#duration)
 - [finish](#finish)
 - [members](#members)
 - [member_count](#member_count)
 - [expected](#expected)
 - [map](#map)
+- [team](#team)
+- [teams](#teams)
 
 ---
 
@@ -76,6 +79,23 @@ This document describes functions available to match session objects (`fb.game.m
 - **Example**:  
   ```lua
   match:wait(30)
+  ```
+
+---
+
+### duration
+#### `duration(seconds:number[, grace_seconds:number])`
+
+- **Description**:  
+  Starts the playing-phase timer. When it expires the match ends, then waits `grace_seconds` before close (same grace as `finish`).
+- **Parameters**:  
+  - `seconds:number`: Playing duration in seconds
+  - `[grace_seconds:number]`: Seconds to wait after end before close (default: `0`)
+- **Return Value**:  
+  - None
+- **Example**:  
+  ```lua
+  match:duration(180, 5)
   ```
 
 ---
@@ -160,4 +180,93 @@ This document describes functions available to match session objects (`fb.game.m
 - **Example**:  
   ```lua
   local m = match:map(map:model().id)
+  ```
+
+---
+
+### team
+#### `team(ch:fb.game.character)`
+
+- **Description**:  
+  Returns the team that contains the given character.
+- **Parameters**:  
+  - `ch:fb.game.character`: Character to look up
+- **Return Value**:  
+  - `fb.game.match.team|nil`: Team object, or `nil` if the character is not on a team
+- **Example**:  
+  ```lua
+  local team = match:team(me)
+  if team then
+      me:message("team " .. team:id())
+  end
+  ```
+
+---
+
+### teams
+#### `teams()`
+
+- **Description**:  
+  Returns every team in this match.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `table`: 1-based array of `fb.game.match.team`
+- **Example**:  
+  ```lua
+  for _, team in ipairs(match:teams()) do
+      local leader = team:leader()
+  end
+  ```
+
+---
+
+## Match team (`fb.game.match.team`)
+
+### id
+#### `id()`
+
+- **Description**:  
+  Returns the team id.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `number`: Team id
+- **Example**:  
+  ```lua
+  local team_id = team:id()
+  ```
+
+---
+
+### leader
+#### `leader()`
+
+- **Description**:  
+  Returns the team leader.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `fb.game.character|nil`: Leader, or `nil` if none
+- **Example**:  
+  ```lua
+  local leader = team:leader()
+  ```
+
+---
+
+### members
+#### `members()`
+
+- **Description**:  
+  Returns the characters on this team.
+- **Parameters**:  
+  - None
+- **Return Value**:  
+  - `table`: 1-based array of `fb.game.character`
+- **Example**:  
+  ```lua
+  for _, ch in ipairs(team:members()) do
+      ch:message("same team")
+  end
   ```

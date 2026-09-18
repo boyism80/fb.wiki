@@ -4,7 +4,7 @@ This document describes functions available to matchmaker type objects (`fb.game
 
 - [mu](#fb-game-matchmaker::mu)
 - [sigma](#fb-game-matchmaker::sigma)
-- [enrolled](#fb-game-matchmaker::enrolled)
+- [registered](#fb-game-matchmaker::registered)
 - [registry_id](#fb-game-matchmaker::registry_id)
 - [pending_match_id](#fb-game-matchmaker::pending_match_id)
 - [register](#fb-game-matchmaker::register)
@@ -53,20 +53,20 @@ This document describes functions available to matchmaker type objects (`fb.game
 
 ---
 
-<a id="fb-game-matchmaker::enrolled"></a>
-### enrolled
-#### `enrolled()`
+<a id="fb-game-matchmaker::registered"></a>
+### registered
+#### `registered()`
 
 - **Description**:  
-  Returns whether the character is currently enrolled in a matchmaking queue.
+  Returns whether the character is currently registered in a matchmaking queue.
 - **Parameters**:  
   - None
 - **Return Value**:  
-  - `boolean`: `true` if enrolled
+  - `boolean`: `true` if registered
 - **Example**:  
   ```lua
   local mm = me:matchmaker()
-  if mm:enrolled() then
+  if mm:registered() then
       me:message("Already in queue", MESSAGE_TYPE.STATE)
   end
   ```
@@ -78,11 +78,11 @@ This document describes functions available to matchmaker type objects (`fb.game
 #### `registry_id()`
 
 - **Description**:  
-  Returns the current registry id while enrolled in a queue.
+  Returns the current registry id while registered in a queue.
 - **Parameters**:  
   - None
 - **Return Value**:  
-  - `string|nil`: Registry id, or `nil` if not enrolled
+  - `string|nil`: Registry id, or `nil` if not registered
 - **Example**:  
   ```lua
   local mm = me:matchmaker()

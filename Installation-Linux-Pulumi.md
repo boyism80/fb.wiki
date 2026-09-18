@@ -137,20 +137,22 @@ pulumi config set --secret scriptPublishPassword "<NAS_PW>"
 
 Values land in Kubernetes Secrets `admin-tool-table-publish` / `admin-tool-script-publish` and are mounted as `TablePublish__*` / `ScriptPublish__*` env vars. If any field is empty, the matching admin-tool **패치** page is disabled.
 
-### 1c. Crash-watch Discord webhook (optional)
+### 1c. Crash-watch Discord bot (optional)
 
 | Pulumi secret / env | Typical GitHub secret | Purpose |
 |---------------------|----------------------|---------|
-| `discordWebhookUrl` / `DISCORD_WEBHOOK_URL` | `DISCORD_WEBHOOK_URL` | Incoming Webhook URL; empty disables Discord |
+| `discordBotToken` / `DISCORD_BOT_TOKEN` | `DISCORD_BOT_TOKEN` | Discord bot token; empty disables Discord |
+| `discordChannelId` / `DISCORD_CHANNEL_ID` | `DISCORD_CHANNEL_ID` | Channel id to post crash alerts |
 
 Local example:
 
 ```bash
 cd infra/pulumi
-pulumi config set --secret discordWebhookUrl "https://discord.com/api/webhooks/..."
+pulumi config set --secret discordBotToken "<bot-token>"
+pulumi config set --secret discordChannelId "<channel-id>"
 ```
 
-CI injects `DISCORD_WEBHOOK_URL` as an environment variable for `pulumi up` (same pattern as table-publish secrets).
+CI injects `DISCORD_BOT_TOKEN` and `DISCORD_CHANNEL_ID` as environment variables for `pulumi up` (same pattern as table-publish secrets). Env wins over leftover Pulumi stack values so a rotated GitHub secret is picked up on the next deploy.
 
 ### 2. `infra/pulumi/develop.json`
 
@@ -220,9 +222,10 @@ Required GitHub secrets:
 | `TABLE_PUBLISH_DOWNLOAD_BASE_URL` | Host download base URL for table reload |
 | `SCRIPT_PUBLISH_UPLOAD_BASE_URL` | Admin-tool Lua upload base URL |
 | `SCRIPT_PUBLISH_DOWNLOAD_BASE_URL` | Host download base URL for script reload |
-| `DISCORD_WEBHOOK_URL` | crash-watch Discord Incoming Webhook (optional) |
+| `DISCORD_BOT_TOKEN` | crash-watch Discord bot token (optional) |
+| `DISCORD_CHANNEL_ID` | crash-watch Discord channel id (optional) |
 
-The deploy job sets `TABLE_PUBLISH_*` / `SCRIPT_PUBLISH_*` / `NAS_*` / `DISCORD_WEBHOOK_URL` as environment variables for `pulumi up` (same idea as mapping `REMOTE_IP` → `host`).
+The deploy job sets `TABLE_PUBLISH_*` / `SCRIPT_PUBLISH_*` / `NAS_*` / `DISCORD_BOT_TOKEN` / `DISCORD_CHANNEL_ID` as environment variables for `pulumi up` (same idea as mapping `REMOTE_IP` → `host`).
 
 Self-hosted runners need Docker, kubeconfig, and GHCR access.
 
@@ -242,6 +245,14 @@ What the script does:
 2. Build and **push** images: `data` → `build` → gateway, login, game, bot, internal, write-back, admin-tool, log, marketplace, matchmaking, crash-watch
 3. `pulumi config set --secret host "$EXTERNAL_IP"`
 4. `pulumi down -y && pulumi up -y` — **destroys then recreates** the stack
+
+`tools/build.sh` does **not** hardcode Discord credentials. Export the same GitHub secrets used by CI, or Discord stays disabled:
+
+```bash
+export DISCORD_BOT_TOKEN="<bot-token>"
+export DISCORD_CHANNEL_ID="<channel-id>"
+bash tools/build.sh Release
+```
 
 > **Warning:** `pulumi down` deletes all stack-managed resources. For incremental updates, use `pulumi up` without `down`.
 
